@@ -23,7 +23,7 @@ preference; the toggle stores an explicit light or dark choice. The online CV
 
 Never weaken CSP or inline-code build guards. Use classes/data attributes and the
 CSSOM; keep same-origin fonts/icons, semantic headings, contrast tokens and focus.
-Retain `vendor/` forks, licenses, hashes, root file dependencies and install-links.
+Retain `vendor/` forks, licenses, hashes, root file dependencies, overrides and install-links.
 See docs/dependency-security.md before changing them; npm audit does not scan forks.
 
 Build before browser tests. Linux compares references with lockfile Chromium and

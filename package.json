@@ -27,8 +27,11 @@
   "dependencies": {
     "@fontsource-variable/roboto": "^5.3.0",
     "@fontsource/raleway": "^5.3.0",
-    "astro": "7.3.8",
+    "astro": "7.4.13",
     "bootstrap": "^5.3.9",
+    "http-cache-semantics": "file:vendor/http-cache-semantics"
+  },
+  "overrides": {
     "http-cache-semantics": "file:vendor/http-cache-semantics"
   },
   "devDependencies": {

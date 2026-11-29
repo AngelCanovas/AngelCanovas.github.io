@@ -1,15 +1,21 @@
 # Dependency security patches
 
 Two minimal local third-party forks retain upstream licenses and source hashes in
-`vendor/provenance.json`, with root `file:` dependencies and `.npmrc`'s
-`install-links=true`. The lockfile deduplicates them for their actual consumers.
+`vendor/provenance.json`, with root `file:` dependencies, an npm `overrides`
+entry and `.npmrc`'s `install-links=true`. The lockfile deduplicates them for
+their actual consumers, including Astro's transitive `http-cache-semantics`
+dependency.
 
 - **braces 3.0.3**, MIT: GHSA-vfj7-8cjw-p6xm. The parser and recursive AST walkers
   enforce depth 128, including caller-supplied ASTs and parentheses, before stack
   exhaustion. Normal patterns retain their behavior.
-- **http-cache-semantics 4.2.0**, BSD-2-Clause: GHSA-ch52-4w7c-c8xp. Stale reuse
+- **http-cache-semantics 4.3.0**, BSD-2-Clause: GHSA-ch52-4w7c-c8xp. Stale reuse
   respects private/shared caching, no-store/no-cache, Vary, cookies and mandatory
   revalidation before accepting max-stale, stale-while-revalidate or stale-if-error.
+  The advisory was later withdrawn, but upstream 4.3.0 still lacks these checks and
+  the linear tokenization below, so the fork remains as defense in depth. Its
+  version now matches Astro 7.4.x's `^4.3.0` range, so the lockfile deduplicates
+  Astro onto the patched fork instead of nesting the registry copy.
 
 `src/lib/dependency-security.test.ts` covers deep ASTs/patterns, shared privacy,
 cookies, revalidation, ordinary expansion and cache serialization. Upstream files
@@ -31,5 +37,7 @@ without suppressing the alert or changing the stale-cache confidentiality patch.
 
 Regressions cover normal header semantics, a 250,000-character adversarial input
 in an isolated process with a timeout, and all recorded source/license hashes.
-The installed fork is version 4.2.2; its upstream base remains 4.2.0. The original
+The installed fork is version 4.3.0; its upstream base is 4.3.0. The original
 upstream hashes and licenses remain intact; only the patched source hash changes.
+The rebase keeps upstream 4.3.0's response status and Vary semantics, then adds
+the stale-reuse guard and the linear tokenization above.
