@@ -86,6 +86,11 @@ describe('buildPersonSchema', () => {
     expect(english?.description).toBe('C1');
   });
 
+  it('maps the localized French language names to ISO codes', () => {
+    const fr = buildPersonSchema({ lang: 'fr', url: 'u', image: 'i' });
+    expect(fr.knowsLanguage.map((language) => language.alternateName)).toEqual(['es', 'en', 'fr']);
+  });
+
   it('turns every certification into a credential with its issuer', () => {
     expect(base.hasCredential).toHaveLength(content.en.resume.certifications.length);
     expect(base.hasCredential[0]?.name).toBe('AWS Academy Cloud Foundations');

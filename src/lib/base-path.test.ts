@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { withBase } from './base-path';
-import { absoluteUrl, siteUrl, siteHost } from './site-url';
+import { absoluteUrl, resolveSiteOrigin, siteUrl, siteHost } from './site-url';
 
 describe('site URLs', () => {
   it('serves root paths without changing trailing slash, query or hash', () => {
@@ -19,5 +19,11 @@ describe('site URLs', () => {
     expect(siteUrl).toBe('https://angelcanovas.github.io');
     expect(absoluteUrl('/cv/es/')).toBe('https://angelcanovas.github.io/cv/es/');
     expect(siteHost).toBe('angelcanovas.github.io/');
+  });
+
+  it('accepts a custom deployment origin and rejects invalid URLs', () => {
+    expect(resolveSiteOrigin('https://acanovas.dev/')).toBe('https://acanovas.dev');
+    expect(resolveSiteOrigin('https://www.example.com/portfolio/')).toBe('https://www.example.com');
+    expect(() => resolveSiteOrigin('not-a-url')).toThrow();
   });
 });
