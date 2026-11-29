@@ -1,7 +1,9 @@
 # GitHub Pages deployment
 
-The hosting origin is `https://angelcanovas.github.io`; the site base is `/`.
-Astro `site` and `base`, `src/lib/base-path.ts`, SEO and feeds preserve this distinction.
+The default hosting origin is `https://angelcanovas.github.io`; the site base is `/`.
+Astro `site` and `base`, `src/lib/base-path.ts`, SEO and feeds preserve this
+distinction. A custom-domain build overrides the origin with `SITE_URL`; see
+[vps-deployment.md](vps-deployment.md).
 
 `.github/workflows/ci.yml` runs on pushes to `main`, pull requests and manual requests.
 It installs the pinned Node runtime and lockfile dependencies, validates source,

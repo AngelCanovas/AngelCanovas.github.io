@@ -27,10 +27,13 @@ const CREDENTIAL_SEPARATOR = ' — ';
 const LANGUAGE_CODES: Record<string, string> = {
   Spanish: 'es',
   Español: 'es',
+  Espagnol: 'es',
   English: 'en',
   Inglés: 'en',
+  Anglais: 'en',
   French: 'fr',
   Francés: 'fr',
+  Français: 'fr',
 };
 
 /**

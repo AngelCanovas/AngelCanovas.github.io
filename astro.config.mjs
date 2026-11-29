@@ -127,8 +127,10 @@ function inlineScriptCspHashes() {
 }
 
 // https://astro.build/config
+const site = new URL(process.env.SITE_URL?.trim() || 'https://angelcanovas.github.io').origin;
+
 export default defineConfig({
-  site: 'https://angelcanovas.github.io',
+  site,
   base: '/',
   trailingSlash: 'always',
   // There are no Markdown code blocks; avoid Shiki's default inline styles under CSP.
