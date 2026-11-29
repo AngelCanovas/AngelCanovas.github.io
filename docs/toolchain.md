@@ -27,6 +27,11 @@ The dependency bot temporarily excludes incompatible TypeScript releases and
 Node-type major bumps; review these exclusions when upstream support or the
 runtime major changes.
 
+Astro 7.4.13 is the current stable release. Its `http-cache-semantics ^4.3.0`
+dependency is satisfied by the vendored 4.3.0 fork through the root `overrides`
+entry, so npm installs no nested registry copy; the dependency-security tests
+resolve the fork through `astro/config`.
+
 Lighthouse 13.6.0 and chrome-launcher 1.2.3 are exact development dependencies.
 The budget commands use their local public APIs through `scripts/lighthouse.mjs`,
 not an untracked `npx` download of Lighthouse CI. The two existing configuration

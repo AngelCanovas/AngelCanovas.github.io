@@ -52,8 +52,8 @@
     {
       "dependency": "http-cache-semantics",
       "file": "index.js",
-      "upstreamSha256": "01b7d66c854b2fe53ac05c98feb6e0d64722ab8898a778e2d2426a8b468d178f",
-      "patchedSha256": "529028e28695971bfc2a19b0101add586ae499ebd850fd1b54fe590af85b365f"
+      "upstreamSha256": "ede1cc404a492fa348eb9d97a3007a0d72aa717bd22cd86a56bd0824c19729ca",
+      "patchedSha256": "5624933226c57e964624c60e7fef0a5cb70fa4419ab7beb8bb992e22988959d3"
     },
     {
       "dependency": "http-cache-semantics",
