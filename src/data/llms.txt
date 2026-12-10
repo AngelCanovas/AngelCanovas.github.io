@@ -23,6 +23,8 @@ Key facts:
 - [CV (PDF, Spanish)]({{SITE_URL}}/cv/angel-canovas-cv-es.pdf): PDF en español.
 - [CV (PDF, French)]({{SITE_URL}}/cv/angel-canovas-cv-fr.pdf): PDF en français.
 - [Full CV text]({{SITE_URL}}/llms-full.txt): complete CV content as plain Markdown.
+- [Full CV text (Spanish)]({{SITE_URL}}/llms-full-es.txt): complete CV content in Spanish.
+- [Full CV text (French)]({{SITE_URL}}/llms-full-fr.txt): complete CV content in French.
 - [CV plain text (English)]({{SITE_URL}}/cv/angel-canovas-cv-en.txt): ATS-friendly English plain text.
 - [CV plain text (Spanish)]({{SITE_URL}}/cv/angel-canovas-cv-es.txt): ATS-friendly Spanish plain text.
 - [CV plain text (French)]({{SITE_URL}}/cv/angel-canovas-cv-fr.txt): ATS-friendly French plain text.

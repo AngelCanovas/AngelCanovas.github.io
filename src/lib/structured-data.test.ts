@@ -51,6 +51,8 @@ describe('buildPersonSchema', () => {
     expect(base.hasOccupation['@type']).toBe('Occupation');
     expect(base.hasOccupation.name).toBe(content.en.about.role);
     expect(base.hasOccupation.skills.length).toBeGreaterThan(0);
+    expect(base.hasOccupation.skills.length).toBeLessThanOrEqual(14);
+    expect(base.hasOccupation.skills).toEqual(base.knowsAbout);
   });
 
   it.each(['en', 'es', 'fr'] as const)(
