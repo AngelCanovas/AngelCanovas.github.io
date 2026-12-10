@@ -45,6 +45,7 @@ section,
   margin: 0;
   letter-spacing: -0.05em;
   line-height: 1.1;
+  text-wrap: balance;
 }
 .section-title p {
   margin-bottom: 0;

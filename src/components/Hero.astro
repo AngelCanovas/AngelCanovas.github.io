@@ -214,7 +214,7 @@ const t = getContent(lang);
     padding-bottom: 1rem;
     margin-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
     border-bottom: 1px solid var(--rule-color);
-    max-width: 30rem;
+    max-width: 40rem;
   }
   .hero-availability-dot {
     width: 7px;
@@ -246,7 +246,7 @@ const t = getContent(lang);
   .hero-role {
     font-size: clamp(1.2rem, 2vw, 1.6rem);
     margin: 1.25rem 0 0;
-    max-width: 33rem;
+    max-width: 40rem;
     font-weight: 500;
   }
   .hero-role-stack {
@@ -268,7 +268,7 @@ const t = getContent(lang);
     content: '|';
   }
   .hero-subtitle {
-    max-width: 31rem;
+    max-width: 40rem;
     font-size: 1rem;
     line-height: 1.75;
     margin-bottom: 0;
@@ -292,7 +292,8 @@ const t = getContent(lang);
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.2rem;
+    min-height: 44px;
+    padding: 0.65rem 0.5rem;
     color: var(--accent-ink);
     font-size: 0.9rem;
     font-weight: 600;
@@ -367,6 +368,11 @@ const t = getContent(lang);
     }
     .hero[data-hero-backdrop-mode='code'] .hero-backdrop {
       display: block;
+    }
+    /* Coarse-primary pointers get the painted code field without its slow
+       drift: a static bitmap, repainted only on resize/theme changes. */
+    .hero[data-hero-backdrop-mode='code'] .hero-backdrop-drift {
+      animation: none;
     }
   }
   @media (scripting: none) {

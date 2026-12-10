@@ -52,7 +52,7 @@ test('sitemap dates match the last GitHub content change to the CV', async ({ re
   expect(entries).toEqual(
     ['/', '/es/', '/fr/', '/cv/', '/cv/es/', '/cv/fr/'].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastmod: '2026-11-25',
+      lastmod: '2026-12-10',
     })),
   );
 });
@@ -261,6 +261,15 @@ test('llms-full.txt is generated at build time from the site content', async ({ 
   expect(text).toContain('# Angel Cánovas Mula — Full CV');
   expect(text).toContain('## Professional Experience');
   expect(text).toContain('## Certifications');
+
+  for (const [path, heading] of [
+    ['/llms-full-es.txt', '## Experiencia profesional'],
+    ['/llms-full-fr.txt', '## Expérience professionnelle'],
+  ] as const) {
+    const localized = await request.get(path);
+    expect(localized.status(), path).toBe(200);
+    expect(await localized.text(), path).toContain(heading);
+  }
 });
 
 test('the icon sprite is served and the page logs no CSP errors', async ({ page }) => {

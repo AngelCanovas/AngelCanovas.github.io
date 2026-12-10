@@ -42,6 +42,15 @@ produce a budget failure. Configuration, collection, reporting and cleanup error
 also fail the command. Technical failures can be retried up to three attempts;
 valid results are never retried to improve their scores.
 
+Warning budgets were re-baselined on 2026-12-10 from measured values on the
+reviewed build: stylesheet 62,000 → 76,000 bytes (measured 72,490 on home
+pages) and script 38,000 → 60,000 bytes (measured 52,194 on home pages after
+lazy-loading the style-progress backdrop). The margin keeps warnings useful
+for regressions while reflecting the retained feature floor (ClientRouter on
+portfolio pages, four visual styles, purged Bootstrap grid). Error-level
+budgets are unchanged; removing features to chase the old warning numbers was
+explicitly rejected.
+
 Reports stay local in a fresh `.lighthouseci/<profile>-<id>/` directory: complete
 LHR JSON, HTML, `assertion-results.json`, `manifest.json` and `run-status.json`.
 `.lighthouseci/last-run.json` identifies the latest run and its completion status;
@@ -72,7 +81,7 @@ Canonical PDF SHA-256 values:
 
 - English: `4f44bce959d8f8887458bd189e9ef590fe374ee749f136f3e044618a109fc998`
 - Spanish: `4817ddc9a11e40e633880766ae20f7f31ea4efb5dc76f76117abfa45fffb76e1`
-- French: `457f3e6b77f5c77af09fd7883ab69a629c990e7050c62d000f2b7d571450dcfa`
+- French: `b77f5f3c0b8c0e0a1408b91a3e0d5ae13f2d938abaaf8aa5935572db69dcb984`
 
 These values mirror the approved hashes pinned in `e2e/base-path.spec.ts`; treat
 that test as the authoritative source and keep this list in sync.
@@ -95,25 +104,30 @@ they capture review attachments instead; other assertions still run.
 
 The French routes (`/fr/`, `/cv/fr/`) are deliberately outside the pixel-reference
 matrix: they reuse the same layouts, components and tokens already covered by the
-EN/ES captures, and are verified functionally by the i18n, ATS, route and
-structured-data suites (including the French `aujourd'hui` open-ended period).
+EN/ES captures, and are verified functionally by the i18n, ATS, route,
+structured-data and axe suites (including the French `aujourd'hui` open-ended
+period).
 Adding a third locale to the full 3-viewport × 2-theme matrix would roughly double
 the reference set without covering new rendering logic. Any French-specific
 layout change must add a targeted reference at that time.
 
 All Linux screenshot comparisons use `threshold: 0`, which makes any color
 difference count as a differing pixel. It does not cancel `maxDiffPixels`:
+`visual.spec.ts` computes `Math.max(1500, …allowances)`, so every Linux capture
+in that suite has a 1500-pixel floor even where no allowance below applies:
 
 | Suite            | Capture                                                         | `maxDiffPixels` |
 | ---------------- | --------------------------------------------------------------- | --------------: |
 | `visual.spec.ts` | Names ending in `-768-light-about` or `-768-dark-about`         |            8000 |
 | `visual.spec.ts` | Names ending in `-1440-light-viewport` or `-1440-dark-viewport` |              32 |
-| `visual.spec.ts` | All other captures                                              |               0 |
+| `visual.spec.ts` | Spanish 375 captures and `es-*-details` captures                |              32 |
+| `visual.spec.ts` | All other captures (the 1500 floor above)                       |            1500 |
 | `style.spec.ts`  | Noir, light and dark, at 1440px                                 |           25000 |
-| `style.spec.ts`  | Original, editorial and technical, light and dark, at 1440px    |              32 |
+| `style.spec.ts`  | Original, editorial and technical, light and dark, at 1440px    |             200 |
 
-Keep these existing exceptions explicit; do not increase them to accommodate a
-failure. Visual agreement is not a complete accessibility check.
+Allowances combine with `Math.max`, never add up. Keep these existing
+exceptions explicit; do not increase them to accommodate a failure. Visual
+agreement is not a complete accessibility check.
 
 Only after an authorized visual change, build first and inspect representative
 desktop/mobile light/dark pages. Select the affected tests from either suite and
