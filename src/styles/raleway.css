@@ -1,0 +1,10 @@
+/* Raleway 700 (latin) from the reviewed Fontsource package, woff2 only: the
+   upstream stylesheet also ships a .woff face that no current browser
+   downloads, so it only added dead weight to the published artifact. */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/raleway/files/raleway-latin-700-normal.woff2') format('woff2');
+}

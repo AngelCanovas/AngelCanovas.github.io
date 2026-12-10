@@ -12,8 +12,10 @@ function luminance(rgb: number[]) {
 const pages = [
   { path: '/', name: 'portfolio EN' },
   { path: '/es/', name: 'portfolio ES' },
+  { path: '/fr/', name: 'portfolio FR' },
   { path: '/cv/', name: 'online CV EN' },
   { path: '/cv/es/', name: 'online CV ES' },
+  { path: '/cv/fr/', name: 'online CV FR' },
   { path: '/404.html', name: '404 page' },
 ];
 

@@ -95,25 +95,30 @@ they capture review attachments instead; other assertions still run.
 
 The French routes (`/fr/`, `/cv/fr/`) are deliberately outside the pixel-reference
 matrix: they reuse the same layouts, components and tokens already covered by the
-EN/ES captures, and are verified functionally by the i18n, ATS, route and
-structured-data suites (including the French `aujourd'hui` open-ended period).
+EN/ES captures, and are verified functionally by the i18n, ATS, route,
+structured-data and axe suites (including the French `aujourd'hui` open-ended
+period).
 Adding a third locale to the full 3-viewport × 2-theme matrix would roughly double
 the reference set without covering new rendering logic. Any French-specific
 layout change must add a targeted reference at that time.
 
 All Linux screenshot comparisons use `threshold: 0`, which makes any color
 difference count as a differing pixel. It does not cancel `maxDiffPixels`:
+`visual.spec.ts` computes `Math.max(1500, …allowances)`, so every Linux capture
+in that suite has a 1500-pixel floor even where no allowance below applies:
 
 | Suite            | Capture                                                         | `maxDiffPixels` |
 | ---------------- | --------------------------------------------------------------- | --------------: |
 | `visual.spec.ts` | Names ending in `-768-light-about` or `-768-dark-about`         |            8000 |
 | `visual.spec.ts` | Names ending in `-1440-light-viewport` or `-1440-dark-viewport` |              32 |
-| `visual.spec.ts` | All other captures                                              |               0 |
+| `visual.spec.ts` | Spanish 375 captures and `es-*-details` captures                |              32 |
+| `visual.spec.ts` | All other captures (the 1500 floor above)                       |            1500 |
 | `style.spec.ts`  | Noir, light and dark, at 1440px                                 |           25000 |
-| `style.spec.ts`  | Original, editorial and technical, light and dark, at 1440px    |              32 |
+| `style.spec.ts`  | Original, editorial and technical, light and dark, at 1440px    |             200 |
 
-Keep these existing exceptions explicit; do not increase them to accommodate a
-failure. Visual agreement is not a complete accessibility check.
+Allowances combine with `Math.max`, never add up. Keep these existing
+exceptions explicit; do not increase them to accommodate a failure. Visual
+agreement is not a complete accessibility check.
 
 Only after an authorized visual change, build first and inspect representative
 desktop/mobile light/dark pages. Select the affected tests from either suite and

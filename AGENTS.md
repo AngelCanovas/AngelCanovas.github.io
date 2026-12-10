@@ -28,7 +28,8 @@ See docs/dependency-security.md before changing them; npm audit does not scan fo
 
 Build before browser tests. Linux compares references with lockfile Chromium and
 `e2e/fontconfig.conf`. Keep `threshold: 0` and the existing per-assertion differing-pixel
-allowances (0, 32, 8000 or 25000), detailed in docs/verification.md; zero tolerance
+allowances (a 1500px floor in the visual suite, plus 32, 8000 or 25000; 200px in the
+style suite except noir at 25000), detailed in docs/verification.md; zero tolerance
 is not universal. Windows captures review images without comparing Linux references.
 Review deliberate changes only. Disable Playwright Git metadata capture.
 Never commit or upload QA reports/traces, caches, secrets or build output as source.

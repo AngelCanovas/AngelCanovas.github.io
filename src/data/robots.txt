@@ -7,5 +7,7 @@ Allow: /
 # Machine-readable content
 # LLM content map: {{SITE_URL}}/llms.txt
 # Full CV (plain text): {{SITE_URL}}/llms-full.txt
+# Full CV en español: {{SITE_URL}}/llms-full-es.txt
+# CV complet en français : {{SITE_URL}}/llms-full-fr.txt
 
 Sitemap: {{SITE_URL}}/sitemap.xml

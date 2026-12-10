@@ -57,7 +57,8 @@ Before committing, run `npm run check`, `npm run lint`, `npm run format:check`,
 `npm run lighthouse`, `npm run lighthouse:mobile` and `npm audit --audit-level=high`.
 Build before browser tests and run the report privacy check after E2E.
 The test server mounts `dist/` at `/`. Linux reference comparisons use `threshold: 0`
-with explicit differing-pixel allowances of 0, 32, 8000 or 25000, as detailed in
+with explicit differing-pixel allowances (a 1500px floor in the visual suite, plus 32,
+8000 or 25000; 200px in the style suite except noir), as detailed in
 [verification](docs/verification.md). Windows captures review images without comparing
 these references; geometry, accessibility and behavior assertions still run.
 

@@ -67,8 +67,7 @@ const en = {
       'Secure Software Engineer',
       'Cybersecurity-Trained Developer',
     ],
-    headline:
-      'Spring Boot · Spring Security · Angular · Secure enterprise applications · Cybersecurity-trained',
+    headline: 'Secure enterprise applications with Spring Boot, Spring Security and Angular',
     valueProp:
       'I build secure enterprise applications for the French Ministry of Education — LPI now serves 1.2M+ livrets and 170,000+ new users since September 2026.',
     ctaContact: 'Email me',
@@ -324,7 +323,7 @@ const en = {
   portfolio: {
     title: 'Portfolio',
     subtitle:
-      'A selection of projects and initiatives I have contributed to across public-sector platforms, security hardening and personal learning.',
+      'Six projects I contributed to: two national platforms, a production database migration, a security remediation, my home lab and this site.',
     filtersLabel: 'Filter projects',
     allLabel: 'All',
     categories: [
@@ -378,7 +377,7 @@ const en = {
           approach:
             'Full-stack Java and Angular development, plus corrective maintenance and production support on a national-scope application.',
           impact:
-            'Incident reporting became consistent, traceable and stable for schools nationwide.',
+            'Schools and administration now report incidents in one national system, with a follow-up record for each case.',
         },
         link: '',
       },
@@ -395,7 +394,7 @@ const en = {
           approach:
             'Migrated the schema and data with Liquibase-managed changes, adapting queries and verifying behaviour on DB2.',
           impact:
-            'Better efficiency, reliability and scalability, with database changes versioned and repeatable.',
+            'Production runs on DB2 now; every schema and data change is a versioned Liquibase changeset.',
         },
         link: '',
       },
@@ -410,7 +409,8 @@ const en = {
           problem: 'A technical security audit flagged weaknesses in an application in production.',
           approach:
             'Fixed access control, session management, secure cookies and CSRF issues, and hardened the codebase together with the team.',
-          impact: 'Findings remediated and secure patterns applied across the application.',
+          impact:
+            'SAML2 sign-in, role checks, secure cookies and sessions, and CSRF fixes shipped to production.',
         },
         link: '',
       },
@@ -435,7 +435,7 @@ const en = {
         category: 'web',
         featured: false,
         description:
-          'This Astro-built personal portfolio: fast, static, SEO-friendly and accessibility-aware.',
+          'This site: static Astro pages, same-origin fonts, hashed CSP and automated accessibility tests.',
         tags: ['Astro', 'TypeScript', 'Bootstrap'],
         caseStudy: {
           problem:
@@ -452,7 +452,7 @@ const en = {
   selectedWork: {
     title: 'Selected work',
     subtitle:
-      'Three projects that show the responsibility, security work and delivery I bring to a team.',
+      'Three projects: the national platform with the most responsibility, the database migration and the security remediation.',
     cta: 'View full portfolio',
     badgeLpi: 'Most responsibility',
     badgeSecurity: 'Security & cybersecurity',
@@ -622,8 +622,7 @@ const es = {
       'Ingeniero de Software Seguro',
       'Desarrollador con Formación en Ciberseguridad',
     ],
-    headline:
-      'Spring Boot · Spring Security · Angular · Aplicaciones empresariales seguras · Formación en ciberseguridad',
+    headline: 'Aplicaciones empresariales seguras con Spring Boot, Spring Security y Angular',
     valueProp:
       'Construyo aplicaciones empresariales seguras para el Ministerio de Educación francés: LPI supera ya 1,2 millones de livrets y 170.000 nuevos usuarios desde septiembre de 2026.',
     ctaContact: 'Escríbeme',
@@ -880,7 +879,7 @@ const es = {
   portfolio: {
     title: 'Portafolio',
     subtitle:
-      'Una selección de proyectos e iniciativas en las que he participado: plataformas del sector público, endurecimiento de seguridad y aprendizaje personal.',
+      'Seis proyectos en los que participé: dos plataformas nacionales, una migración de base de datos en producción, una remediación de seguridad, mi laboratorio propio y este sitio.',
     filtersLabel: 'Filtrar proyectos',
     allLabel: 'Todos',
     categories: [
@@ -934,7 +933,7 @@ const es = {
           approach:
             'Desarrollo full-stack en Java y Angular, además de mantenimiento correctivo y soporte en producción de una aplicación de ámbito nacional.',
           impact:
-            'El reporte de incidencias pasó a ser consistente, trazable y estable para los centros de todo el país.',
+            'Los centros y la administración reportan ahora las incidencias en un único sistema nacional, con registro de seguimiento de cada caso.',
         },
         link: '',
       },
@@ -951,7 +950,7 @@ const es = {
           approach:
             'Migré el esquema y los datos con cambios gestionados por Liquibase, adaptando consultas y verificando el comportamiento en DB2.',
           impact:
-            'Mayor eficiencia, fiabilidad y escalabilidad, con cambios de base de datos versionados y repetibles.',
+            'La producción corre ahora sobre DB2; cada cambio de esquema y de datos es un changeset de Liquibase versionado.',
         },
         link: '',
       },
@@ -967,7 +966,8 @@ const es = {
             'Una auditoría técnica de seguridad señaló debilidades en una aplicación en producción.',
           approach:
             'Corregí control de acceso, gestión de sesiones, cookies seguras y CSRF, y endurecí el código junto al equipo.',
-          impact: 'Hallazgos remediados y patrones seguros aplicados en toda la aplicación.',
+          impact:
+            'Autenticación SAML2, control por roles, cookies y sesiones seguras y correcciones CSRF en producción.',
         },
         link: '',
       },
@@ -993,7 +993,7 @@ const es = {
         category: 'web',
         featured: false,
         description:
-          'Este portafolio personal hecho con Astro: rápido, estático, accesible y optimizado para SEO.',
+          'Este sitio: páginas estáticas con Astro, fuentes del mismo origen, CSP con hashes y tests automatizados de accesibilidad.',
         tags: ['Astro', 'TypeScript', 'Bootstrap'],
         caseStudy: {
           problem:
@@ -1010,7 +1010,7 @@ const es = {
   selectedWork: {
     title: 'Proyectos destacados',
     subtitle:
-      'Tres proyectos que muestran la responsabilidad, el trabajo de seguridad y la entrega que aporto a un equipo.',
+      'Tres proyectos: la plataforma nacional con más responsabilidad, la migración de base de datos y la remediación de seguridad.',
     cta: 'Ver portfolio completo',
     badgeLpi: 'Más responsabilidad',
     badgeSecurity: 'Seguridad y ciberseguridad',
@@ -1183,8 +1183,7 @@ const fr = {
       'Ingénieur logiciel sécurisé',
       'Développeur formé à la cybersécurité',
     ],
-    headline:
-      "Spring Boot · Spring Security · Angular · Applications d'entreprise sécurisées · Cybersécurité",
+    headline: "Applications d'entreprise sécurisées avec Spring Boot, Spring Security et Angular",
     valueProp:
       "Je construis des applications d'entreprise sécurisées pour le ministère français de l'Éducation — LPI dépasse désormais 1,2 million de livrets et 170 000 nouveaux utilisateurs depuis septembre 2026.",
     ctaContact: 'M’écrire',
@@ -1441,7 +1440,7 @@ const fr = {
   portfolio: {
     title: 'Portfolio',
     subtitle:
-      "Une sélection de projets et d'initiatives auxquels j'ai contribué : plateformes publiques, durcissement de la sécurité et apprentissage personnel.",
+      'Six projets auxquels j’ai contribué : deux plateformes nationales, une migration de base de données en production, une remédiation de sécurité, mon laboratoire domestique et ce site.',
     filtersLabel: 'Filtrer les projets',
     allLabel: 'Tous',
     categories: [
@@ -1495,7 +1494,7 @@ const fr = {
           approach:
             'Développement Full-Stack Java et Angular, maintenance corrective et support de production sur une application à portée nationale.',
           impact:
-            'Le signalement des incidents est devenu cohérent, traçable et stable pour les écoles dans toute la France.',
+            'Les écoles et l’administration signalent désormais les incidents dans un seul système national, avec un suivi pour chaque cas.',
         },
         link: '',
       },
@@ -1512,7 +1511,7 @@ const fr = {
           approach:
             'Migration du schéma et des données avec des changements gérés par Liquibase, adaptation des requêtes et vérification du comportement sur DB2.',
           impact:
-            'Meilleure efficacité, fiabilité et évolutivité, avec des changements de base versionnés et reproductibles.',
+            'La production tourne désormais sur DB2 ; chaque changement de schéma et de données est un changeset Liquibase versionné.',
         },
         link: '',
       },
@@ -1529,7 +1528,7 @@ const fr = {
           approach:
             "Correction du contrôle d'accès, de la gestion de session, des cookies sécurisés et des problèmes CSRF, et durcissement du code avec l'équipe.",
           impact:
-            "Constats corrigés et bonnes pratiques de sécurité appliquées sur toute l'application.",
+            'Authentification SAML2, contrôles par rôle, cookies et sessions sécurisés et correctifs CSRF en production.',
         },
         link: '',
       },
@@ -1555,7 +1554,7 @@ const fr = {
         category: 'web',
         featured: false,
         description:
-          'Ce portfolio personnel construit avec Astro : rapide, statique, SEO-friendly et accessible.',
+          'Ce site : pages statiques avec Astro, polices locales, CSP hachée et tests automatisés d’accessibilité.',
         tags: ['Astro', 'TypeScript', 'Bootstrap'],
         caseStudy: {
           problem:
@@ -1571,7 +1570,7 @@ const fr = {
   selectedWork: {
     title: 'Projets phares',
     subtitle:
-      'Trois projets qui montrent la responsabilité, le travail de sécurité et la livraison que j’apporte à une équipe.',
+      'Trois projets : la plateforme nationale où j’ai eu le plus de responsabilités, la migration de base de données et la remédiation de sécurité.',
     cta: 'Voir le portfolio complet',
     badgeLpi: 'Plus de responsabilité',
     badgeSecurity: 'Sécurité et cybersécurité',
