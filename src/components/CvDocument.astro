@@ -518,5 +518,22 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     .cv-foot {
       display: none;
     }
+    /* The French text runs about 20% longer than EN/ES and spilled onto a
+       third printed page; tighten only the French print sheet so all three
+       canonical PDFs stay at two pages. Screen styles are untouched. */
+    :root:lang(fr) .cv-doc {
+      font-size: 8.5pt;
+      line-height: 1.22;
+    }
+    :root:lang(fr) .cv-head h1 {
+      font-size: 19pt;
+    }
+    :root:lang(fr) .cv-section {
+      margin-top: 0.6rem;
+    }
+    :root:lang(fr) .cv-job,
+    :root:lang(fr) .cv-entry {
+      margin-bottom: 0.4rem;
+    }
   }
 </style>

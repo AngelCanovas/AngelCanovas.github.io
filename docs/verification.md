@@ -72,7 +72,7 @@ Canonical PDF SHA-256 values:
 
 - English: `4f44bce959d8f8887458bd189e9ef590fe374ee749f136f3e044618a109fc998`
 - Spanish: `4817ddc9a11e40e633880766ae20f7f31ea4efb5dc76f76117abfa45fffb76e1`
-- French: `457f3e6b77f5c77af09fd7883ab69a629c990e7050c62d000f2b7d571450dcfa`
+- French: `b77f5f3c0b8c0e0a1408b91a3e0d5ae13f2d938abaaf8aa5935572db69dcb984`
 
 These values mirror the approved hashes pinned in `e2e/base-path.spec.ts`; treat
 that test as the authoritative source and keep this list in sync.
