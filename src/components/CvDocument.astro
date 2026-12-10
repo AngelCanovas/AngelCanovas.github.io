@@ -268,6 +268,13 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     align-items: center;
     gap: 1.25rem;
   }
+  .cv-nav a,
+  .cv-generate,
+  .cv-copy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
   .cv-generate {
     padding: 0;
     border: 0;
@@ -310,7 +317,10 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     border-left: 1px solid #d9dee3;
   }
   .cv-lang-option {
-    padding: 0.1rem 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 0.55rem;
     border-radius: 3px;
     color: #52606d;
     font-size: 0.72rem;
@@ -391,6 +401,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     font-size: 0.88rem;
     color: #4a5158;
     margin: 0.15rem 0 0.5rem;
+    font-variant-numeric: tabular-nums;
   }
   .cv-context {
     font-weight: 600;
@@ -432,7 +443,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
   }
   @media screen {
     .cv-doc {
-      max-width: 820px;
+      max-width: 700px;
       padding: 3rem 2rem 4rem;
       border-inline: 1px solid #cbc7b8;
     }

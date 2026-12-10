@@ -26,7 +26,7 @@
   --title-space: 44px;
   --title-size: clamp(2.5rem, 4.5vw, 4rem);
   --title-gap: 24px;
-  --control-size: 40px;
+  --control-size: 44px;
 }
 :root[data-theme='light'] {
   color-scheme: light;
