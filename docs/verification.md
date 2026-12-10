@@ -42,6 +42,15 @@ produce a budget failure. Configuration, collection, reporting and cleanup error
 also fail the command. Technical failures can be retried up to three attempts;
 valid results are never retried to improve their scores.
 
+Warning budgets were re-baselined on 2026-12-10 from measured values on the
+reviewed build: stylesheet 62,000 → 76,000 bytes (measured 72,490 on home
+pages) and script 38,000 → 60,000 bytes (measured 52,194 on home pages after
+lazy-loading the style-progress backdrop). The margin keeps warnings useful
+for regressions while reflecting the retained feature floor (ClientRouter on
+portfolio pages, four visual styles, purged Bootstrap grid). Error-level
+budgets are unchanged; removing features to chase the old warning numbers was
+explicitly rejected.
+
 Reports stay local in a fresh `.lighthouseci/<profile>-<id>/` directory: complete
 LHR JSON, HTML, `assertion-results.json`, `manifest.json` and `run-status.json`.
 `.lighthouseci/last-run.json` identifies the latest run and its completion status;

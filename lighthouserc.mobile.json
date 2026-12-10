@@ -74,13 +74,13 @@
         "resource-summary:stylesheet:size": [
           "warn",
           {
-            "maxNumericValue": 62000
+            "maxNumericValue": 76000
           }
         ],
         "resource-summary:script:size": [
           "warn",
           {
-            "maxNumericValue": 38000
+            "maxNumericValue": 60000
           }
         ],
         "resource-summary:font:size": [
