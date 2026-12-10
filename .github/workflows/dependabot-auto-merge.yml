@@ -1,0 +1,51 @@
+name: Dependabot auto-merge (npm patch only)
+
+# Enables GitHub auto-merge (merge commit, after every required check passes)
+# only for Dependabot npm patch updates. Minor/major updates and GitHub
+# Actions updates always stay manual: an actions bump changes code that runs
+# on main with this repository's tokens, so it is never auto-merged.
+#
+# pull_request_target is required because runs triggered by Dependabot under
+# `pull_request` receive a read-only GITHUB_TOKEN and could not enable
+# auto-merge. No PR code is checked out or executed here: the metadata action
+# reads GitHub API data only, and every step uses that pinned action.
+#
+# Known limitation: a merge performed with GITHUB_TOKEN does not trigger the
+# push-event CI/deploy on main. The merged tree is identical to the PR head
+# that already passed the full required checks, and production picks the
+# patch up at the next human push; a GitHub App token would remove this.
+on:
+  pull_request_target:
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: metadata
+      - name: Enable auto-merge for npm patch updates
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' &&
+          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge "$PR_URL" --auto --merge
+      - name: Disable auto-merge for anything else
+        if: >-
+          steps.metadata.outputs.update-type != 'version-update:semver-patch' ||
+          steps.metadata.outputs.package-ecosystem != 'npm_and_yarn'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --disable-auto "$PR_URL" || true
