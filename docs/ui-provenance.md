@@ -27,6 +27,8 @@ The hero is original contour linework on canvas with CSS halftone printing plate
 It paints once at rest, coalesces pointer input into one frame, and uses no text,
 external assets or animation library. Click and Konami input deform the contours.
 Primary touch input uses only finite CSS plate registration (no canvas bitmap).
+On coarse-primary pointers the separate code backdrop paints once and stays
+static (no drift or pointer heat).
 The field pauses offscreen/hidden; reduced motion leaves static artwork. Visual tests
 retain the canvas paint signal before capturing. The existing CI fontconfig
 remains compatible; the new canvas no longer relies on a monospace fallback.

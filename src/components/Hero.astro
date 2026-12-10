@@ -369,6 +369,11 @@ const t = getContent(lang);
     .hero[data-hero-backdrop-mode='code'] .hero-backdrop {
       display: block;
     }
+    /* Coarse-primary pointers get the painted code field without its slow
+       drift: a static bitmap, repainted only on resize/theme changes. */
+    .hero[data-hero-backdrop-mode='code'] .hero-backdrop-drift {
+      animation: none;
+    }
   }
   @media (scripting: none) {
     .hero-backdrop {
