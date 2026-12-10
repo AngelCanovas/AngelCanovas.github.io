@@ -25,12 +25,7 @@ TypeScript 7.0.2 fails clean installation because those peer requirements do not
 overlap. Do not use `--force` or `--legacy-peer-deps` to bypass that boundary.
 The dependency bot temporarily excludes incompatible TypeScript releases and
 Node-type major bumps; review these exclusions when upstream support or the
-runtime major changes. Dependabot _npm patch_ updates auto-merge once every
-required check passes (`.github/workflows/dependabot-auto-merge.yml`, backed
-by the repository's auto-merge setting); minor, major and GitHub Actions
-updates are always reviewed and merged manually. A merge made with
-`GITHUB_TOKEN` does not itself trigger the `main` CI/deploy run, so an
-auto-merged patch reaches production at the next human push.
+runtime major changes.
 
 Astro 7.4.14 is the current stable release. Its `http-cache-semantics ^4.3.0`
 dependency is satisfied by the vendored 4.3.0 fork through the root `overrides`
