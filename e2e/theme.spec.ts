@@ -10,6 +10,7 @@ test.describe('theme toggle', () => {
   test('opens in dark regardless of the system preference', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
+    await page.locator('[data-style-toggle]').click();
     const toggle = page.locator('[data-theme-toggle]');
     const lightMeta = page.locator('meta[name="theme-color"]').first();
     const darkMeta = page.locator('meta[name="theme-color"]').nth(1);
@@ -58,6 +59,7 @@ test.describe('theme toggle', () => {
 
   test('starts dark, toggles and persists the choice across reloads', async ({ page }) => {
     await page.goto('/');
+    await page.locator('[data-style-toggle]').click();
     const toggle = page.locator('[data-theme-toggle]');
     const root = page.locator('html');
 
@@ -79,6 +81,7 @@ test.describe('theme toggle', () => {
 
   test('synchronizes choices and cleared preferences across tabs', async ({ page, context }) => {
     await page.goto('/');
+    await page.locator('[data-style-toggle]').click();
     const other = await context.newPage();
     await other.goto('/');
     const toggle = page.locator('[data-theme-toggle]');

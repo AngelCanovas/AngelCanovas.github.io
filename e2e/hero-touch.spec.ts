@@ -32,6 +32,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
             errors.push(message.text());
         });
         await page.goto(path);
+        await page.locator('[data-style-toggle]').dispatchEvent('click');
         await page.evaluate(() => document.fonts.ready);
         const atmosphere = page.locator('.hero-atmosphere');
         await expect(atmosphere).toBeHidden();
@@ -108,8 +109,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
       });
       const page = await context.newPage();
       await page.goto('/');
-      await expect(page.locator('[data-technical-graph]')).toBeVisible();
-      await expect(page.locator('#hero-canvas')).toBeHidden();
+      await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
+      await expect(page.locator('[data-technical-graph]')).toBeHidden();
+      await expect(page.locator('#hero-canvas')).not.toHaveAttribute('data-ready');
       await expect(page.locator('h1')).toBeVisible();
       await context.close();
     });

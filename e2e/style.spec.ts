@@ -34,6 +34,8 @@ for (const route of ['/', '/es/']) {
     });
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
+    await page.locator('[data-style-toggle]').click();
+    await page.locator('[data-style-toggle]').click();
     const name = page.locator('.hero-name');
     const spans = name.locator(':scope > span');
     for (const mode of ['technical', 'noir', 'original', 'editorial']) {
@@ -95,6 +97,8 @@ for (const route of ['/', '/es/']) {
     });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(route);
+    await page.locator('[data-style-toggle]').click();
+    await page.locator('[data-style-toggle]').click();
     const root = page.locator('html');
     const button = page.locator('[data-style-toggle]');
     const progress = page.locator('[data-style-progress-backdrop]');
@@ -165,6 +169,8 @@ test('restores the reading position when the viewport moves while a style change
     Object.defineProperty(Math, 'random', { value: () => 0.51, configurable: true });
   });
   await page.goto('/');
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
   await page.evaluate(() => window.scrollTo({ top: 4_000, behavior: 'instant' }));
   await page.evaluate(() => {
     // Scroll anchoring would itself protect the view, so the check owns the move.
@@ -186,6 +192,8 @@ test('automatically cycles styles and the progress control pauses and resumes th
     Object.defineProperty(Math, 'random', { value: () => 0.51, configurable: true });
   });
   await page.goto('/');
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
   const root = page.locator('html');
   const progress = page.locator('[data-style-progress-backdrop]');
   const progressControl = page.locator('[data-style-progress-control]');
@@ -247,6 +255,8 @@ for (const initial of [true, false]) {
     await page.emulateMedia({ reducedMotion: initial ? 'reduce' : 'no-preference' });
     await page.clock.install();
     await page.goto('/');
+    await page.locator('[data-style-toggle]').click();
+    await page.locator('[data-style-toggle]').click();
     if (!initial) {
       await page.clock.runFor(4_000);
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -417,6 +427,9 @@ test('keeps the noir name in three independent Hero rows', async ({ page }) => {
     Object.defineProperty(Math, 'random', { value: () => 0.76, configurable: true });
   });
   await page.goto('/');
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
   const name = page.locator('.hero-name');
   const rows = name.locator(':scope > span');
   await expect(page.locator('html')).toHaveAttribute('data-style', 'noir');
@@ -437,6 +450,8 @@ test('theme changes show a visual transition and the progress pipe stays visible
     Object.defineProperty(Math, 'random', { value: () => 0.51, configurable: true });
   });
   await page.goto('/');
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
   const root = page.locator('html');
   const button = page.locator('[data-style-toggle]');
   const tube = page.locator('[data-style-progress-tube]');
@@ -471,22 +486,17 @@ test('theme changes show a visual transition and the progress pipe stays visible
     .toBeNull();
 });
 
-test('chooses a fresh random style on every load instead of restoring storage', async ({
+test('always starts in the original blue style on every load instead of restoring storage', async ({
   page,
 }) => {
   await page.addInitScript(() => {
-    const load = Number(sessionStorage.getItem('style-test-load') ?? '0');
-    sessionStorage.setItem('style-test-load', String(load + 1));
     localStorage.setItem('page-style', 'editorial');
-    Object.defineProperty(Math, 'random', {
-      value: () => (load === 0 ? 0.01 : 0.51),
-      configurable: true,
-    });
+    Object.defineProperty(Math, 'random', { value: () => 0.51, configurable: true });
   });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-style', 'technical');
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
 });
 
 test('invalid storage, reduced motion and no-JS graph fallback', async ({ browser }) => {
@@ -497,7 +507,7 @@ test('invalid storage, reduced motion and no-JS graph fallback', async ({ browse
   });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-style', 'technical');
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
   await expect(page.locator('[data-signal]').first()).toHaveCSS('animation-name', 'none');
   await page.mouse.move(900, 300);
   await expect(page.locator('[data-technical-graph]')).not.toHaveAttribute(
@@ -512,7 +522,8 @@ test('invalid storage, reduced motion and no-JS graph fallback', async ({ browse
   });
   const fallback = await noJs.newPage();
   await fallback.goto('/es/');
-  await expect(fallback.locator('[data-technical-graph]')).toBeVisible();
+  await expect(fallback.locator('html')).toHaveAttribute('data-style', 'original');
+  await expect(fallback.locator('[data-technical-graph]')).toBeHidden();
   await expect(fallback.locator('.hero-name')).toBeVisible();
   await noJs.close();
 });
@@ -521,10 +532,10 @@ test('noir bonfire keeps its hilt above the flame and responds to a fine pointer
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.addInitScript(() => {
-    Object.defineProperty(Math, 'random', { value: () => 0.76, configurable: true });
-  });
   await page.goto('/');
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
+  await page.locator('[data-style-toggle]').click();
   const artwork = page.locator('[data-noir-bonfire]');
   await expect(page.locator('html')).toHaveAttribute('data-style', 'noir');
   await expect(artwork.locator('[data-sword-orientation]')).toHaveAttribute(
@@ -562,14 +573,12 @@ for (const mode of ['original', 'editorial', 'technical', 'noir']) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.addInitScript((theme) => localStorage.setItem('theme', theme), colorScheme);
-      await page.addInitScript((style) => {
-        const values = { original: 0.01, editorial: 0.26, technical: 0.51, noir: 0.76 } as const;
-        Object.defineProperty(Math, 'random', {
-          value: () => values[style as keyof typeof values],
-          configurable: true,
-        });
-      }, mode);
       await page.goto('/');
+      const clicks = { original: 0, editorial: 1, technical: 2, noir: 3 }[mode] ?? 0;
+      for (let i = 0; i < clicks; i++) {
+        await page.locator('[data-style-toggle]').click();
+      }
+      await page.mouse.move(0, 0);
       const progress = page.locator('[data-style-progress-backdrop]');
       const progressControl = page.locator('[data-style-progress-control]');
       await expect(progress).toHaveAttribute('aria-hidden', 'true');
@@ -580,8 +589,11 @@ for (const mode of ['original', 'editorial', 'technical', 'noir']) {
         await expect(page.locator('#hero-canvas')).toHaveAttribute('data-ready', 'true', {
           timeout: 10000,
         });
-        await page.waitForTimeout(500);
       }
+      await page.waitForTimeout(500);
+      await expect
+        .poll(() => page.locator('html').getAttribute('data-style-transition'))
+        .toBeNull();
       const name = `${mode}-${colorScheme}`;
       if (process.platform === 'linux') {
         await expect(page).toHaveScreenshot(`${name}.png`, {
@@ -618,6 +630,8 @@ test('technical touch input and live reduced-motion preference remain static', a
   });
   const page = await context.newPage();
   await page.goto('/');
+  await page.locator('[data-style-toggle]').dispatchEvent('click');
+  await page.locator('[data-style-toggle]').dispatchEvent('click');
   const graph = page.locator('[data-technical-graph]');
   await expect(graph).toBeVisible();
   await page.locator('#hero').tap({ position: { x: 300, y: 700 } });

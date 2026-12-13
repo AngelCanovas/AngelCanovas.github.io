@@ -5,6 +5,7 @@
     'Noto Sans', 'Liberation Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
   --heading-font: 'Raleway', sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --nav-font: var(--heading-font);
   --background-color: light-dark(#f6f3eb, #191a18);
   --default-color: light-dark(#41433c, #d1cec4);
@@ -26,7 +27,7 @@
   --title-space: 44px;
   --title-size: clamp(2.5rem, 4.5vw, 4rem);
   --title-gap: 24px;
-  --control-size: 40px;
+  --control-size: 44px;
 }
 :root[data-theme='light'] {
   color-scheme: light;

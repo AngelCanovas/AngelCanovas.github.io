@@ -32,26 +32,9 @@ export function initCvCopy(): void {
 }
 
 async function writeClipboard(text: string): Promise<void> {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return;
-    } catch {
-      // Permission denied or a non-secure context: fall through to execCommand.
-    }
-  }
-
-  // Fallback for non-secure contexts, permission denials and older engines.
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.setAttribute('readonly', '');
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.focus();
-  textarea.select();
-  textarea.setSelectionRange(0, text.length);
-  const copied = document.execCommand('copy');
-  textarea.remove();
-  if (!copied) throw new Error('copy command failed');
+  // The deprecated execCommand('copy') fallback was removed: on a secure
+  // context (https or localhost) the Clipboard API is the supported path, and
+  // when it is unavailable or denied the caller already reports the failure.
+  if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+  await navigator.clipboard.writeText(text);
 }

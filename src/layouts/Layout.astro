@@ -2,7 +2,7 @@
 import { withBase } from '../lib/base-path';
 import { ClientRouter } from 'astro:transitions';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import '@fontsource/raleway/latin-700.css';
+import '../styles/raleway.css';
 import '../styles/fonts.css';
 import '../styles/main.css';
 import raleway700 from '@fontsource/raleway/files/raleway-latin-700-normal.woff2?url';
@@ -42,7 +42,7 @@ const otherLocales = (['en_US', 'es_ES', 'fr_FR'] as const).filter(
 const ogImage = absoluteUrl('/og-image.jpg');
 const skipLabel = ui.skipLink;
 const isCv = canonicalPath.startsWith('/cv');
-const preloadFonts = isCv ? [robotoVariable] : [raleway700, robotoVariable];
+const preloadFonts = [raleway700, robotoVariable];
 
 const schema = Astro.props.profile
   ? buildProfilePageSchema({ lang, url: canonicalURL, personUrl: absoluteUrl('/'), image: ogImage })
@@ -52,7 +52,7 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} data-style="technical">
+<html lang={meta.htmlLang} data-style="original">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,6 +64,7 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={personal.fullName} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content={Astro.props.robots ?? 'index, follow'} />
     <meta
       name="theme-color"
@@ -74,16 +75,10 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     {!isCv && <meta name="theme-color" content="#191a18" media="all" data-theme="dark" />}
     <meta name="color-scheme" content={isCv ? 'light' : 'dark'} />
 
-    <!-- Choose a fresh visual style before first paint (the button can cycle it later). -->
+    <!-- Always start in the original blue style before first paint (the button can cycle it later). -->
     <script is:inline>
       (() => {
-        try {
-          const styles = ['original', 'editorial', 'technical', 'noir'];
-          const index = Math.min(styles.length - 1, Math.floor(Math.random() * styles.length));
-          document.documentElement.dataset.style = styles[index] ?? 'technical';
-        } catch {
-          document.documentElement.dataset.style = 'technical';
-        }
+        document.documentElement.dataset.style = 'original';
         try {
           const stored = localStorage.getItem('theme');
           if (stored === 'light' || stored === 'dark') {
@@ -130,7 +125,7 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
 
     <!-- Structured data -->
     {schema && <script type="application/ld+json" is:inline set:html={safeJson(schema)}></script>}
-    <ClientRouter />
+    {!isCv && <ClientRouter />}
     <slot name="head" />
   </head>
 

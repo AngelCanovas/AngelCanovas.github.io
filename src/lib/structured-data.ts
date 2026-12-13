@@ -90,7 +90,7 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
       '@type': 'Occupation',
       name: about.role,
       occupationalCategory: 'Software Development',
-      skills: allSkills,
+      skills: allSkills.slice(0, MAX_SKILLS),
     },
     alumniOf: schools.map((name) => ({ '@type': 'EducationalOrganization', name })),
     hasCredential: resume.certifications.map((certification) => {
