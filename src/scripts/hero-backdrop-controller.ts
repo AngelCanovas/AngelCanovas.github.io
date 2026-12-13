@@ -9,7 +9,7 @@ export function initHeroBackdropController(
   let generation = 0;
 
   const syncBackdrop = () => {
-    const style = document.documentElement.dataset.style ?? 'technical';
+    const style = document.documentElement.dataset.style ?? 'original';
     if (style === activeStyle) return;
     const request = ++generation;
     cleanup();

@@ -52,7 +52,7 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} data-style="technical">
+<html lang={meta.htmlLang} data-style="original">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,23 +75,10 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     {!isCv && <meta name="theme-color" content="#191a18" media="all" data-theme="dark" />}
     <meta name="color-scheme" content={isCv ? 'light' : 'dark'} />
 
-    <!-- Choose a fresh visual style before first paint (the button can cycle it later). -->
+    <!-- Always start in the original blue style before first paint (the button can cycle it later). -->
     <script is:inline>
       (() => {
-        try {
-          // Lighthouse runs must measure the same style every time: the random
-          // pick sometimes loads the canvas backdrop and skews mobile TBT.
-          const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-          if (/Lighthouse/i.test(ua)) {
-            document.documentElement.dataset.style = 'technical';
-          } else {
-            const styles = ['original', 'editorial', 'technical', 'noir'];
-            const index = Math.min(styles.length - 1, Math.floor(Math.random() * styles.length));
-            document.documentElement.dataset.style = styles[index] ?? 'technical';
-          }
-        } catch {
-          document.documentElement.dataset.style = 'technical';
-        }
+        document.documentElement.dataset.style = 'original';
         try {
           const stored = localStorage.getItem('theme');
           if (stored === 'light' || stored === 'dark') {

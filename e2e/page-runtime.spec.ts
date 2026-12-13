@@ -43,7 +43,7 @@ for (const route of ['/cv/', '/cv/es/', '/404.html']) {
         /\/(?:hero-code-backdrop|hero-backdrop)\.[^/]+\.js$/.test(script.path),
       ),
     ).toBe(false);
-    await expect(page.locator('html')).toHaveAttribute('data-style', 'technical');
+    await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
     const greeting = await page.locator('body').getAttribute('data-console-message');
     expect(greeting).toBeTruthy();
     expect(messages.some((message) => message.includes(greeting ?? ''))).toBe(true);

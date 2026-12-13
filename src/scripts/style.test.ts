@@ -2,7 +2,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import {
   initStyleToggle,
-  randomStyle,
   resolveStyle,
   STYLE_AUTO_INTERVAL_MS,
   STYLE_PROGRESS_WARNING_MS,
@@ -25,12 +24,7 @@ it('accepts the four styles and a 30-second automatic interval', () => {
   expect(STYLE_AUTO_INTERVAL_MS).toBe(30_000);
   expect(STYLE_PROGRESS_WARNING_MS).toBe(5_000);
   for (const style of STYLES) expect(resolveStyle(style)).toBe(style);
-  for (const value of [null, '', 'dark', 'sepia']) expect(resolveStyle(value)).toBe('technical');
-  expect(randomStyle(() => 0)).toBe('original');
-  expect(randomStyle(() => 0.25)).toBe('editorial');
-  expect(randomStyle(() => 0.5)).toBe('technical');
-  expect(randomStyle(() => 0.75)).toBe('noir');
-  expect(randomStyle(() => 0.999)).toBe('noir');
+  for (const value of [null, '', 'dark', 'sepia']) expect(resolveStyle(value)).toBe('original');
 });
 
 it('cycles through all styles and ignores the previous stored style independently of theme', () => {
@@ -217,23 +211,18 @@ it('tolerates unavailable storage', () => {
   vi.restoreAllMocks();
 });
 
-it('chooses a random style in the head bootstrap before client modules', () => {
+it('always chooses the original blue style in the head bootstrap before client modules', () => {
   const layout = readFileSync('src/layouts/Layout.astro', 'utf8');
   const script = layout.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1];
   expect(script).toBeTruthy();
-  for (const [random, expected] of [
-    [0, 'original'],
-    [0.25, 'editorial'],
-    [0.5, 'technical'],
-    [0.75, 'noir'],
-  ] as const) {
+  for (const random of [0, 0.25, 0.5, 0.75, 0.999]) {
     const root = { dataset: {} as Record<string, string> };
     runInNewContext(script!, {
       document: { documentElement: root },
       localStorage: { getItem: (key: string) => (key === STYLE_KEY ? 'editorial' : 'dark') },
       Math: { floor: Math.floor, min: Math.min, random: () => random },
     });
-    expect(root.dataset.style).toBe(expected);
+    expect(root.dataset.style).toBe('original');
     expect(root.dataset.theme).toBe('dark');
   }
 });

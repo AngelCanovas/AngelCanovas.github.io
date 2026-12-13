@@ -13,6 +13,7 @@ test('orange style removes the dotted atmosphere but keeps interactive curved li
   page,
 }) => {
   await page.goto('/');
+  await page.locator('[data-style-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('data-style', 'editorial');
   await expect(page.locator('.hero-atmosphere')).toHaveCSS('display', 'none');
   await expect(page.locator('[data-technical-graph]')).toHaveCSS('display', 'none');
@@ -32,6 +33,8 @@ for (const width of [375, 1440]) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.addInitScript((theme) => localStorage.setItem('theme', theme), colorScheme);
       await page.goto('/');
+      await page.locator('[data-style-toggle]').dispatchEvent('click');
+      await expect(page.locator('html')).toHaveAttribute('data-style', 'editorial');
       await expect(page.locator('#header')).toHaveCSS('transition-duration', '0s');
       await expect(page.locator('.service-number, .section-number')).toHaveCount(0);
       await expect(page.locator('.hero-atmosphere')).toHaveAttribute('aria-hidden', 'true');
@@ -95,9 +98,7 @@ test('depth responds to scroll and resets on a live motion preference', async ({
   expect(errors).toEqual([]);
 });
 
-test('default technical content and its static field are usable without JavaScript', async ({
-  browser,
-}) => {
+test('default original content is usable without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 375, height: 812 },
@@ -105,7 +106,8 @@ test('default technical content and its static field are usable without JavaScri
   const page = await context.newPage();
   await page.goto('/es/');
   await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('[data-technical-graph]')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
+  await expect(page.locator('[data-technical-graph]')).toBeHidden();
   await expect(page.locator('#navmenu a[href="#portfolio"]')).toBeVisible();
   await expect(page.locator('.hero-actions [download]')).toHaveAttribute('href', /\.pdf$/);
   await context.close();

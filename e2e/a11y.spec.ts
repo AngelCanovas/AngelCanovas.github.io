@@ -168,14 +168,16 @@ test.describe('progress control keyboard focus', () => {
       for (const [index, style] of ['original', 'editorial', 'technical', 'noir'].entries()) {
         test(`rendered focus contrast ${style} ${theme} ${route}`, async ({ page }) => {
           await page.addInitScript(
-            ({ index, theme, lang }) => {
-              Math.random = () => (index + 0.1) / 4;
+            ({ theme, lang }) => {
               localStorage.setItem('theme', theme);
               localStorage.setItem('lang', lang);
             },
             { index, theme, lang: route === '/' ? 'en' : 'es' },
           );
           await page.goto(route);
+          for (let i = 0; i < index; i++) {
+            await page.locator('[data-style-toggle]').click();
+          }
           await expect(page.locator('html')).toHaveAttribute('data-style', style);
           await page.evaluate(() => {
             const hero = document.querySelector('#hero')!;
