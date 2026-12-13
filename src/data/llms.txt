@@ -1,14 +1,15 @@
 # Angel Cánovas Mula
 
-> Full-Stack Java Engineer based in Murcia, Spain. 5+ years at Capgemini building secure enterprise applications for the French Ministry of National Education (Livret de Parcours Inclusif, Faits Établissement). Java, Spring Boot, Spring Security, JPA/Hibernate, Angular, IBM DB2. Cybersecurity-trained (official Máster de FP, 8.83/10). Available for 100% remote roles (CET).
+> Full-Stack Java Engineer based in Murcia, Spain. 5+ years at Capgemini building secure enterprise applications for the French Ministry of National Education (Livret de Parcours Inclusif, Faits Établissement). Java, Spring Boot, Spring Security, JPA/Hibernate, Angular, IBM DB2. Cybersecurity-trained (official Vocational Training specialisation course, 8.83/10). Available for remote roles in the EU (open to hybrid in Spain).
 
 Key facts:
 
 - Name: Angel Cánovas Mula
-- Role: Full-Stack Java Engineer / Secure Software Engineer
-- Location: Murcia, Spain — 100% remote (CET)
+- Role: Full-Stack Java Engineer / Java Backend Engineer / Secure Software Engineer
+- Location: Murcia, Spain — Remote-first across the EU (CET), open to hybrid in Spain
 - Experience: 5+ years at Capgemini (Jun 2021 – present)
 - Languages: Spanish (native), English (C1), French (B1)
+- Work authorization: Authorized to work in the EU (Spain-based, CET); remote-first across the EU, open to hybrid in Spain
 - Email: aca_dev@hotmail.com
 - LinkedIn: https://www.linkedin.com/in/angel-c%C3%A1novas-mula-5a49a72a9
 - GitHub: https://github.com/AngelCanovas
@@ -40,6 +41,8 @@ Key facts:
 
 ## Optional
 
+- [Machine-readable profile (JSON)]({{SITE_URL}}/profile.json)
+- Last updated: {{LAST_UPDATED}}
 - [Sitemap]({{SITE_URL}}/sitemap.xml)
 - [Spanish homepage]({{SITE_URL}}/es/)
 - [French homepage]({{SITE_URL}}/fr/)

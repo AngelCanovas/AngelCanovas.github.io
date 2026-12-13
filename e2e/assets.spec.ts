@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { getContentLastModified } from '../src/lib/content-date';
 import { execFile } from 'node:child_process';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -52,7 +53,7 @@ test('sitemap dates match the last GitHub content change to the CV', async ({ re
   expect(entries).toEqual(
     ['/', '/es/', '/fr/', '/cv/', '/cv/es/', '/cv/fr/'].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastmod: '2026-12-10',
+      lastmod: getContentLastModified(),
     })),
   );
 });

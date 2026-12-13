@@ -61,7 +61,7 @@ const factColumns = [
                     <dd>
                       {fact.email ? (
                         <a
-                          href="#contact"
+                          href={`mailto:${emailUser}@${emailDomain}`}
                           data-email-link
                           data-email-user={emailUser}
                           data-email-domain={emailDomain}

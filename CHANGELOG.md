@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Always start the portfolio in the original blue style on every load.
+- Refresh CV content: dated LPI outcomes, EU remote/hybrid availability,
+  role-targeted CV titles and keywords, server-side mailto links, balanced
+  JSON-LD skills with portrait image and dateModified, per-locale Open
+  Graph cards, a machine-readable /profile.json and build-generated
+  sitemap dates.
+
 ## 1.3.0 — 2026-10-13
 
 Cycle the four visual styles automatically every 30 seconds with a themed

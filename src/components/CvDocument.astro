@@ -1,5 +1,4 @@
 ---
-import { withBase } from '../lib/base-path';
 import { personal } from '../data/site';
 import PeriodRange from './PeriodRange.astro';
 import { getContent, type Lang } from '../lib/i18n';
@@ -81,7 +80,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     <ul class="cv-contact" role="list">
       <li>
         <a
-          href={withBase('/#contact')}
+          href={`mailto:${emailUser}@${emailDomain}`}
           itemprop="email"
           data-email-link
           data-email-user={emailUser}

@@ -9,5 +9,6 @@ Allow: /
 # Full CV (plain text): {{SITE_URL}}/llms-full.txt
 # Full CV en español: {{SITE_URL}}/llms-full-es.txt
 # CV complet en français : {{SITE_URL}}/llms-full-fr.txt
+# Machine-readable profile (JSON): {{SITE_URL}}/profile.json
 
 Sitemap: {{SITE_URL}}/sitemap.xml

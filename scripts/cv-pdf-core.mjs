@@ -1,4 +1,4 @@
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 /** Shared CV PDF rendering, used by the manual CV PDF refresh script. */
 export const CV_PAGES = [
@@ -48,7 +48,14 @@ export async function renderCvPdf(context, { origin, route, target }) {
 
     const size = statSync(target).size;
     if (size < MIN_PDF_BYTES) throw new Error(`${target} looks empty (${size} bytes)`);
-    return { structure, size };
+
+    const pages = [
+      ...readFileSync(target)
+        .toString('latin1')
+        .matchAll(/\/Type\s*\/Page[^s]/g),
+    ].length;
+    if (pages !== 2) throw new Error(`${target} must be 2 pages, found ${pages}`);
+    return { structure, size, pages };
   } finally {
     await tab.close();
   }
