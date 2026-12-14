@@ -20,13 +20,31 @@ const MONTHS: Record<string, string> = {
   abr: '04',
   ago: '08',
   dic: '12',
+  mai: '05',
+  juin: '06',
+  jui: '06',
+  juillet: '07',
+  août: '08',
+  aoû: '08',
+  septembre: '09',
+  sept: '09',
+  octobre: '10',
+  novembre: '11',
+  décembre: '12',
+  déc: '12',
+  février: '02',
+  fév: '02',
+  janvier: '01',
+  mars: '03',
+  avril: '04',
 };
 
 /** `"Jun 2021"` → `"2021-06"`; `"2024"` → `"2024"`; `"present"` → `""`. */
 function toIso(value: string): string {
   const monthFirst = value.match(/^([A-Za-zÁ-ÿ]{3,})\s+(\d{4})/);
   if (monthFirst) {
-    const month = MONTHS[monthFirst[1].slice(0, 3).toLowerCase()];
+    const word = monthFirst[1].toLowerCase();
+    const month = MONTHS[word] ?? MONTHS[word.slice(0, 3)];
     return month ? `${monthFirst[2]}-${month}` : monthFirst[2];
   }
   return value.match(/^(\d{4})/)?.[1] ?? '';

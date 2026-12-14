@@ -74,3 +74,11 @@ describe('readingMinutes', () => {
     expect(readingMinutes([paragraph, paragraph])).toBe(4);
   });
 });
+
+describe('splitPeriod (French months)', () => {
+  it('parses French month names to ISO dates', () => {
+    expect(splitPeriod('Juin 2021 — aujourd’hui').startIso).toBe('2021-06');
+    expect(splitPeriod('juillet 2020 — août 2021').endIso).toBe('2021-08');
+    expect(splitPeriod('février 2019 — décembre 2020').startIso).toBe('2019-02');
+  });
+});

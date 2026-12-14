@@ -28,10 +28,11 @@ files without hard-coding the base path.
 
 ## Title metadata
 
-The document title now names the target role instead of the generic `CV` suffix:
-`Angel Cánovas Mula — Full-Stack Java Engineer` (EN) and `... — Ingeniero
-Full-Stack Java` (ES). This is what search results and browser tabs show when a
-recruiter opens the page.
+The document titles name the target role instead of a generic suffix:
+`Angel Cánovas Mula - Full-Stack Java Engineer (Online CV)` (EN),
+`... - Ingeniero Full-Stack Java (CV online)` (ES) and
+`... - Ingénieur Full-Stack Java (CV en ligne)` (FR). The same titles become
+the PDF document titles when the canonical PDFs are rendered.
 
 ## Recruiter content pass
 
@@ -50,8 +51,8 @@ new facts:
 - the `Also used` skills block keeps the technologies Angel uses at work or in
   his cybersecurity training (Laravel, JSP, JBoss, Tomcat, Elasticsearch,
   Node.js, Python, Bash); education years were removed to reduce age bias;
-- the downloadable PDFs were regenerated from the updated master Markdown and
-  remain two pages.
+- the downloadable PDFs were rendered from the updated HTML CV and remain two pages (the render
+  script now asserts the page count).
 
 The full research guide and the 543 video cards stay outside this repository, in
 `~/cv/` and in the job-search knowledge base. This repository keeps only the
