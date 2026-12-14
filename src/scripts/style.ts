@@ -17,12 +17,7 @@ const SCROLL_GESTURES: ReadonlyArray<[keyof WindowEventMap, AddEventListenerOpti
 ];
 
 export function resolveStyle(value: string | null | undefined): PageStyle {
-  return STYLES.find((style) => style === value) ?? 'technical';
-}
-
-export function randomStyle(random: () => number = Math.random): PageStyle {
-  const index = Math.min(STYLES.length - 1, Math.floor(random() * STYLES.length));
-  return STYLES[index] ?? STYLES[0];
+  return STYLES.find((style) => style === value) ?? 'original';
 }
 
 export function initStyleToggle(): void {

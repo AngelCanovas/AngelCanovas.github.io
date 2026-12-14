@@ -101,6 +101,20 @@ it('invalidates pending imports and observations on cleanup', async () => {
   expect(waves).not.toHaveBeenCalled();
 });
 
+it('does not load the waves renderer on coarse-primary pointers', async () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse') }));
+  const waves = vi.fn(() => ({}));
+  vi.doMock('./hero-backdrop', waves);
+  const { root, canvas } = await mount('editorial');
+  await vi.dynamicImportSettled();
+  expect(waves).not.toHaveBeenCalled();
+  expect(root.dataset.heroBackdropMode).toBe('waves');
+  expect([canvas.width, canvas.height]).toEqual([300, 150]);
+  expect(canvas.dataset.ready).toBeUndefined();
+  // Visible and not hidden at mount: the paused sync starts unpaused.
+  expect(root.hasAttribute('data-hero-paused')).toBe(false);
+});
+
 it.each(['import', 'initialize'])(
   'handles %s failures without blocking later styles',
   async (step) => {

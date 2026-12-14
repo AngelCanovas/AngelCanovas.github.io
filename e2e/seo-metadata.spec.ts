@@ -6,6 +6,10 @@ import { withBase } from '../src/lib/base-path';
 
 const siteUrl = 'https://angelcanovas.github.io';
 const absoluteUrl = (path: string) => new URL(withBase(path, '/'), siteUrl).href;
+const ogImageFor = (lang: string) =>
+  absoluteUrl(
+    lang === 'es' ? '/og-image-es.jpg' : lang === 'fr' ? '/og-image-fr.jpg' : '/og-image.jpg',
+  );
 
 type SchemaNode = Record<string, unknown>;
 
@@ -57,7 +61,7 @@ const routes = [
   {
     path: '/cv/',
     lang: 'en',
-    title: 'Angel Cánovas Mula — Online CV',
+    title: 'Angel Cánovas Mula — Full-Stack Java Engineer (Online CV)',
     description:
       'Machine-readable online CV of Angel Cánovas Mula, Full-Stack Java Engineer: experience, skills, education, certifications and languages.',
     alternateEn: '/cv/',
@@ -70,7 +74,7 @@ const routes = [
   {
     path: '/cv/es/',
     lang: 'es',
-    title: 'Angel Cánovas Mula — CV online',
+    title: 'Angel Cánovas Mula — Ingeniero Full-Stack Java (CV online)',
     description:
       'CV online legible por máquinas de Angel Cánovas Mula, Ingeniero Full-Stack Java: experiencia, habilidades, formación, certificaciones e idiomas.',
     alternateEn: '/cv/',
@@ -83,7 +87,7 @@ const routes = [
   {
     path: '/cv/fr/',
     lang: 'fr',
-    title: 'Angel Cánovas Mula — CV en ligne',
+    title: 'Angel Cánovas Mula — Ingénieur Full-Stack Java (CV en ligne)',
     description:
       "CV en ligne lisible par les machines d'Angel Cánovas Mula, ingénieur Full-Stack Java : expérience, compétences, formation, certifications et langues.",
     alternateEn: '/cv/',
@@ -159,13 +163,13 @@ for (const route of routes) {
       expect(content('meta[property="og:description"]')).toBe(route.description);
       expect(content('meta[property="og:url"]')).toBe(canonical);
       expect(content('meta[property="og:locale"]')).toBe(meta.ogLocale);
-      expect(content('meta[property="og:image"]')).toBe(absoluteUrl('/og-image.jpg'));
+      expect(content('meta[property="og:image"]')).toBe(ogImageFor(route.lang));
       expect(content('meta[property="og:image:width"]')).toBe('1200');
       expect(content('meta[property="og:image:height"]')).toBe('630');
       expect(content('meta[name="twitter:card"]')).toBe('summary_large_image');
       expect(content('meta[name="twitter:title"]')).toBe(route.title);
       expect(content('meta[name="twitter:description"]')).toBe(route.description);
-      expect(content('meta[name="twitter:image"]')).toBe(absoluteUrl('/og-image.jpg'));
+      expect(content('meta[name="twitter:image"]')).toBe(ogImageFor(route.lang));
 
       const schemas = Array.from(
         document.querySelectorAll('script[type="application/ld+json"]'),
@@ -191,7 +195,7 @@ for (const route of routes) {
         expect(person.url).toBe(`${siteUrl}/`);
         expect(person.name).toBe(personal.fullName);
         expect(person.jobTitle).toBe(getContent(route.lang).about.role);
-        expect(person.image).toBe(absoluteUrl('/og-image.jpg'));
+        expect(person.image).toMatch(/\/_astro\/my-profile-img\.[^/]+\.webp$/);
       }
 
       for (const website of schemas.filter((schema) => schema['@type'] === 'WebSite')) {
@@ -204,7 +208,6 @@ for (const route of routes) {
       for (const key of [
         'experienceRequirements',
         'monthsOfExperience',
-        'email',
         'telephone',
         'birthDate',
       ]) {

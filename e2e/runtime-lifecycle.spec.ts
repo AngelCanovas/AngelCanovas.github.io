@@ -221,8 +221,6 @@ test('a late code chunk cannot replace the selected native waves renderer', asyn
   try {
     await page.goto('/');
     const toggle = page.locator('[data-style-toggle]');
-    await toggle.click();
-    await toggle.click();
     const chunk = await requested.promise;
     await expect(page.locator('#hero')).toHaveAttribute('data-hero-backdrop-mode', 'code');
     await toggle.click();
@@ -254,8 +252,6 @@ test('reselecting a cached code module paints again without fetching another chu
   });
   await page.goto('/');
   const toggle = page.locator('[data-style-toggle]');
-  await toggle.click();
-  await toggle.click();
   await expect.poll(() => canvasChecksum(page)).toBeGreaterThan(0);
   expect(requests).toBe(1);
   await toggle.click();
@@ -291,8 +287,6 @@ test('an aborted renderer chunk leaves complete content and shared controls usab
   await page.goto('/?runtime=abort');
   const content = await page.locator('main').textContent();
   const toggle = page.locator('[data-style-toggle]');
-  await toggle.click();
-  await toggle.click();
   await expect.poll(() => initializationErrors).toBe(1);
   expect((await page.locator('main').textContent()) === content).toBe(true);
   await expect(page.locator('footer')).toBeAttached();

@@ -35,6 +35,8 @@ describe('buildPersonSchema', () => {
 
   it('exposes a deduplicated, bounded skill list', () => {
     expect(base.knowsAbout.length).toBeLessThanOrEqual(14);
+    expect(base.knowsAbout).toContain('SAML2');
+    expect(base.knowsAbout).toContain('Liquibase');
     expect(new Set(base.knowsAbout).size).toBe(base.knowsAbout.length);
   });
 
@@ -51,6 +53,8 @@ describe('buildPersonSchema', () => {
     expect(base.hasOccupation['@type']).toBe('Occupation');
     expect(base.hasOccupation.name).toBe(content.en.about.role);
     expect(base.hasOccupation.skills.length).toBeGreaterThan(0);
+    expect(base.hasOccupation.skills.length).toBeLessThanOrEqual(14);
+    expect(base.hasOccupation.skills).toEqual(base.knowsAbout);
   });
 
   it.each(['en', 'es', 'fr'] as const)(

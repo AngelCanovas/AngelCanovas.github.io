@@ -12,6 +12,7 @@ export interface PersonSchemaInput {
 
 interface ProfilePageSchemaInput extends PersonSchemaInput {
   personUrl: string;
+  dateModified?: string;
 }
 
 interface PersonLanguage {
@@ -22,6 +23,32 @@ interface PersonLanguage {
 }
 
 const MAX_SKILLS = 14;
+/** Balanced picks across skill groups, so security/tooling are not crowded out. */
+const PREFERRED_SKILLS = [
+  'Java',
+  'Spring Boot',
+  'Spring Security',
+  'JPA/Hibernate',
+  'REST APIs',
+  'Angular',
+  'SQL',
+  'IBM DB2',
+  'Thymeleaf',
+  'Liquibase',
+  'SAML2',
+  'Docker',
+  'Linux',
+  'Scrum',
+] as const;
+
+function selectSkills(allSkills: readonly string[]): string[] {
+  const picked: string[] = PREFERRED_SKILLS.filter((skill) => allSkills.includes(skill));
+  for (const skill of allSkills) {
+    if (picked.length >= MAX_SKILLS) break;
+    if (!picked.includes(skill)) picked.push(skill);
+  }
+  return picked.slice(0, MAX_SKILLS);
+}
 const CREDENTIAL_SEPARATOR = ' — ';
 
 const LANGUAGE_CODES: Record<string, string> = {
@@ -61,6 +88,7 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
   const { about, resume, skills } = content;
 
   const allSkills = [...new Set(skills.groups.flatMap((group) => group.skills))];
+  const pickedSkills = selectSkills(allSkills);
   const schools = [...new Set(resume.education.map((entry) => entry.school))];
 
   return {
@@ -89,8 +117,8 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
     hasOccupation: {
       '@type': 'Occupation',
       name: about.role,
-      occupationalCategory: 'Software Development',
-      skills: allSkills,
+      occupationalCategory: 'Software and applications developers and analysts (ISCO-08 2512)',
+      skills: pickedSkills,
     },
     alumniOf: schools.map((name) => ({ '@type': 'EducationalOrganization', name })),
     hasCredential: resume.certifications.map((certification) => {
@@ -102,11 +130,17 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
       };
     }),
     sameAs: [personal.github, personal.linkedin],
-    knowsAbout: allSkills.slice(0, MAX_SKILLS),
+    knowsAbout: pickedSkills,
   } as const;
 }
 
-export function buildProfilePageSchema({ lang, url, personUrl, image }: ProfilePageSchemaInput) {
+export function buildProfilePageSchema({
+  lang,
+  url,
+  personUrl,
+  image,
+  dateModified,
+}: ProfilePageSchemaInput) {
   const { '@context': context, ...person } = buildPersonSchema({ lang, url: personUrl, image });
   return {
     '@context': context,
@@ -114,6 +148,7 @@ export function buildProfilePageSchema({ lang, url, personUrl, image }: ProfileP
     '@id': `${url}#profile`,
     url,
     inLanguage: lang,
+    ...(dateModified ? { dateModified } : {}),
     mainEntity: person,
   } as const;
 }

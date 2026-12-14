@@ -12,8 +12,10 @@ function luminance(rgb: number[]) {
 const pages = [
   { path: '/', name: 'portfolio EN' },
   { path: '/es/', name: 'portfolio ES' },
+  { path: '/fr/', name: 'portfolio FR' },
   { path: '/cv/', name: 'online CV EN' },
   { path: '/cv/es/', name: 'online CV ES' },
+  { path: '/cv/fr/', name: 'online CV FR' },
   { path: '/404.html', name: '404 page' },
 ];
 
@@ -166,14 +168,16 @@ test.describe('progress control keyboard focus', () => {
       for (const [index, style] of ['original', 'editorial', 'technical', 'noir'].entries()) {
         test(`rendered focus contrast ${style} ${theme} ${route}`, async ({ page }) => {
           await page.addInitScript(
-            ({ index, theme, lang }) => {
-              Math.random = () => (index + 0.1) / 4;
+            ({ theme, lang }) => {
               localStorage.setItem('theme', theme);
               localStorage.setItem('lang', lang);
             },
             { index, theme, lang: route === '/' ? 'en' : 'es' },
           );
           await page.goto(route);
+          for (let i = 0; i < index; i++) {
+            await page.locator('[data-style-toggle]').click();
+          }
           await expect(page.locator('html')).toHaveAttribute('data-style', style);
           await page.evaluate(() => {
             const hero = document.querySelector('#hero')!;

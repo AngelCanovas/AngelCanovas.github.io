@@ -1,6 +1,20 @@
 import { content, personal } from '../data/site';
 import type { Lang } from './types';
+import { formatNumber } from './format';
+import { localeTag } from './routes';
 import { siteUrl } from './site-url';
+
+const FULL_CV_TITLES: Record<Lang, string> = {
+  en: 'Full CV',
+  es: 'CV completo',
+  fr: 'CV complet',
+};
+
+const KEY_FIGURES_TITLES: Record<Lang, string> = {
+  en: 'Key figures',
+  es: 'Cifras clave',
+  fr: 'Chiffres clés',
+};
 
 /**
  * Render the full CV as plain Markdown (per llmstxt.org), built from the same
@@ -9,10 +23,10 @@ import { siteUrl } from './site-url';
  */
 export function buildLlmsFullText(lang: Lang = 'en'): string {
   const c = content[lang];
-  const { about, resume, skills, portfolio, notes, contact, cv } = c;
+  const { about, resume, skills, portfolio, services, stats, notes, contact, cv } = c;
   const lines: string[] = [];
 
-  lines.push(`# ${personal.fullName} — Full CV`, '');
+  lines.push(`# ${personal.fullName} — ${FULL_CV_TITLES[lang]}`, '');
   lines.push(
     `> ${about.role} · ${about.workModel} · ${about.location} · ${personal.email} · ${personal.github} · ${personal.linkedin}`,
     '',
@@ -20,6 +34,14 @@ export function buildLlmsFullText(lang: Lang = 'en'): string {
 
   lines.push(`## ${cv.summary}`, '');
   lines.push(about.summary, '', about.secureSummary, '', about.languages, '');
+
+  lines.push(`## ${KEY_FIGURES_TITLES[lang]}`, '');
+  for (const item of stats.items) {
+    lines.push(
+      `- ${item.label}: ${formatNumber(item.value, item.decimals, localeTag(lang))}${item.suffix}`,
+    );
+  }
+  lines.push('');
 
   lines.push(`## ${resume.experienceTitle}`, '');
   for (const job of resume.experience) {
@@ -64,6 +86,12 @@ export function buildLlmsFullText(lang: Lang = 'en'): string {
     }
   }
   lines.push('');
+
+  lines.push(`## ${services.title}`, '');
+  for (const service of services.items) {
+    lines.push(`### ${service.title}`, '', service.description, '');
+    lines.push(...service.points.map((point) => `- ${point}`), '');
+  }
 
   if (notes.enabled) {
     lines.push(`## ${notes.title}`, '');

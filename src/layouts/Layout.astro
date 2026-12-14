@@ -2,11 +2,13 @@
 import { withBase } from '../lib/base-path';
 import { ClientRouter } from 'astro:transitions';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import '@fontsource/raleway/latin-700.css';
+import '../styles/raleway.css';
 import '../styles/fonts.css';
 import '../styles/main.css';
 import raleway700 from '@fontsource/raleway/files/raleway-latin-700-normal.woff2?url';
 import robotoVariable from '@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2?url';
+import profileImage from '../assets/my-profile-img.webp';
+import { getContentLastModified } from '../lib/content-date';
 import { personal } from '../data/site';
 import { getContent, getSiteMeta, type Lang } from '../lib/i18n';
 import { buildProfilePageSchema } from '../lib/structured-data';
@@ -39,20 +41,31 @@ const frURL = absoluteUrl(Astro.props.alternateFr ?? '/fr/');
 const otherLocales = (['en_US', 'es_ES', 'fr_FR'] as const).filter(
   (locale) => locale !== meta.ogLocale,
 );
-const ogImage = absoluteUrl('/og-image.jpg');
+const ogImage = absoluteUrl(
+  lang === 'es' ? '/og-image-es.jpg' : lang === 'fr' ? '/og-image-fr.jpg' : '/og-image.jpg',
+);
+const portraitImage = absoluteUrl(profileImage.src);
+const [authorFirstName, ...authorRest] = personal.name.split(' ');
+const authorLastName = authorRest.join(' ');
 const skipLabel = ui.skipLink;
 const isCv = canonicalPath.startsWith('/cv');
-const preloadFonts = isCv ? [robotoVariable] : [raleway700, robotoVariable];
+const preloadFonts = [raleway700, robotoVariable];
 
 const schema = Astro.props.profile
-  ? buildProfilePageSchema({ lang, url: canonicalURL, personUrl: absoluteUrl('/'), image: ogImage })
+  ? buildProfilePageSchema({
+      lang,
+      url: canonicalURL,
+      personUrl: absoluteUrl('/'),
+      image: portraitImage,
+      dateModified: getContentLastModified(),
+    })
   : null;
 const fun = getContent(lang).fun;
 const htmlComment = fun.htmlComment.replace(/--/g, '—');
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} data-style="technical">
+<html lang={meta.htmlLang} data-style="original">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,6 +77,7 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={personal.fullName} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content={Astro.props.robots ?? 'index, follow'} />
     <meta
       name="theme-color"
@@ -74,16 +88,10 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     {!isCv && <meta name="theme-color" content="#191a18" media="all" data-theme="dark" />}
     <meta name="color-scheme" content={isCv ? 'light' : 'dark'} />
 
-    <!-- Choose a fresh visual style before first paint (the button can cycle it later). -->
+    <!-- Always start in the original blue style before first paint (the button can cycle it later). -->
     <script is:inline>
       (() => {
-        try {
-          const styles = ['original', 'editorial', 'technical', 'noir'];
-          const index = Math.min(styles.length - 1, Math.floor(Math.random() * styles.length));
-          document.documentElement.dataset.style = styles[index] ?? 'technical';
-        } catch {
-          document.documentElement.dataset.style = 'technical';
-        }
+        document.documentElement.dataset.style = 'original';
         try {
           const stored = localStorage.getItem('theme');
           if (stored === 'light' || stored === 'dark') {
@@ -100,9 +108,13 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     <link rel="alternate" hreflang="es" href={esURL} />
     <link rel="alternate" hreflang="fr" href={frURL} />
     <link rel="alternate" hreflang="x-default" href={enURL} />
+    <link rel="alternate" type="application/json" href={absoluteUrl('/profile.json')} />
+    <link rel="alternate" type="application/json" href={absoluteUrl('/profile.json')} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isCv ? 'profile' : 'website'} />
+    {isCv && <meta property="profile:first_name" content={authorFirstName} />}
+    {isCv && <meta property="profile:last_name" content={authorLastName} />}
     <meta property="og:site_name" content={personal.fullName} />
     <meta property="og:locale" content={meta.ogLocale} />
     {otherLocales.map((locale) => (
@@ -112,6 +124,8 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${personal.fullName} — ${ui.ogImageAlt}`} />
@@ -121,6 +135,8 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ui.ogImageAlt} />
+    <meta name="twitter:image:alt" content={ui.ogImageAlt} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32x32.png')} />
@@ -130,7 +146,7 @@ const htmlComment = fun.htmlComment.replace(/--/g, '—');
 
     <!-- Structured data -->
     {schema && <script type="application/ld+json" is:inline set:html={safeJson(schema)}></script>}
-    <ClientRouter />
+    {!isCv && <ClientRouter />}
     <slot name="head" />
   </head>
 

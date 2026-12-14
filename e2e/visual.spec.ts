@@ -9,6 +9,17 @@ const viewports = [
 ];
 
 async function ready(page: Page) {
+  // Product loads always start in the original style; reach the technical
+  // baseline with real toggle clicks so references stay comparable.
+  const toggle = page.locator('[data-style-toggle]');
+  if (await toggle.count()) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if ((await page.locator('html').getAttribute('data-style')) === 'technical') break;
+      await toggle.dispatchEvent('click');
+    }
+    await expect(page.locator('html')).toHaveAttribute('data-style', 'technical');
+    await expect.poll(() => page.locator('html').getAttribute('data-style-transition')).toBeNull();
+  }
   const progress = page.locator('[data-style-progress-backdrop]');
   const progressControl = page.locator('[data-style-progress-control]');
   if (await progress.count()) {
@@ -80,7 +91,7 @@ async function capture(target: Page | Locator, name: string, info: TestInfo) {
 
 test.use({ reducedMotion: 'reduce', locale: 'en-US', colorScheme: 'light' });
 test.beforeEach(async ({ page }) => {
-  // Visual references use the technical style baseline; product loads remain random.
+  // Visual references use the technical style baseline; product loads always start in original.
   await page.addInitScript(() => {
     Object.defineProperty(Math, 'random', { value: () => 0.51, configurable: true });
     const fixedNow = Date.now();

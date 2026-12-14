@@ -111,6 +111,10 @@ function initLabelBackdrop(root: HTMLElement, canvas: HTMLCanvasElement): () => 
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(any-hover: hover) and (any-pointer: fine)')
       : null;
+  // On coarse-primary devices the field is static: painted once (and on
+  // resize/theme changes) with no pointer heat and no CSS drift.
+  const coarsePointerQuery =
+    typeof window.matchMedia === 'function' ? window.matchMedia('(pointer: coarse)') : null;
   const schemeQuery =
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-color-scheme: dark)')
@@ -518,7 +522,8 @@ function initLabelBackdrop(root: HTMLElement, canvas: HTMLCanvasElement): () => 
   }
 
   function onPointerMove(event: PointerEvent) {
-    if (stopped || reducedMotion || event.pointerType !== 'mouse') return;
+    if (stopped || reducedMotion || coarsePointerQuery?.matches || event.pointerType !== 'mouse')
+      return;
     const point = canvasPoint(event.clientX, event.clientY);
     if (!point) return;
     pending = point;
@@ -530,7 +535,7 @@ function initLabelBackdrop(root: HTMLElement, canvas: HTMLCanvasElement): () => 
   }
 
   function onPointerDown(event: PointerEvent) {
-    if (stopped || reducedMotion) return;
+    if (stopped || reducedMotion || coarsePointerQuery?.matches) return;
     if (event.target instanceof Element && event.target.closest('a, button')) return;
     const point = canvasPoint(event.clientX, event.clientY);
     if (!point) return;
@@ -540,7 +545,7 @@ function initLabelBackdrop(root: HTMLElement, canvas: HTMLCanvasElement): () => 
 
   /** Easter egg: three rings sweep the grid when the Konami code lands. */
   function onKonami() {
-    if (stopped || reducedMotion) return;
+    if (stopped || reducedMotion || coarsePointerQuery?.matches) return;
     const now = performance.now();
     for (let index = 0; index < PING_MAX_ACTIVE; index += 1) {
       addPing(width * (0.5 + (index - 1) * 0.18), height * 0.5, now + index * 110);
@@ -650,9 +655,9 @@ export function initHeroCodeBackdrop(root: HTMLElement, canvas: HTMLCanvasElemen
   let visible = true;
 
   function syncInput() {
-    // The code field is also useful on touch screens. Pointer heat remains
-    // disabled there by `onPointerMove`, but the resting canvas and its slow
-    // drift still provide the requested full Hero background.
+    // The code field is also useful on touch screens, where it paints once
+    // and stays static: no pointer heat (`onPointerMove`/`onPointerDown`
+    // bail out on coarse-primary pointers) and no CSS drift (Hero styles).
     cleanupLabels ??= initLabelBackdrop(root, canvas);
   }
 

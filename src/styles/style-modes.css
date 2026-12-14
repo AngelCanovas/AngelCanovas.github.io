@@ -39,7 +39,7 @@
     display: none;
   }
   :root[data-style='technical'] .main .stats .stat-suffix {
-    color: light-dark(#b6dec7, #20533d);
+    color: light-dark(#20533d, #9ecbb0);
   }
   :root[data-style='original'] .hero {
     background:

@@ -1,7 +1,8 @@
 /**
- * Render the 1200x630 Open Graph card from the built home page so the social
- * preview always matches the real design. Runs after `astro build` and writes
- * dist/og-image.jpg.
+ * Render one 1200x630 Open Graph card per locale from the built home pages so
+ * the social preview always matches the real design in that language. Runs
+ * after `astro build` and writes dist/og-image.jpg (EN, the historical name),
+ * dist/og-image-es.jpg and dist/og-image-fr.jpg.
  */
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,23 +11,30 @@ import { startStaticServer } from './serve-dist.mjs';
 
 const DIST = process.argv[2] ?? 'dist';
 
-async function main() {
-  const { server, origin } = await startStaticServer({ root: DIST });
-  const browser = await chromium.launch();
+const LOCALES = [
+  { suffix: '', path: '/', lang: 'en', locale: 'en-US' },
+  { suffix: '-es', path: '/es/', lang: 'es', locale: 'es-ES' },
+  { suffix: '-fr', path: '/fr/', lang: 'fr', locale: 'fr-FR' },
+];
 
+async function renderOgImage(browser, origin, { suffix, path, lang, locale }) {
+  const context = await browser.newContext({
+    viewport: { width: 1200, height: 630 },
+    locale,
+    colorScheme: 'light',
+    reducedMotion: 'reduce',
+  });
   try {
-    const page = await browser.newPage({
-      viewport: { width: 1200, height: 630 },
-      locale: 'en-US',
-      colorScheme: 'light',
-      reducedMotion: 'reduce',
-    });
-    await page.addInitScript(() => {
-      Math.random = () => 0.3;
-      localStorage.setItem('lang', 'en');
-      localStorage.setItem('theme', 'light');
-    });
-    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    const page = await context.newPage();
+    await page.addInitScript(
+      ({ code }) => {
+        Math.random = () => 0.3;
+        localStorage.setItem('lang', code);
+        localStorage.setItem('theme', 'light');
+      },
+      { code: lang },
+    );
+    await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => {
       const hide = (selector) => {
         document.querySelectorAll(selector).forEach((element) => {
@@ -72,7 +80,7 @@ async function main() {
       }
     });
 
-    const target = join(DIST, 'og-image.jpg');
+    const target = join(DIST, `og-image${suffix}.jpg`);
     await page.screenshot({
       path: target,
       type: 'jpeg',
@@ -85,9 +93,17 @@ async function main() {
     if (size < 10_000) throw new Error(`${target} looks empty (${size} bytes)`);
     console.log(`[og-image] ${target} (${size} bytes)`);
   } finally {
-    await browser.close();
-    server.close();
+    await context.close();
   }
 }
 
-await main();
+const { server, origin } = await startStaticServer({ root: DIST });
+const browser = await chromium.launch();
+try {
+  for (const locale of LOCALES) {
+    await renderOgImage(browser, origin, locale);
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
