@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 import profileImage from '../assets/my-profile-img.webp';
-import { content } from '../data/site';
+import { content, personal } from '../data/site';
 import { getContentLastModified } from '../lib/content-date';
 import { absoluteUrl } from '../lib/site-url';
 import { buildPersonSchema } from '../lib/structured-data';
@@ -19,6 +19,7 @@ export const GET: APIRoute = () =>
         url: absoluteUrl('/'),
         image: absoluteUrl(profileImage.src),
       }),
+      email: personal.email,
       dateModified: getContentLastModified(),
       workAuthorization: content.en.about.workModel,
       links: {

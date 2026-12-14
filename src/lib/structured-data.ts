@@ -99,7 +99,6 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
     alternateName: personal.name,
     url,
     image,
-    email: personal.email,
     description: about.summary,
     jobTitle: about.role,
     address: {

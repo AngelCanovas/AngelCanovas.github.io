@@ -72,7 +72,7 @@ describe('buildPersonSchema', () => {
 
   it('never exposes data the CV omits', () => {
     const serialized = JSON.stringify(base);
-    expect(serialized).toContain(personal.email);
+    expect(serialized).not.toContain(personal.email);
     expect(serialized).not.toContain('+34');
     expect(serialized).not.toContain('dateOfBirth');
   });
@@ -145,7 +145,7 @@ describe('buildProfilePageSchema', () => {
     expect(schema.mainEntity).toEqual(person);
     expect(schema).not.toHaveProperty('dateCreated');
     expect(schema).not.toHaveProperty('dateModified');
-    expect(JSON.stringify(schema)).toContain(personal.email);
+    expect(JSON.stringify(schema)).not.toContain(personal.email);
     expect(JSON.stringify(schema)).not.toContain('birthDate');
   });
 });

@@ -6,7 +6,10 @@ test('the address never appears in the static HTML', async ({ request }) => {
   for (const path of ['/', '/es/', '/cv/', '/cv/es/']) {
     const html = await (await request.get(path)).text();
     expect(html, path).not.toContain(EMAIL);
-    expect(html, path).not.toContain('mailto:');
+    expect(html, path).not.toContain(`mailto:${EMAIL}`);
+    // Server-side mailto ships entity-encoded: functional without JS, but the
+    // plain address never appears as scrapeable text in the static HTML.
+    expect(html, path).toContain('mailto:aca_dev&#64;hotmail&#46;com');
     expect(html, path).toContain('data-email-link');
   }
 });
