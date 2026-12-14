@@ -9,7 +9,10 @@ distinction. A custom-domain build overrides the origin with `SITE_URL`; see
 It installs the pinned Node runtime and lockfile dependencies, validates source,
 unit tests, canonical PDFs, browser behavior/accessibility, visual references,
 both Lighthouse budgets, report privacy and the production build's root URLs.
-The security job uses checksum-verified Gitleaks to scan the committed `HEAD`
+Verification is split into parallel jobs behind the required `verify`
+aggregator (checks and build, four E2E shards, Lighthouse desktop and mobile),
+sharing one built `dist` artifact and a cache of the pinned Playwright
+browsers. The security job uses checksum-verified Gitleaks to scan the committed `HEAD`
 snapshot and all Git history reachable from the available local refs (`--all`).
 CI checks out full history with `fetch-depth: 0`; the scan is not limited to new
 commits and does not inspect uncommitted working-tree changes. ShellCheck checks
