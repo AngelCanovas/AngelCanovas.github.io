@@ -41,3 +41,10 @@ The installed fork is version 4.3.0; its upstream base is 4.3.0. The original
 upstream hashes and licenses remain intact; only the patched source hash changes.
 The rebase keeps upstream 4.3.0's response status and Vary semantics, then adds
 the stale-reuse guard and the linear tokenization above.
+
+## Registry overrides for Astro's SVG optimizer
+
+svgo 4.1.0 (through Astro) pins `css-select@^6` and `css-what@^7`, whose chain
+(including `domutils@3`) carries published advisories with no compatible 3.x/7.x
+fix. `package.json` overrides them to `css-select@^7` and `css-what@^8.1`, which
+brings `domutils@^4.1`. Drop both overrides once svgo ships these ranges.
