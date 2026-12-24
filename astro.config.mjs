@@ -126,6 +126,25 @@ function inlineScriptCspHashes() {
   };
 }
 
+/**
+ * With `modulePreload: false` Vite still wraps every `import()` in a 1.9 KB
+ * helper whose only job left is loading the CSS of lazy chunks. The three lazy
+ * modules here have none, so a plain call does the same.
+ *
+ * @returns {import('vite').Plugin}
+ */
+function plainDynamicImports() {
+  return {
+    name: 'plain-dynamic-imports',
+    enforce: 'pre',
+    applyToEnvironment: (environment) => environment.name === 'client',
+    load: {
+      filter: { id: /^\0vite\/preload-helper\.js$/ },
+      handler: () => 'export const __vitePreload = (load) => load();',
+    },
+  };
+}
+
 // https://astro.build/config
 const site = new URL(process.env.SITE_URL?.trim() || 'https://angelcanovas.github.io').origin;
 
@@ -135,10 +154,12 @@ export default defineConfig({
   trailingSlash: 'always',
   // There are no Markdown code blocks; avoid Shiki's default inline styles under CSP.
   markdown: { syntaxHighlight: false },
-  // Opt-in on the language links only: the other locale is fetched when the
-  // visitor hovers/taps the switch, so first paint stays untouched.
-  prefetch: {
-    defaultStrategy: 'hover',
+  // ClientRouter turns prefetch on by default. It only served the language link
+  // and costs 2.5 KB of script on every visit.
+  prefetch: false,
+  vite: {
+    environments: { client: { build: { modulePreload: false } } },
+    plugins: [plainDynamicImports()],
   },
   integrations: [
     // `:focus-visible`, `[data-aos]`, `[data-theme]` and `[data-ready]` are

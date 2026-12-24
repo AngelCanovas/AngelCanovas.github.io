@@ -33,7 +33,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
 
 <article class="cv-doc" itemscope itemtype="https://schema.org/Person">
   <nav class="cv-nav">
-    <a href={homeHref(lang)} class="cv-back" data-astro-prefetch>
+    <a href={homeHref(lang)} class="cv-back">
       {labels.back}
     </a>
     <span class="cv-nav-actions">
@@ -60,7 +60,6 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
             href={link.href}
             hreflang={link.code}
             data-set-standalone-lang={link.code}
-            data-astro-prefetch
             class:list={['cv-lang-option', { active: link.active }]}
             aria-current={link.active ? 'page' : undefined}
             aria-label={link.aria}

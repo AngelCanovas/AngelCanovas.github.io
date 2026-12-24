@@ -96,7 +96,6 @@ const styleLabels = getStyleLabels(lang);
         href={withBase('/')}
         class:list={['lang-option', { active: lang === 'en' }]}
         data-set-lang="en"
-        data-astro-prefetch
         hreflang="en"
         aria-current={lang === 'en' ? 'page' : undefined}
       >
@@ -106,7 +105,6 @@ const styleLabels = getStyleLabels(lang);
         href={withBase('/es/')}
         class:list={['lang-option', { active: lang === 'es' }]}
         data-set-lang="es"
-        data-astro-prefetch
         hreflang="es"
         aria-current={lang === 'es' ? 'page' : undefined}
       >
@@ -116,7 +114,6 @@ const styleLabels = getStyleLabels(lang);
         href={withBase('/fr/')}
         class:list={['lang-option', { active: lang === 'fr' }]}
         data-set-lang="fr"
-        data-astro-prefetch
         hreflang="fr"
         aria-current={lang === 'fr' ? 'page' : undefined}
       >
