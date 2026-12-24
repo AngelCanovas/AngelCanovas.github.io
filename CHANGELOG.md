@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ship 4.4 KB less script on the home page: no link prefetch and no preload
+  helper around the three lazy modules.
 - Always start the portfolio in the original blue style on every load.
 - Refresh CV content: dated LPI outcomes, EU remote/hybrid availability,
   role-targeted CV titles and keywords, server-side mailto links, balanced
