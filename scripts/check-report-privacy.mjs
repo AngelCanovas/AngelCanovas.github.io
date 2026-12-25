@@ -25,7 +25,15 @@ for (let offset = 0; offset + 46 < zip.length; offset++) {
   offset += 45 + nameSize + extraSize + commentSize;
 }
 if (!entries) throw new Error('Empty report ZIP');
-const forbidden = [/"gitCommit"\s*:/, /"gitDiff"\s*:/, /regmurcia\.com/i, /C:[\\/]+Users[\\/]+/i];
+// `/home/runner/` is the CI account; any other home folder names a person.
+const forbidden = [
+  /"gitCommit"\s*:/,
+  /"gitDiff"\s*:/,
+  /regmurcia\.com/i,
+  /C:[\\/]+Users[\\/]+/i,
+  /\/home\/(?!runner\/)[^\s/"'<>]+\//,
+  /\/Users\/[^\s/"'<>]+\//,
+];
 if (texts.some((text) => forbidden.some((pattern) => pattern.test(text)))) {
   throw new Error('Report contains excluded Git metadata or a personal path/contact');
 }
