@@ -18,12 +18,18 @@ import Layout from '../layouts/Layout.astro';
       <p class="error-text" lang="es">
         La página que buscas no existe o se ha movido.
       </p>
+      <p class="error-text" lang="fr">
+        La page que vous cherchez n'existe pas ou a été déplacée.
+      </p>
       <div class="error-actions">
         <a href={withBase('/')} class="btn btn-primary error-btn">
           Back to home
         </a>
         <a href={withBase('/es/')} class="btn btn-primary error-btn" lang="es">
           Volver al inicio
+        </a>
+        <a href={withBase('/fr/')} class="btn btn-primary error-btn" lang="fr">
+          Retour à l'accueil
         </a>
       </div>
     </div>
