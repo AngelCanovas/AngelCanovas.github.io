@@ -3,6 +3,7 @@ import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
 import { getContent, type Lang } from '../lib/i18n';
+import { caseStudyId } from '../lib/routes';
 
 interface Props {
   lang?: Lang;
@@ -38,8 +39,12 @@ const categoryIcons: Record<string, IconName> = {
     <p class="visually-hidden" role="status" data-portfolio-status></p>
 
     <div class="row gy-4 portfolio-grid">
-      {t.projects.map((project) => (
-        <div class="col-lg-4 col-md-6 portfolio-item" data-category={project.category}>
+      {t.projects.map((project, index) => (
+        <div
+          id={caseStudyId(index)}
+          class="col-lg-4 col-md-6 portfolio-item"
+          data-category={project.category}
+        >
           <article
             class:list={[
               'portfolio-card card h-100 p-4 d-flex flex-column',
@@ -105,12 +110,14 @@ const categoryIcons: Record<string, IconName> = {
 </section>
 
 <script>
-  import { initPortfolioFilter } from '../scripts/portfolio-filter';
+  import { initCaseStudyLinks, initPortfolioFilter } from '../scripts/portfolio-filter';
   import { safeInit } from '../scripts/safe-init';
 
   const root = document.querySelector<HTMLElement>('[data-portfolio]');
   safeInit(() => {
-    if (root) initPortfolioFilter(root);
+    if (!root) return;
+    initPortfolioFilter(root);
+    initCaseStudyLinks(root);
   });
 </script>
 
@@ -155,6 +162,9 @@ const categoryIcons: Record<string, IconName> = {
     box-shadow: 0 6px 16px color-mix(in srgb, var(--accent-fill), transparent 65%);
   }
 
+  .portfolio-item {
+    scroll-margin-top: 72px;
+  }
   .portfolio-item.is-hidden {
     display: none;
   }
@@ -259,6 +269,7 @@ const categoryIcons: Record<string, IconName> = {
     font-size: 0.85rem;
   }
   .portfolio-case > summary {
+    padding-block: 0.35rem;
     cursor: pointer;
     font-weight: 600;
     color: var(--accent-ink);
@@ -287,6 +298,7 @@ const categoryIcons: Record<string, IconName> = {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    min-height: 32px;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--accent-ink);

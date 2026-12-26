@@ -2,6 +2,7 @@
 import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
 import { getContent, type Lang } from '../lib/i18n';
+import { caseStudyId } from '../lib/routes';
 
 interface Props {
   lang?: Lang;
@@ -13,10 +14,10 @@ const projects = content.portfolio.projects;
 
 /** The three cases that best show responsibility, security work and delivery. */
 const selected = [
-  { project: projects[0], badge: t.badgeLpi, icon: 'window-stack' as const },
-  { project: projects[3], badge: t.badgeSecurity, icon: 'shield-lock' as const },
-  { project: projects[2], badge: '', icon: 'hdd-network' as const },
-];
+  { index: 0, badge: t.badgeLpi, icon: 'window-stack' as const },
+  { index: 3, badge: t.badgeSecurity, icon: 'shield-lock' as const },
+  { index: 2, badge: '', icon: 'hdd-network' as const },
+].map((entry) => ({ ...entry, project: projects[entry.index] }));
 ---
 
 <section id="selected-work" class="selected-work section">
@@ -24,7 +25,7 @@ const selected = [
 
   <div class="container">
     <div class="row gy-4">
-      {selected.map(({ project, badge, icon }) => (
+      {selected.map(({ index, project, badge, icon }) => (
         <div class="col-lg-4">
           <article class="selected-card h-100">
             <div class="selected-card-top">
@@ -40,7 +41,7 @@ const selected = [
                 <li>{tag}</li>
               ))}
             </ul>
-            <a class="selected-link" href="#portfolio">
+            <a class="selected-link" href={`#${caseStudyId(index)}`}>
               {content.portfolio.caseStudyLabel}
               <span class="visually-hidden">: {project.title}</span>
               <span aria-hidden="true">→</span>
@@ -128,6 +129,7 @@ const selected = [
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    min-height: 32px;
     color: var(--accent-ink);
     font-size: 0.85rem;
     font-weight: 600;

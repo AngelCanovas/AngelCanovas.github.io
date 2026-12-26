@@ -9,6 +9,9 @@ body {
   font-family: var(--heading-font);
   color: var(--heading-color);
 }
+:is(p, li, dd) {
+  text-wrap: pretty;
+}
 a {
   text-decoration: none;
   color: var(--accent-ink);

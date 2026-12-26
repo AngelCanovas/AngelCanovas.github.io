@@ -10,6 +10,9 @@ export const CV_PAGES = [
 export const PDF_OPTIONS = {
   format: 'A4',
   printBackground: true,
+  // Tagged structure and bookmarks for assistive technology and PDF parsers.
+  tagged: true,
+  outline: true,
   margin: { top: '10mm', bottom: '10mm', left: '12mm', right: '12mm' },
 };
 
