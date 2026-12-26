@@ -17,7 +17,7 @@ const LABELS: Record<Lang, StyleLabels> = {
     editorial: 'Orange style',
     noir: 'Monochrome ink style',
     running: 'Pause automatic style changes',
-    paused: 'Resume automatic style changes',
+    paused: 'Start automatic style changes',
     progress: 'Progress to next style',
   },
   es: {
@@ -26,7 +26,7 @@ const LABELS: Record<Lang, StyleLabels> = {
     editorial: 'Estilo naranja',
     noir: 'Estilo tinta monocroma',
     running: 'Pausar cambio automático de estilo',
-    paused: 'Reanudar cambio automático de estilo',
+    paused: 'Activar cambio automático de estilo',
     progress: 'Progreso hasta el siguiente estilo',
   },
   fr: {
@@ -35,7 +35,7 @@ const LABELS: Record<Lang, StyleLabels> = {
     editorial: 'Style orange',
     noir: 'Style encre monochrome',
     running: 'Mettre en pause le changement automatique de style',
-    paused: 'Reprendre le changement automatique de style',
+    paused: 'Activer le changement automatique de style',
     progress: 'Progression vers le style suivant',
   },
 };

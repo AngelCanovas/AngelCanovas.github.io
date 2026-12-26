@@ -55,6 +55,13 @@ it('automatically cycles styles and lets the progress bar freeze and resume it',
     const styleButton = document.querySelector<HTMLButtonElement>('[data-style-toggle]')!;
     const progress = document.querySelector<HTMLButtonElement>('[data-style-progress]')!;
 
+    // Paused on load: nothing changes until the visitor starts the cycle.
+    expect(progress.getAttribute('aria-pressed')).toBe('true');
+    expect(progress.getAttribute('aria-label')).toBe('Resume');
+    vi.advanceTimersByTime(STYLE_AUTO_INTERVAL_MS * 2);
+    expect(document.documentElement.dataset.style).toBe('technical');
+
+    progress.click();
     vi.advanceTimersByTime(STYLE_AUTO_INTERVAL_MS - 1);
     expect(document.documentElement.dataset.style).toBe('technical');
     progress.click();
@@ -88,6 +95,7 @@ it('updates the accessible progress value while running and freezes it when paus
     const progress = document.querySelector<HTMLButtonElement>('[data-style-progress]')!;
     const track = document.querySelector<HTMLElement>('[data-style-progress-track]')!;
 
+    progress.click();
     vi.advanceTimersByTime(3_000);
     expect(track.getAttribute('aria-valuenow')).toBe('10');
 
@@ -109,6 +117,8 @@ it.each([true, false])('pauses automatic styles for reduced motion, initially %s
     initStyleToggle();
     const progress = document.querySelector<HTMLButtonElement>('[data-style-progress]')!;
     if (!initial) {
+      progress.click();
+      expect(progress.getAttribute('aria-pressed')).toBe('false');
       vi.advanceTimersByTime(5_000);
       motion.matches = true;
       motion.dispatchEvent(new Event('change'));
@@ -143,6 +153,7 @@ it('warns on the progress indicator during the last five seconds and pauses the 
     initStyleToggle();
     const progress = document.querySelector<HTMLElement>('[data-style-progress]')!;
 
+    progress.click();
     vi.advanceTimersByTime(STYLE_AUTO_INTERVAL_MS - STYLE_PROGRESS_WARNING_MS - 1_000);
     expect(progress.classList.contains('style-progress--warning')).toBe(false);
 
@@ -180,6 +191,7 @@ it('keeps the reading position when the layout moves the viewport during a style
     });
 
     initStyleToggle();
+    document.querySelector<HTMLButtonElement>('[data-style-progress]')!.click();
     vi.advanceTimersByTime(STYLE_AUTO_INTERVAL_MS);
     expect(document.documentElement.dataset.style).toBe('noir');
     expect(scrollTo).not.toHaveBeenCalled();

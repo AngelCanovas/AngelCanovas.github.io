@@ -125,7 +125,6 @@ for (const route of ['/', '/es/']) {
       window.scrollTo(0, document.querySelector('#hero')?.clientHeight ?? 0),
     );
     await expect(progress).toBeVisible();
-    await progressControl.evaluate((element) => (element as HTMLButtonElement).click());
     await expect(progressControl).toHaveAttribute('aria-pressed', 'true');
     for (const mode of ['noir', 'original', 'editorial', 'technical']) {
       await button.focus();
@@ -200,6 +199,11 @@ test('automatically cycles styles and the progress control pauses and resumes th
   const track = page.locator('[data-style-progress-backdrop] [data-style-progress-track]');
 
   await expect(root).toHaveAttribute('data-style', 'technical');
+  // The cycle waits for the visitor; it never starts on its own.
+  await expect(progressControl).toHaveAttribute('aria-pressed', 'true');
+  await page.clock.fastForward(60_000);
+  await expect(root).toHaveAttribute('data-style', 'technical');
+  await progressControl.evaluate((element) => (element as HTMLButtonElement).click());
   await expect(progressControl).toHaveAttribute('aria-pressed', 'false');
   await page.clock.fastForward(1_000);
   await expect
@@ -258,6 +262,9 @@ for (const initial of [true, false]) {
     await page.locator('[data-style-toggle]').click();
     await page.locator('[data-style-toggle]').click();
     if (!initial) {
+      await page
+        .locator('[data-style-progress-control]')
+        .evaluate((element) => (element as HTMLButtonElement).click());
       await page.clock.runFor(4_000);
       await page.emulateMedia({ reducedMotion: 'reduce' });
     }
@@ -368,16 +375,16 @@ test('hides the custom progress while Hero is visible and restores the mobile si
   await mobile.locator('[data-style-progress-mobile]').tap();
   await expect(mobile.locator('[data-style-progress-mobile]')).toHaveAttribute(
     'aria-pressed',
-    'true',
+    'false',
   );
   await expect(mobile.locator('[data-style-progress-control]')).toHaveAttribute(
     'aria-pressed',
-    'true',
+    'false',
   );
   await mobile.locator('[data-style-progress-mobile]').tap();
   await expect(mobile.locator('[data-style-progress-control]')).toHaveAttribute(
     'aria-pressed',
-    'false',
+    'true',
   );
   await mobile.close();
 });
@@ -403,6 +410,7 @@ test('keeps hidden backdrop state and restores the pipe across visibility change
   await expect(backdrop).toBeVisible();
   await expect(backdrop).not.toHaveAttribute('aria-hidden', 'true');
   await expect(backdrop).not.toHaveAttribute('inert');
+  await control.click();
   await expect
     .poll(async () => Number(await track.getAttribute('aria-valuenow')))
     .toBeGreaterThan(0);
