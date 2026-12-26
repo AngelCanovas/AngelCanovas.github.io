@@ -58,6 +58,21 @@ The full research guide and the 543 video cards stay outside this repository, in
 `~/cv/` and in the job-search knowledge base. This repository keeps only the
 changes derived from them.
 
+## Job-search pass (December 2026)
+
+- Availability reads remote (EU) or hybrid (Spain) everywhere: hero, CV, contact,
+  `.txt`, `llms.txt`.
+- 1.2M LPI records is the total as of September 2026; PHP is listed as basic and
+  Oracle Cloud as limited personal use.
+- LPI figures appear once in the CV summary area (Selected highlights) and once in
+  the experience bullet, and the word "livrets" is explained outside French.
+- Case studies state the same contribution as the CV: part of the team on the DB2
+  migration, author of most of the security fixes.
+- The operations card covers the home lab, AWS Academy and this repository's GitHub
+  Actions pipeline; it does not claim DevOps work for clients.
+- PDFs are tagged and print the LinkedIn address as text. Print sizes derive from one
+  body size (9.6pt; 9.2pt in French).
+
 ## Verification
 
 ```sh

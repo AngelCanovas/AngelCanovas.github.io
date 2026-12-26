@@ -89,7 +89,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
       </li>
       <li>
         <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
+          {personal.linkedinLabel}
           <span class="visually-hidden"> {c.ui.newTab}</span>
         </a>
       </li>
@@ -116,7 +116,6 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
 
   <section class="cv-section cv-highlights">
     <h2>{labels.highlightsTitle}</h2>
-    <p class="cv-impact">{labels.impactLine}</p>
     <ul>
       {labels.highlights.map((highlight) => (
         <li>{highlight}</li>
@@ -162,7 +161,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     ))}
   </section>
 
-  <section class="cv-section">
+  <section class="cv-section cv-skills">
     <h2>{skills.title}</h2>
     {skills.groups.map((group) => (
       <p class="cv-skill-group">
@@ -334,16 +333,6 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
   .cv-highlights ul {
     margin-bottom: 0;
   }
-  .cv-impact {
-    margin: 0 0 0.5rem;
-    padding: 0.45rem 0.6rem;
-    border-left: 3px solid #963d28;
-    background: #f6f3eb;
-    color: #050d18;
-    font-weight: 600;
-    font-size: 0.84rem;
-    line-height: 1.45;
-  }
   .cv-highlights li {
     margin-bottom: 0.35rem;
   }
@@ -359,7 +348,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     font-weight: 600;
     margin: 0 0 0.75rem;
   }
-  .cv-contact {
+  .cv-doc .cv-contact {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -372,6 +361,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     margin-top: 2rem;
   }
   .cv-section h2 {
+    break-after: avoid;
     font-size: 1.15rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -466,72 +456,85 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     }
   }
   @media print {
-    .cv-nav {
+    .cv-nav,
+    .cv-foot {
       display: none;
     }
+    /* Sizes are in `em` so the whole sheet follows one body size. */
     .cv-doc {
       max-width: none;
       padding: 0;
-      font-size: 9.1pt;
-      line-height: 1.3;
+      font-size: 9.6pt;
+      line-height: 1.32;
     }
     /* Global `section` padding is for the marketing page, not the CV sheet. */
     .cv-doc section {
       padding-block: 0;
     }
+    .cv-doc p {
+      margin-bottom: 0.45em;
+    }
     .cv-head {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9em;
     }
     .cv-head h1 {
-      font-size: 21pt;
+      font-size: 2.2em;
+    }
+    .cv-doc .cv-role {
+      margin-bottom: 0.35em;
+      font-size: 1.1em;
+    }
+    .cv-doc .cv-contact {
+      gap: 0.2em 1.4em;
+      font-size: 1em;
     }
     .cv-section {
-      margin-top: 0.85rem;
+      margin-top: 1em;
     }
     .cv-section h2 {
-      font-size: 10pt;
-      margin-bottom: 0.35rem;
-      padding-bottom: 0.15rem;
+      font-size: 1.1em;
+      margin-bottom: 0.45em;
+      padding-bottom: 0.15em;
     }
     .cv-job,
     .cv-entry {
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.65em;
+    }
+    .cv-job h3,
+    .cv-entry h3 {
+      font-size: 1.08em;
+      break-after: avoid;
+    }
+    .cv-doc .cv-period {
+      margin: 0.1em 0 0.25em;
+      font-size: 0.95em;
+    }
+    .cv-doc .cv-stack,
+    .cv-doc .cv-skill-group {
+      margin: 0.35em 0 0;
+      font-size: 1em;
+    }
+    .cv-skills {
+      break-inside: avoid;
+    }
+    .cv-doc .cv-assignment {
+      margin-top: 0.5em;
+      padding: 0.4em 0.75em;
+      break-inside: avoid;
+    }
+    .cv-doc .cv-assignment-title {
+      margin-bottom: 0.15em;
     }
     .cv-doc ul {
-      margin-top: 0.15rem;
+      margin-top: 0.15em;
     }
     .cv-doc ul li {
-      margin-bottom: 0.08rem;
+      margin-bottom: 0.1em;
     }
-    .cv-highlights {
-      margin-top: 0.65rem;
-    }
-    .cv-impact {
-      margin-bottom: 0.3rem;
-      padding: 0.3rem 0.45rem;
-      font-size: 8.5pt;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .cv-foot {
-      display: none;
-    }
-    /* The French text runs about 20% longer than EN/ES and spilled onto a
-       third printed page; tighten only the French print sheet so all three
-       canonical PDFs stay at two pages. Screen styles are untouched. */
+    /* French runs about 20% longer: a smaller body keeps the sheet at two pages. */
     :root:lang(fr) .cv-doc {
-      font-size: 8.5pt;
-      line-height: 1.22;
-    }
-    :root:lang(fr) .cv-head h1 {
-      font-size: 19pt;
-    }
-    :root:lang(fr) .cv-section {
-      margin-top: 0.6rem;
-    }
-    :root:lang(fr) .cv-job,
-    :root:lang(fr) .cv-entry {
-      margin-bottom: 0.4rem;
+      font-size: 9.2pt;
+      line-height: 1.28;
     }
   }
 </style>

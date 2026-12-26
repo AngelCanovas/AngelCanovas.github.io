@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Prepare the site for the job search: open to remote (EU) or hybrid (Spain) in
+  the three languages, basic PHP and personal Oracle Cloud use stated as such, plain wording for LPI records, project case studies aligned with the
+  CV, a LinkedIn button in the hero, clearer section names and selected-work links
+  that open the matching case study.
+- The visual style cycle starts paused; visitors can still start it or change the
+  style by hand.
+- Regenerate the three CV PDFs: tagged, larger body text, readable LinkedIn
+  address, no repeated figures, still two pages.
+- Remove three duplicated `<head>` tags and describe the CV pages for people.
 - Ship 4.4 KB less script on the home page: no link prefetch and no preload
   helper around the three lazy modules.
 - Always start the portfolio in the original blue style on every load.

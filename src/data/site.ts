@@ -7,6 +7,8 @@ export const personal = {
   github: 'https://github.com/AngelCanovas',
   githubHandle: 'AngelCanovas',
   linkedin: 'https://www.linkedin.com/in/angel-c%C3%A1novas-mula-5a49a72a9',
+  /** Readable form for the CV sheet: the PDF text must carry the address itself. */
+  linkedinLabel: 'linkedin.com/in/angel-cánovas-mula-5a49a72a9',
   address: {
     locality: 'Murcia',
     region: 'Murcia',
@@ -25,21 +27,21 @@ export const siteMeta: Record<
     htmlLang: 'en',
     title: 'Full-Stack Java Engineer, Spring Boot | Angel Cánovas Mula',
     description:
-      'Java full-stack engineer focused on secure enterprise applications with Spring Boot, Spring Security and Angular. Experience, projects, CV and contact.',
+      'Java full-stack engineer focused on secure enterprise applications with Spring Boot, Spring Security and Angular. 5+ years at Capgemini. Open to remote (EU) or hybrid (Spain).',
     ogLocale: 'en_US',
   },
   es: {
     htmlLang: 'es',
     title: 'Ingeniero Full-Stack Java, Spring Boot | Angel Cánovas Mula',
     description:
-      'Ingeniero Java full-stack centrado en aplicaciones empresariales seguras con Spring Boot, Spring Security y Angular. Experiencia, proyectos, CV y contacto.',
+      'Ingeniero Java full-stack centrado en aplicaciones empresariales seguras con Spring Boot, Spring Security y Angular. Más de 5 años en Capgemini. Remoto (UE) o híbrido (España).',
     ogLocale: 'es_ES',
   },
   fr: {
     htmlLang: 'fr',
     title: 'Ingénieur Full-Stack Java, Spring Boot | Angel Cánovas Mula',
     description:
-      "Ingénieur Java full-stack spécialisé dans les applications d'entreprise sécurisées avec Spring Boot, Spring Security et Angular. Expérience, projets, CV et contact.",
+      "Ingénieur Java full-stack spécialisé dans les applications d'entreprise sécurisées avec Spring Boot, Spring Security et Angular. Plus de 5 ans chez Capgemini. Télétravail (UE) ou hybride (Espagne).",
     ogLocale: 'fr_FR',
   },
 };
@@ -49,9 +51,9 @@ const en = {
     home: 'Home',
     about: 'About',
     skills: 'Skills',
-    resume: 'Resume',
-    portfolio: 'Portfolio',
-    services: 'Services',
+    resume: 'Experience',
+    portfolio: 'Projects',
+    services: 'Strengths',
     notes: 'Notes',
     contact: 'Contact',
     toggleLabel: 'Toggle navigation',
@@ -61,20 +63,19 @@ const en = {
   },
   hero: {
     eyebrow: "Hello, I'm",
-    availability: 'Available for remote roles in the EU · Open to hybrid in Spain',
+    availability: 'Open to remote roles in the EU (CET) and hybrid roles in Spain',
     roles: ['Full-Stack Java Engineer', 'Java Backend Engineer', 'Cybersecurity-Trained Developer'],
-    headline: 'Java/Spring engineer building secure enterprise applications',
+    headline: 'Secure enterprise applications with Java, Spring Boot and Angular',
     valueProp:
-      'I build secure enterprise applications for the French Ministry of Education — LPI now serves 1.2M+ livrets and 170,000+ new users since September 2026.',
-    ctaContact: 'Email me',
-    ctaResume: 'View resume',
+      'At Capgemini since 2021, on national platforms for the French Ministry of Education. One of them, LPI, held 1.2M student support records in total as of September 2026 and has gained 170,000 new users since then.',
+    ctaContact: 'Contact me',
     ctaWork: 'See selected work',
     ctaCv: 'Download CV',
   },
   stats: {
     items: [
       { value: 5, suffix: '+', label: 'Years of experience', decimals: 0 },
-      { value: 1.2, suffix: 'M+', label: 'Livrets on LPI', decimals: 1 },
+      { value: 1.2, suffix: 'M', label: 'LPI support records, Sept 2026', decimals: 1 },
       { value: 4.23, suffix: '/5', label: 'Client satisfaction · Year 1', decimals: 2 },
       { value: 8.83, suffix: '/10', label: 'Cybersecurity course grade', decimals: 2 },
     ],
@@ -82,11 +83,11 @@ const en = {
   about: {
     title: 'About',
     summary:
-      'Full-stack Java engineer with 5+ years at Capgemini building enterprise web applications for the French Ministry of National Education, including Livret de Parcours Inclusif (LPI) and Faits Établissement. I work across the full lifecycle with Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf and Angular on IBM DB2: new features, corrective maintenance, production support, releases, database migrations and batch processes. Since September 2026, LPI has grown to 1.2M+ livrets and 170,000+ new users; urgent production incidents from that growth (document generation and user login) were analysed, developed and shipped to production in under a month each.',
+      'Full-stack Java engineer with 5+ years at Capgemini building enterprise web applications for the French Ministry of National Education, including Livret de Parcours Inclusif (LPI) and Faits Établissement. I work across the full lifecycle with Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf and Angular on IBM DB2: new features, corrective maintenance, production support, releases, database migrations and batch processes.',
     secureSummary:
-      'Since 2025 I have specialised in secure software development. During the remediation of a technical security audit I implemented most of the fixes myself as part of the team: SAML2 authentication, role-based access control, secure cookie and session handling and a stronger cryptographic PIN generation algorithm. I also worked on CSRF protection, code hardening and vulnerability remediation. I also hold a specialisation in cybersecurity (official Vocational Training course, 2025) with a grade of 8.83/10.',
+      'Since 2025 I have specialised in secure software development. During the remediation of a technical security audit I implemented most of the fixes myself as part of the team: SAML2 authentication, role-based access control, secure cookie and session handling and a stronger cryptographic PIN generation algorithm. I also worked on CSRF protection, code hardening and vulnerability remediation. In 2025 I completed the official Specialisation Course in Cybersecurity for IT Environments with a grade of 8.83/10.',
     languages:
-      'I work in English and French on a daily basis (English C1, French B1) and I am looking for a remote role in the EU (open to hybrid in Spain) in backend/full-stack Java or secure enterprise applications, in an international team.',
+      'I work in English and French every day (English C1, French B1). I am authorised to work in the EU and I am looking for a permanent role, remote or hybrid, in backend or full-stack Java, or in secure enterprise applications, in an international team.',
     meta: {
       location: 'Location',
       workModel: 'Work model',
@@ -97,12 +98,13 @@ const en = {
     },
     role: 'Full-Stack Java Engineer',
     location: 'Murcia, Spain',
-    workModel: 'Remote-first across the EU (CET) · Open to hybrid in Spain',
+    workModel: 'Remote across the EU (CET) or hybrid in Spain',
     homeLab: {
       title: 'Home Lab / Self-hosted Systems',
       intro: 'I also practise on my own infrastructure what I do not get to touch at work:',
       points: [
         'I provision and operate my own Linux servers — cloud instances and hardware at home — with containers, VPN and SSH tunnelling, security hardening and resource tuning on deliberately small machines.',
+        'Personal use of Oracle Cloud (limited): I created and configured my own VPS there, including firewall rules, open ports and backups.',
         'I run self-hosted network services and have experimented with local language models, which has given me practical judgement on operations rather than only on development.',
         'Happy to go into the specifics in an interview.',
       ],
@@ -190,7 +192,7 @@ const en = {
         description: 'Additional technologies from the CV.',
         skills: [
           'Thymeleaf',
-          'Laravel',
+          'PHP / Laravel (basic)',
           'JSP',
           'JBoss',
           'Tomcat',
@@ -208,7 +210,7 @@ const en = {
     ],
   },
   resume: {
-    title: 'Resume',
+    title: 'Experience and education',
     subtitle:
       'Full-stack Java engineer with a recent specialisation in cybersecurity, focused on secure enterprise applications and international delivery.',
     experienceTitle: 'Professional Experience',
@@ -227,7 +229,7 @@ const en = {
           'Full-stack Java developer · French Ministry of National Education · Livret de Parcours Inclusif, Faits Établissement',
         highlights: [
           'Developed accessibility features for LPI, a national Ministry platform that digitises support plans and processes for students with special educational needs across France, used by teaching staff nationwide.',
-          'Contributed as LPI scaled to 1.2M+ livrets and 170,000+ new users since September 2026; urgent production incidents (document generation, user login) were resolved end-to-end in under a month each.',
+          'Contributed as LPI grew: 1.2M livrets (student support records) in total as of September 2026, and 170,000+ new users since then; urgent production incidents (document generation, user login) were resolved end-to-end in under a month each.',
           'Contributed to the migration of the production database from MySQL to IBM DB2: schema changes and Liquibase changesets, data migration support and resolution of production incidents.',
           'Implemented most of the security audit remediation myself as part of the team: SAML2 authentication, role-based access control, secure cookie and session handling and a stronger cryptographic PIN generation algorithm; also worked on CSRF protection, code hardening and vulnerability remediation.',
           'Contributed to raising customer satisfaction from 3.5 to 4.23 / 5 in the first year through proactive issue resolution and consistent delivery quality.',
@@ -317,7 +319,7 @@ const en = {
     ],
   },
   portfolio: {
-    title: 'Portfolio',
+    title: 'Projects',
     subtitle:
       'Six projects I contributed to: two national platforms, a production database migration, a security remediation, my home lab and this site.',
     filtersLabel: 'Filter projects',
@@ -348,7 +350,7 @@ const en = {
         category: 'app',
         featured: true,
         description:
-          'French Ministry of National Education application used nationwide by teaching staff to support students with special needs — 1.2M+ livrets and 170,000+ new users since September 2026.',
+          'French Ministry of National Education application used nationwide by teaching staff to support students with special needs: 1.2M support records (livrets) in total as of September 2026, and 170,000+ new users since then.',
         tags: ['Java', 'Spring Boot', 'Thymeleaf', 'IBM DB2'],
         caseStudy: {
           problem:
@@ -356,7 +358,7 @@ const en = {
           approach:
             'Built new Spring Boot and Thymeleaf features on the national platform, working from functional specifications with the ministry and the product team.',
           impact:
-            'The main feature I delivered improved accessibility for students with special needs across France; the platform now serves 1.2M+ livrets after rapid growth since September 2026.',
+            'The main feature I delivered improved accessibility for students with special needs across France; the platform held 1.2M support records in total as of September 2026.',
         },
         link: '',
       },
@@ -382,15 +384,14 @@ const en = {
         category: 'infra',
         featured: true,
         description:
-          'Production database migration for a Ministry application, improving efficiency, reliability and scalability with Liquibase-managed changes.',
+          'Production database migration for a Ministry application, from MySQL to IBM DB2, with schema changes managed in Liquibase.',
         tags: ['IBM DB2', 'MySQL', 'Liquibase'],
         caseStudy: {
-          problem:
-            'Move a live national service from MySQL to IBM DB2 without interrupting its users.',
+          problem: 'Move the production database of a national service from MySQL to IBM DB2.',
           approach:
-            'Migrated the schema and data with Liquibase-managed changes, adapting queries and verifying behaviour on DB2.',
+            'Contributed schema changes and Liquibase changesets, supported the data migration and resolved production incidents.',
           impact:
-            'Production runs on DB2 now; every schema and data change is a versioned Liquibase changeset.',
+            'Production runs on DB2 now, and the schema changes are versioned as Liquibase changesets.',
         },
         link: '',
       },
@@ -399,14 +400,14 @@ const en = {
         category: 'security',
         featured: true,
         description:
-          'Vulnerability remediation after a technical security audit: access control, session management, secure cookies, CSRF and code hardening.',
+          'Most of the fixes after a technical security audit: SAML2 sign-in, role-based access, secure cookies and sessions, and stronger PIN generation.',
         tags: ['Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem: 'A technical security audit flagged weaknesses in an application in production.',
           approach:
-            'Fixed access control, session management, secure cookies and CSRF issues, and hardened the codebase together with the team.',
+            'Implemented most of the fixes myself as part of the team: SAML2 authentication, role-based access control, secure cookies and sessions and a stronger PIN generation algorithm. Also worked on CSRF protection and code hardening.',
           impact:
-            'SAML2 sign-in, role checks, secure cookies and sessions, and CSRF fixes shipped to production.',
+            'The remediation is in production: SAML2 sign-in, role checks, secure cookies and sessions, and CSRF fixes.',
         },
         link: '',
       },
@@ -424,7 +425,7 @@ const en = {
           impact:
             'Practical judgement on operations, monitoring and security on deliberately constrained machines.',
         },
-        link: personal.github,
+        link: '',
       },
       {
         title: 'Portfolio Website',
@@ -449,7 +450,7 @@ const en = {
     title: 'Selected work',
     subtitle:
       'Three projects: the national platform with the most responsibility, the database migration and the security remediation.',
-    cta: 'View full portfolio',
+    cta: 'View all projects',
     badgeLpi: 'Most responsibility',
     badgeSecurity: 'Security & cybersecurity',
   },
@@ -480,17 +481,16 @@ const en = {
     copied: 'CV copied to clipboard',
     copyFailed: 'Could not copy the CV',
     highlightsTitle: 'Selected highlights',
-    impactLine:
-      'Since September 2026: 1,200,000+ livrets created · 170,000+ new users · urgent incidents resolved in under a month each (document generation, login).',
     highlights: [
-      'LPI: 1.2M+ livrets and 170,000+ new users since September 2026 — supporting a platform under rapid growth, with urgent document-generation and login incidents resolved end-to-end in under a month each.',
-      'Security audit: implemented most of the remediation myself — SAML2, role-based access control, secure sessions and cookies, cryptographic PIN generation.',
+      'LPI growth: 1.2M student support records (livrets) in total as of September 2026, 170,000+ new users since then; urgent document-generation and login incidents resolved end-to-end in under a month each.',
+      'Client satisfaction: contributed to raising it from 3.5 to 4.23 / 5 in the first year.',
+      'Security audit: implemented most of the remediation myself as part of the team.',
     ],
   },
   services: {
-    title: 'Services',
+    title: 'What I bring',
     subtitle:
-      'Ways I can help your team deliver secure, maintainable software and keep critical systems running.',
+      'Where I can help your team: secure, maintainable software and stable production systems.',
     items: [
       {
         icon: 'code-slash',
@@ -519,7 +519,7 @@ const en = {
       {
         icon: 'life-preserver',
         number: '03',
-        title: 'Application Support & MCO',
+        title: 'Application Support & Maintenance',
         description:
           'Keeping critical systems running with reliable maintenance and fast incident resolution.',
         points: [
@@ -531,10 +531,14 @@ const en = {
       {
         icon: 'cloud',
         number: '04',
-        title: 'DevOps, Cloud & Home Lab',
+        title: 'Linux, Containers & Cloud Basics',
         description:
-          'Operational experience with containers, CI/CD, cloud foundations and self-hosted systems.',
-        points: ['Docker, Linux & CI/CD', 'AWS Cloud Foundations', 'Self-hosted infra & hardening'],
+          'Hands-on practice on my own servers: containers, VPN and security hardening, plus AWS fundamentals.',
+        points: [
+          'Docker & Linux servers',
+          'AWS Academy Cloud Foundations',
+          'GitHub Actions pipeline for this site',
+        ],
       },
       {
         icon: 'robot',
@@ -579,7 +583,7 @@ const en = {
       linkedin: 'LinkedIn',
       github: 'GitHub',
       location: 'Location',
-      locationValue: 'Murcia, Spain · Remote-first across the EU (CET)',
+      locationValue: 'Murcia, Spain · Remote (EU, CET) or hybrid (Spain)',
     },
   },
   footer: {
@@ -600,9 +604,9 @@ const es = {
     home: 'Inicio',
     about: 'Sobre mí',
     skills: 'Habilidades',
-    resume: 'Currículum',
-    portfolio: 'Portafolio',
-    services: 'Servicios',
+    resume: 'Experiencia',
+    portfolio: 'Proyectos',
+    services: 'Qué aporto',
     notes: 'Notas',
     contact: 'Contacto',
     toggleLabel: 'Abrir menú de navegación',
@@ -612,24 +616,23 @@ const es = {
   },
   hero: {
     eyebrow: 'Hola, soy',
-    availability: 'Disponible para puestos remotos en la UE · Abierto a híbrido en España',
+    availability: 'Disponible para puestos en remoto en la UE (CET) e híbridos en España',
     roles: [
       'Ingeniero Full-Stack Java',
       'Desarrollador Backend Java',
       'Desarrollador con Formación en Ciberseguridad',
     ],
-    headline: 'Ingeniero Java/Spring para aplicaciones empresariales seguras',
+    headline: 'Aplicaciones empresariales seguras con Java, Spring Boot y Angular',
     valueProp:
-      'Construyo aplicaciones empresariales seguras para el Ministerio de Educación francés: LPI supera ya 1,2 millones de livrets y 170.000 nuevos usuarios desde septiembre de 2026.',
-    ctaContact: 'Escríbeme',
-    ctaResume: 'Ver currículum',
+      'En Capgemini desde 2021, en plataformas nacionales del Ministerio de Educación francés. Una de ellas, LPI, acumulaba 1,2\u00a0millones de expedientes de apoyo al alumnado a septiembre de 2026 y ha sumado 170.000 nuevos usuarios desde entonces.',
+    ctaContact: 'Contactar',
     ctaWork: 'Ver proyectos destacados',
     ctaCv: 'Descargar CV',
   },
   stats: {
     items: [
       { value: 5, suffix: '+', label: 'Años de experiencia', decimals: 0 },
-      { value: 1.2, suffix: 'M+', label: 'Livrets en LPI', decimals: 1 },
+      { value: 1.2, suffix: 'M', label: 'Expedientes LPI, sept. 2026', decimals: 1 },
       { value: 4.23, suffix: '/5', label: 'Satisfacción del cliente · Año 1', decimals: 2 },
       { value: 8.83, suffix: '/10', label: 'Nota del curso de ciberseguridad', decimals: 2 },
     ],
@@ -637,11 +640,11 @@ const es = {
   about: {
     title: 'Sobre mí',
     summary:
-      'Ingeniero Full-Stack Java con más de 5 años en Capgemini desarrollando aplicaciones web empresariales para el Ministerio de Educación Nacional de Francia, en particular Livret de Parcours Inclusif (LPI) y Faits Établissement. Cubro todo el ciclo de vida con Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf y Angular sobre IBM DB2: nuevas funcionalidades, mantenimiento correctivo, soporte en producción, releases, migraciones de base de datos y procesos batch. Desde septiembre de 2026, LPI ha crecido hasta más de 1,2 millones de livrets y 170.000 nuevos usuarios; los incidentes urgentes de producción derivados de ese crecimiento (generación de documentos y acceso de usuarios) se analizaron, desarrollaron y llevaron a producción en menos de un mes en cada caso.',
+      'Ingeniero Full-Stack Java con más de 5 años en Capgemini desarrollando aplicaciones web empresariales para el Ministerio de Educación Nacional de Francia, en particular Livret de Parcours Inclusif (LPI) y Faits Établissement. Cubro todo el ciclo de vida con Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf y Angular sobre IBM DB2: nuevas funcionalidades, mantenimiento correctivo, soporte en producción, releases, migraciones de base de datos y procesos batch.',
     secureSummary:
-      'Desde 2025 me he especializado en desarrollo seguro. En la remediación de una auditoría técnica de seguridad implementé personalmente la mayor parte de las correcciones dentro del equipo: autenticación SAML2, control de acceso basado en roles, gestión segura de cookies y sesiones y un algoritmo criptográfico más fuerte de generación de PIN. También trabajé en protección CSRF, hardening de código y corrección de vulnerabilidades. También tengo una especialización en ciberseguridad (curso oficial de especialización de Formación Profesional, 2025) con una nota de 8,83/10.',
+      'Desde 2025 me he especializado en desarrollo seguro. En la remediación de una auditoría técnica de seguridad implementé personalmente la mayor parte de las correcciones dentro del equipo: autenticación SAML2, control de acceso basado en roles, gestión segura de cookies y sesiones y un algoritmo criptográfico más fuerte de generación de PIN. También trabajé en protección CSRF, hardening de código y corrección de vulnerabilidades. En 2025 completé el Curso de Especialización en Ciberseguridad en Entornos de las Tecnologías de la Información (Formación Profesional) con una nota de 8,83/10.',
     languages:
-      'Trabajo en inglés y francés a diario (inglés C1, francés B1) y busco un puesto en remoto en la UE (abierto a híbrido en España) en backend/full-stack Java o aplicaciones empresariales seguras, en un equipo internacional.',
+      'Trabajo a diario en inglés y francés (inglés C1, francés B1). Tengo permiso de trabajo en la UE y busco un puesto indefinido, remoto o híbrido, de backend o full-stack Java, o de aplicaciones empresariales seguras, en un equipo internacional.',
     meta: {
       location: 'Ubicación',
       workModel: 'Modalidad',
@@ -652,12 +655,13 @@ const es = {
     },
     role: 'Ingeniero Full-Stack Java',
     location: 'Murcia, España',
-    workModel: 'Remoto prioritario en la UE (CET) · Abierto a híbrido en España',
+    workModel: 'Remoto en la UE (CET) o híbrido en España',
     homeLab: {
       title: 'Laboratorio propio / Sistemas autoalojados',
       intro: 'También practico en mi propia infraestructura lo que no llego a tocar en el trabajo:',
       points: [
         'Aprovisiono y opero mis propios servidores Linux — instancias cloud y hardware en casa — con contenedores, VPN y túneles SSH, endurecimiento de seguridad y ajuste de recursos en máquinas deliberadamente modestas.',
+        'Uso personal y puntual de Oracle Cloud: creé y configuré mi propio VPS (reglas de firewall, apertura de puertos y copias de seguridad).',
         'Ejecuto servicios de red autoalojados y he experimentado con modelos de lenguaje locales, lo que me ha dado criterio práctico sobre operación, no solo sobre desarrollo.',
         'Encantado de entrar en detalles en una entrevista.',
       ],
@@ -745,7 +749,7 @@ const es = {
         description: 'Tecnologías adicionales del CV.',
         skills: [
           'Thymeleaf',
-          'Laravel',
+          'PHP / Laravel (básico)',
           'JSP',
           'JBoss',
           'Tomcat',
@@ -763,7 +767,7 @@ const es = {
     ],
   },
   resume: {
-    title: 'Currículum',
+    title: 'Experiencia y formación',
     subtitle:
       'Ingeniero Full-Stack Java con una especialización reciente en ciberseguridad, centrado en aplicaciones empresariales seguras y entrega internacional.',
     experienceTitle: 'Experiencia profesional',
@@ -782,7 +786,7 @@ const es = {
           'Desarrollador Full-Stack Java · Ministerio de Educación Nacional de Francia · Livret de Parcours Inclusif, Faits Établissement',
         highlights: [
           'Desarrollé funcionalidades de accesibilidad para LPI, una plataforma nacional del Ministerio que digitaliza los planes y procesos de apoyo al alumnado con necesidades educativas especiales en toda Francia, usada por personal docente a nivel nacional.',
-          'Acompañé el crecimiento de LPI hasta más de 1,2 millones de livrets y 170.000 nuevos usuarios desde septiembre de 2026; los incidentes urgentes de producción derivados (generación de documentos y acceso de usuarios) se resolvieron de principio a fin en menos de un mes en cada caso.',
+          'Acompañé el crecimiento de LPI: 1,2\u00a0millones de livrets (expedientes de apoyo al alumnado) en total a septiembre de 2026 y 170.000 nuevos usuarios desde entonces; los incidentes urgentes de producción derivados (generación de documentos y acceso de usuarios) se resolvieron de principio a fin en menos de un mes en cada caso.',
           'Contribuí a la migración de la base de datos de producción de MySQL a IBM DB2: cambios de esquema y changesets con Liquibase, apoyo a la migración de datos y resolución de incidencias en producción.',
           'Implementé personalmente la mayor parte de las correcciones de la auditoría de seguridad dentro del equipo: autenticación SAML2, control de acceso basado en roles, gestión segura de cookies y sesiones y un algoritmo criptográfico más fuerte de generación de PIN; también trabajé en protección CSRF, hardening de código y corrección de vulnerabilidades.',
           'Contribuí a subir la satisfacción del cliente de 3,5 a 4,23 / 5 en el primer año mediante resolución proactiva de incidencias y una entrega constante.',
@@ -873,7 +877,7 @@ const es = {
     ],
   },
   portfolio: {
-    title: 'Portafolio',
+    title: 'Proyectos',
     subtitle:
       'Seis proyectos en los que participé: dos plataformas nacionales, una migración de base de datos en producción, una remediación de seguridad, mi laboratorio propio y este sitio.',
     filtersLabel: 'Filtrar proyectos',
@@ -904,7 +908,7 @@ const es = {
         category: 'app',
         featured: true,
         description:
-          'Aplicación del Ministerio de Educación Nacional de Francia usada a nivel nacional por el profesorado para apoyar al alumnado con necesidades especiales — más de 1,2 millones de livrets y 170.000 nuevos usuarios desde septiembre de 2026.',
+          'Aplicación del Ministerio de Educación Nacional de Francia usada a nivel nacional por el profesorado para apoyar al alumnado con necesidades especiales: 1,2\u00a0millones de expedientes de apoyo (livrets) en total a septiembre de 2026 y 170.000 nuevos usuarios desde entonces.',
         tags: ['Java', 'Spring Boot', 'Thymeleaf', 'IBM DB2'],
         caseStudy: {
           problem:
@@ -912,7 +916,7 @@ const es = {
           approach:
             'Desarrollé nuevas funcionalidades con Spring Boot y Thymeleaf en la plataforma nacional, a partir de especificaciones funcionales con el ministerio y el equipo de producto.',
           impact:
-            'La funcionalidad principal que entregué mejoró la accesibilidad del alumnado con necesidades especiales en toda Francia; la plataforma supera ya 1,2 millones de livrets tras un crecimiento rápido desde septiembre de 2026.',
+            'La funcionalidad principal que entregué mejoró la accesibilidad del alumnado con necesidades especiales en toda Francia; la plataforma sumaba 1,2\u00a0millones de expedientes en total a septiembre de 2026.',
         },
         link: '',
       },
@@ -938,15 +942,15 @@ const es = {
         category: 'infra',
         featured: true,
         description:
-          'Migración de la base de datos de producción de una aplicación ministerial, mejorando eficiencia, fiabilidad y escalabilidad con cambios gestionados por Liquibase.',
+          'Migración de la base de datos de producción de una aplicación ministerial, de MySQL a IBM DB2, con los cambios de esquema gestionados en Liquibase.',
         tags: ['IBM DB2', 'MySQL', 'Liquibase'],
         caseStudy: {
           problem:
-            'Migrar un servicio nacional en producción de MySQL a IBM DB2 sin interrumpir a sus usuarios.',
+            'Pasar la base de datos de producción de un servicio nacional de MySQL a IBM DB2.',
           approach:
-            'Migré el esquema y los datos con cambios gestionados por Liquibase, adaptando consultas y verificando el comportamiento en DB2.',
+            'Aporté cambios de esquema y changesets de Liquibase, di apoyo a la migración de datos y resolví incidencias en producción.',
           impact:
-            'La producción corre ahora sobre DB2; cada cambio de esquema y de datos es un changeset de Liquibase versionado.',
+            'La producción corre ahora sobre DB2 y los cambios de esquema quedan versionados como changesets de Liquibase.',
         },
         link: '',
       },
@@ -955,15 +959,15 @@ const es = {
         category: 'security',
         featured: true,
         description:
-          'Remediación de vulnerabilidades tras una auditoría técnica de seguridad: control de acceso, gestión de sesiones, cookies seguras, CSRF y endurecimiento de código.',
+          'La mayor parte de las correcciones tras una auditoría técnica de seguridad: acceso SAML2, control por roles, cookies y sesiones seguras y generación de PIN más robusta.',
         tags: ['Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
             'Una auditoría técnica de seguridad señaló debilidades en una aplicación en producción.',
           approach:
-            'Corregí control de acceso, gestión de sesiones, cookies seguras y CSRF, y endurecí el código junto al equipo.',
+            'Implementé personalmente la mayor parte de las correcciones dentro del equipo: autenticación SAML2, control de acceso por roles, cookies y sesiones seguras y un algoritmo de generación de PIN más fuerte. También trabajé en protección CSRF y hardening de código.',
           impact:
-            'Autenticación SAML2, control por roles, cookies y sesiones seguras y correcciones CSRF en producción.',
+            'La remediación está en producción: acceso SAML2, control por roles, cookies y sesiones seguras y correcciones CSRF.',
         },
         link: '',
       },
@@ -982,10 +986,10 @@ const es = {
           impact:
             'Criterio práctico sobre operación, monitorización y seguridad en máquinas deliberadamente limitadas.',
         },
-        link: personal.github,
+        link: '',
       },
       {
-        title: 'Web de portafolio',
+        title: 'Este portfolio',
         category: 'web',
         featured: false,
         description:
@@ -993,7 +997,7 @@ const es = {
         tags: ['Astro', 'TypeScript', 'Bootstrap'],
         caseStudy: {
           problem:
-            'Construir un portafolio estático que siguiera siendo rápido y accesible sin lastre de frameworks.',
+            'Construir un portfolio estático que siguiera siendo rápido y accesible sin lastre de frameworks.',
           approach:
             'Astro con arquitectura por capas (lib pura + módulos de cliente tipados), CSP con hashes, contraste WCAG AA y tests unitarios/E2E automatizados.',
           impact:
@@ -1007,7 +1011,7 @@ const es = {
     title: 'Proyectos destacados',
     subtitle:
       'Tres proyectos: la plataforma nacional con más responsabilidad, la migración de base de datos y la remediación de seguridad.',
-    cta: 'Ver portfolio completo',
+    cta: 'Ver todos los proyectos',
     badgeLpi: 'Más responsabilidad',
     badgeSecurity: 'Seguridad y ciberseguridad',
   },
@@ -1038,17 +1042,16 @@ const es = {
     copied: 'CV copiado al portapapeles',
     copyFailed: 'No se pudo copiar el CV',
     highlightsTitle: 'Aspectos destacados',
-    impactLine:
-      'Desde septiembre de 2026: más de 1.200.000 livrets creados · 170.000 nuevos usuarios · incidentes urgentes resueltos en menos de un mes en cada caso (generación de documentos y acceso).',
     highlights: [
-      'LPI: más de 1,2 millones de livrets y 170.000 nuevos usuarios desde septiembre de 2026 — soporte a una plataforma en crecimiento rápido, con los incidentes urgentes de generación de documentos y acceso resueltos en menos de un mes en cada caso.',
-      'Auditoría de seguridad: implementé personalmente la mayor parte de la remediación — SAML2, control de acceso por roles, sesiones y cookies seguras, generación criptográfica de PIN.',
+      'Crecimiento de LPI: 1,2\u00a0millones de expedientes de apoyo (livrets) en total a septiembre de 2026 y 170.000 nuevos usuarios desde entonces; incidentes urgentes de generación de documentos y acceso resueltos de principio a fin en menos de un mes cada uno.',
+      'Satisfacción del cliente: contribuí a subirla de 3,5 a 4,23 / 5 en el primer año.',
+      'Auditoría de seguridad: implementé personalmente la mayor parte de la remediación dentro del equipo.',
     ],
   },
   services: {
-    title: 'Servicios',
+    title: 'Qué aporto',
     subtitle:
-      'Formas en las que puedo ayudar a tu equipo a entregar software seguro y mantenible y a mantener sistemas críticos en funcionamiento.',
+      'En qué puedo ayudar a tu equipo: software seguro y mantenible, y sistemas estables en producción.',
     items: [
       {
         icon: 'code-slash',
@@ -1077,7 +1080,7 @@ const es = {
       {
         icon: 'life-preserver',
         number: '03',
-        title: 'Soporte de aplicaciones y MCO',
+        title: 'Soporte y mantenimiento de aplicaciones',
         description:
           'Mantener sistemas críticos en marcha con un mantenimiento fiable y rápida resolución de incidencias.',
         points: [
@@ -1089,13 +1092,13 @@ const es = {
       {
         icon: 'cloud',
         number: '04',
-        title: 'DevOps, Cloud y laboratorio propio',
+        title: 'Linux, contenedores y bases de cloud',
         description:
-          'Experiencia operativa con contenedores, CI/CD, fundamentos de cloud y sistemas autoalojados.',
+          'Práctica en mis propios servidores: contenedores, VPN y endurecimiento de seguridad, más fundamentos de AWS.',
         points: [
-          'Docker, Linux y CI/CD',
-          'AWS Cloud Foundations',
-          'Infra autoalojada y endurecimiento',
+          'Docker y servidores Linux',
+          'AWS Academy Cloud Foundations',
+          'Pipeline de GitHub Actions de este sitio',
         ],
       },
       {
@@ -1140,7 +1143,7 @@ const es = {
       linkedin: 'LinkedIn',
       github: 'GitHub',
       location: 'Ubicación',
-      locationValue: 'Murcia, España · Remoto prioritario en la UE (CET)',
+      locationValue: 'Murcia, España · Remoto (UE, CET) o híbrido (España)',
     },
   },
   footer: {
@@ -1161,9 +1164,9 @@ const fr = {
     home: 'Accueil',
     about: 'À propos',
     skills: 'Compétences',
-    resume: 'CV',
-    portfolio: 'Portfolio',
-    services: 'Services',
+    resume: 'Expérience',
+    portfolio: 'Projets',
+    services: 'Atouts',
     notes: 'Notes',
     contact: 'Contact',
     toggleLabel: 'Ouvrir la navigation',
@@ -1173,25 +1176,23 @@ const fr = {
   },
   hero: {
     eyebrow: 'Bonjour, je suis',
-    availability:
-      'Disponible pour des postes en télétravail en Europe · Ouvert à l’hybride en Espagne',
+    availability: 'Disponible en télétravail dans l’UE (CET) ou en hybride en Espagne',
     roles: [
       'Ingénieur Full-Stack Java',
       'Développeur Backend Java',
       'Développeur formé à la cybersécurité',
     ],
-    headline: 'Ingénieur Java/Spring pour applications d’entreprise sécurisées',
+    headline: 'Applications d’entreprise sécurisées avec Java, Spring Boot et Angular',
     valueProp:
-      "Je construis des applications d'entreprise sécurisées pour le ministère français de l'Éducation — LPI dépasse désormais 1,2 million de livrets et 170 000 nouveaux utilisateurs depuis septembre 2026.",
-    ctaContact: 'M’écrire',
-    ctaResume: 'Voir le CV',
+      'Chez Capgemini depuis 2021, sur des plateformes nationales du ministère de l’Éducation nationale. L’une d’elles, LPI, totalisait 1,2\u00a0million de livrets en septembre 2026 et a gagné 170\u00a0000 nouveaux utilisateurs depuis.',
+    ctaContact: 'Me contacter',
     ctaWork: 'Voir les projets phares',
     ctaCv: 'Télécharger le CV',
   },
   stats: {
     items: [
       { value: 5, suffix: '+', label: "Années d'expérience", decimals: 0 },
-      { value: 1.2, suffix: 'M+', label: 'Livrets sur LPI', decimals: 1 },
+      { value: 1.2, suffix: 'M', label: 'Livrets LPI, sept. 2026', decimals: 1 },
       { value: 4.23, suffix: '/5', label: 'Satisfaction client · Année 1', decimals: 2 },
       { value: 8.83, suffix: '/10', label: 'Note formation cybersécurité', decimals: 2 },
     ],
@@ -1199,11 +1200,11 @@ const fr = {
   about: {
     title: 'À propos',
     summary:
-      "Ingénieur Full-Stack Java avec plus de 5 ans d'expérience chez Capgemini, où je développe des applications web d'entreprise pour le ministère français de l'Éducation nationale, notamment Livret de Parcours Inclusif (LPI) et Faits Établissement. J'interviens sur tout le cycle de vie avec Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf et Angular sur IBM DB2 : nouvelles fonctionnalités, maintenance corrective, support de production, mises en production, migrations de bases de données et traitements batch. Depuis septembre 2026, LPI a franchi 1,2 million de livrets et 170 000 nouveaux utilisateurs ; les incidents de production urgents liés à cette croissance (génération de documents, connexion des utilisateurs) ont été analysés, développés et mis en production en moins d’un mois chacun.",
+      "Ingénieur Full-Stack Java avec plus de 5 ans d'expérience chez Capgemini, où je développe des applications web d'entreprise pour le ministère français de l'Éducation nationale, notamment Livret de Parcours Inclusif (LPI) et Faits Établissement. J'interviens sur tout le cycle de vie avec Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf et Angular sur IBM DB2 : nouvelles fonctionnalités, maintenance corrective, support de production, mises en production, migrations de bases de données et traitements batch.",
     secureSummary:
-      "Depuis 2025, je me suis spécialisé dans le développement logiciel sécurisé. Lors de la remédiation d'un audit de sécurité technique, j'ai implémenté moi-même la plupart des correctifs au sein de l'équipe : authentification SAML2, contrôle d'accès basé sur les rôles, gestion sécurisée des cookies et des sessions, et algorithme de génération de PIN cryptographique plus robuste. J'ai également travaillé sur la protection CSRF, le durcissement du code et la remédiation des vulnérabilités. Je détiens aussi une spécialisation en cybersécurité (formation professionnelle officielle, 2025) avec une note de 8,83/10.",
+      "Depuis 2025, je me suis spécialisé dans le développement logiciel sécurisé. Lors de la remédiation d'un audit de sécurité technique, j'ai implémenté moi-même la plupart des correctifs au sein de l'équipe : authentification SAML2, contrôle d'accès basé sur les rôles, gestion sécurisée des cookies et des sessions, et algorithme de génération de PIN cryptographique plus robuste. J'ai également travaillé sur la protection CSRF, le durcissement du code et la remédiation des vulnérabilités. En 2025, j'ai terminé une formation officielle de spécialisation en cybersécurité des environnements informatiques avec une note de 8,83/10.",
     languages:
-      'Je travaille quotidiennement en anglais et en français (anglais C1, français B1) et je recherche un poste en télétravail en Europe (ouvert à l’hybride en Espagne) en Java backend/full-stack ou en applications d’entreprise sécurisées, au sein d’une équipe internationale.',
+      'Je travaille au quotidien en anglais et en français (anglais C1, français B1). Je suis autorisé à travailler dans l’UE et je recherche un CDI, en télétravail ou hybride, en Java backend ou full-stack, ou sur des applications d’entreprise sécurisées, au sein d’une équipe internationale.',
     meta: {
       location: 'Localisation',
       workModel: 'Mode de travail',
@@ -1214,13 +1215,14 @@ const fr = {
     },
     role: 'Ingénieur Full-Stack Java',
     location: 'Murcie, Espagne',
-    workModel: 'Télétravail prioritaire en Europe (CET) · Ouvert à l’hybride en Espagne',
+    workModel: 'Télétravail dans l’UE (CET) ou hybride en Espagne',
     homeLab: {
       title: 'Home lab / systèmes auto-hébergés',
       intro:
         'Je mets aussi en pratique sur ma propre infrastructure ce que je ne touche pas au travail :',
       points: [
         "Je provisionne et j'exploite mes propres serveurs Linux — instances cloud et matériel à domicile — avec des conteneurs, un VPN, des tunnels SSH, du durcissement de sécurité et de l'optimisation de ressources sur des machines volontairement limitées.",
+        'Usage personnel et limité d’Oracle Cloud : j’y ai créé et configuré mon propre VPS (règles de pare-feu, ouverture de ports, sauvegardes).',
         "J'exploite des services réseau auto-hébergés et j'ai expérimenté des modèles de langage locaux, ce qui m'a donné un jugement pratique sur l'exploitation et pas seulement sur le développement.",
         "Je peux entrer dans les détails lors d'un entretien.",
       ],
@@ -1232,7 +1234,7 @@ const fr = {
     groups: [
       {
         icon: 'code-slash',
-        title: 'Cœur',
+        title: 'Principales',
         description: 'Langages, frameworks et outils principaux.',
         skills: [
           'Java',
@@ -1308,7 +1310,7 @@ const fr = {
         description: 'Technologies complémentaires issues du CV.',
         skills: [
           'Thymeleaf',
-          'Laravel',
+          'PHP / Laravel (notions)',
           'JSP',
           'JBoss',
           'Tomcat',
@@ -1326,9 +1328,9 @@ const fr = {
     ],
   },
   resume: {
-    title: 'CV',
+    title: 'Expérience et formation',
     subtitle:
-      "Ingénieur Full-Stack Java avec une spécialisation récente en cybersécurité, orienté applications d'entreprise sécurisées et à la livraison internationale.",
+      "Ingénieur Full-Stack Java avec une spécialisation récente en cybersécurité, orienté vers les applications d'entreprise sécurisées et les projets internationaux.",
     experienceTitle: 'Expérience professionnelle',
     educationTitle: 'Formation',
     certificationsTitle: 'Certifications',
@@ -1345,7 +1347,7 @@ const fr = {
           "Développeur Full-Stack Java · Ministère français de l'Éducation nationale · Livret de Parcours Inclusif, Faits Établissement",
         highlights: [
           "Développement de fonctionnalités d'accessibilité pour LPI, une plateforme nationale du ministère qui numérise les plans et processus d'accompagnement des élèves à besoins éducatifs particuliers partout en France, utilisée par les enseignants au niveau national.",
-          "J'ai accompagné la croissance de LPI jusqu'à plus de 1,2 million de livrets et 170 000 nouveaux utilisateurs depuis septembre 2026 ; les incidents de production urgents qui en découlent (génération de documents, connexion des utilisateurs) ont été résolus de bout en bout en moins d’un mois chacun.",
+          "J'ai accompagné la croissance de LPI : 1,2\u00a0million de livrets au total en septembre 2026 et 170\u00a0000 nouveaux utilisateurs depuis ; les incidents de production urgents qui en découlent (génération de documents, connexion des utilisateurs) ont été résolus de bout en bout en moins d’un mois chacun.",
           "Participation à la migration de la base de données de production de MySQL vers IBM DB2 : modifications de schéma et changesets Liquibase, support à la migration des données et résolution d'incidents de production.",
           "J'ai implémenté moi-même la plupart des correctifs de l'audit de sécurité au sein de l'équipe : authentification SAML2, contrôle d'accès basé sur les rôles, gestion sécurisée des cookies et sessions, et algorithme de génération de PIN cryptographique plus robuste ; travail également sur la protection CSRF, le durcissement du code et la remédiation des vulnérabilités.",
           "Contribution à l'augmentation de la satisfaction client de 3,5 à 4,23/5 la première année, grâce à une résolution proactive des incidents et une qualité de livraison constante.",
@@ -1435,7 +1437,7 @@ const fr = {
     ],
   },
   portfolio: {
-    title: 'Portfolio',
+    title: 'Projets',
     subtitle:
       'Six projets auxquels j’ai contribué : deux plateformes nationales, une migration de base de données en production, une remédiation de sécurité, mon laboratoire domestique et ce site.',
     filtersLabel: 'Filtrer les projets',
@@ -1466,7 +1468,7 @@ const fr = {
         category: 'app',
         featured: true,
         description:
-          "Application du ministère français de l'Éducation nationale utilisée au niveau national par les enseignants pour accompagner les élèves à besoins particuliers — plus de 1,2 million de livrets et 170 000 nouveaux utilisateurs depuis septembre 2026.",
+          "Application du ministère français de l'Éducation nationale utilisée au niveau national par les enseignants pour accompagner les élèves à besoins particuliers : 1,2\u00a0million de livrets au total en septembre 2026 et 170\u00a0000 nouveaux utilisateurs depuis.",
         tags: ['Java', 'Spring Boot', 'Thymeleaf', 'IBM DB2'],
         caseStudy: {
           problem:
@@ -1474,7 +1476,7 @@ const fr = {
           approach:
             'Développement de nouvelles fonctionnalités Spring Boot et Thymeleaf sur la plateforme nationale, à partir des spécifications fonctionnelles du ministère et de l’équipe produit.',
           impact:
-            "La fonctionnalité principale que j'ai livrée a amélioré l'accessibilité pour les élèves à besoins particuliers partout en France ; la plateforme dépasse désormais 1,2 million de livrets après une croissance rapide depuis septembre 2026.",
+            "La fonctionnalité principale que j'ai livrée a amélioré l'accessibilité pour les élèves à besoins particuliers partout en France ; la plateforme totalisait 1,2\u00a0million de livrets en septembre 2026.",
         },
         link: '',
       },
@@ -1500,15 +1502,15 @@ const fr = {
         category: 'infra',
         featured: true,
         description:
-          "Migration de la base de données de production d'une application du ministère, avec des changements gérés par Liquibase pour améliorer l'efficacité, la fiabilité et l'évolutivité.",
+          'Migration de la base de données de production d’une application du ministère, de MySQL vers IBM DB2, avec les changements de schéma gérés dans Liquibase.',
         tags: ['IBM DB2', 'MySQL', 'Liquibase'],
         caseStudy: {
           problem:
-            'Migrer un service national en production de MySQL vers IBM DB2 sans interrompre ses utilisateurs.',
+            'Faire passer la base de données de production d’un service national de MySQL à IBM DB2.',
           approach:
-            'Migration du schéma et des données avec des changements gérés par Liquibase, adaptation des requêtes et vérification du comportement sur DB2.',
+            'Contribution aux changements de schéma et aux changesets Liquibase, support à la migration des données et résolution des incidents de production.',
           impact:
-            'La production tourne désormais sur DB2 ; chaque changement de schéma et de données est un changeset Liquibase versionné.',
+            'La production tourne désormais sur DB2 et les changements de schéma sont versionnés sous forme de changesets Liquibase.',
         },
         link: '',
       },
@@ -1517,15 +1519,15 @@ const fr = {
         category: 'security',
         featured: true,
         description:
-          "Remédiation des vulnérabilités après un audit de sécurité technique : contrôle d'accès, gestion de session, cookies sécurisés, CSRF et durcissement du code.",
+          'La plupart des correctifs après un audit de sécurité technique : connexion SAML2, accès par rôles, cookies et sessions sécurisés et génération de PIN plus robuste.',
         tags: ['Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
             'Un audit de sécurité technique a signalé des faiblesses dans une application en production.',
           approach:
-            "Correction du contrôle d'accès, de la gestion de session, des cookies sécurisés et des problèmes CSRF, et durcissement du code avec l'équipe.",
+            'J’ai implémenté moi-même la plupart des correctifs au sein de l’équipe : authentification SAML2, contrôle d’accès par rôles, cookies et sessions sécurisés et algorithme de génération de PIN plus robuste. J’ai aussi travaillé sur la protection CSRF et le durcissement du code.',
           impact:
-            'Authentification SAML2, contrôles par rôle, cookies et sessions sécurisés et correctifs CSRF en production.',
+            'La remédiation est en production : connexion SAML2, contrôles par rôle, cookies et sessions sécurisés et correctifs CSRF.',
         },
         link: '',
       },
@@ -1544,7 +1546,7 @@ const fr = {
           impact:
             "Jugement pratique sur l'exploitation, la supervision et la sécurité sur des machines volontairement contraintes.",
         },
-        link: personal.github,
+        link: '',
       },
       {
         title: 'Site portfolio',
@@ -1568,8 +1570,8 @@ const fr = {
     title: 'Projets phares',
     subtitle:
       'Trois projets : la plateforme nationale où j’ai eu le plus de responsabilités, la migration de base de données et la remédiation de sécurité.',
-    cta: 'Voir le portfolio complet',
-    badgeLpi: 'Plus de responsabilité',
+    cta: 'Voir tous les projets',
+    badgeLpi: 'Le plus de responsabilités',
     badgeSecurity: 'Sécurité et cybersécurité',
   },
   quote: {
@@ -1599,17 +1601,16 @@ const fr = {
     copied: 'CV copié dans le presse-papiers',
     copyFailed: 'Impossible de copier le CV',
     highlightsTitle: 'Points forts',
-    impactLine:
-      'Depuis septembre 2026 : plus de 1 200 000 livrets créés · 170 000 nouveaux utilisateurs · incidents urgents résolus en moins d’un mois chacun (génération de documents, connexion).',
     highlights: [
-      "LPI : plus de 1,2 million de livrets et 170 000 nouveaux utilisateurs depuis septembre 2026 — accompagnement d'une plateforme en croissance rapide, les incidents urgents de génération de documents et de connexion ayant été résolus en moins d’un mois chacun.",
-      "Audit de sécurité : j'ai implémenté moi-même l'essentiel de la remédiation — SAML2, contrôle d'accès par rôles, sessions et cookies sécurisés, génération cryptographique de PIN.",
+      'Croissance de LPI : 1,2\u00a0million de livrets au total en septembre 2026 et 170\u00a0000 nouveaux utilisateurs depuis ; incidents urgents de génération de documents et de connexion résolus de bout en bout en moins d’un mois chacun.',
+      'Satisfaction client : contribution à son passage de 3,5 à 4,23/5 la première année.',
+      'Audit de sécurité : j’ai implémenté moi-même la plupart des correctifs au sein de l’équipe.',
     ],
   },
   services: {
-    title: 'Services',
+    title: 'Ce que j’apporte',
     subtitle:
-      'Différentes façons d’aider votre équipe à livrer des logiciels sécurisés et maintenables, et à maintenir les systèmes critiques en fonctionnement.',
+      'Ce que je peux apporter à votre équipe : des logiciels sécurisés et maintenables, et des systèmes stables en production.',
     items: [
       {
         icon: 'code-slash',
@@ -1638,7 +1639,7 @@ const fr = {
       {
         icon: 'life-preserver',
         number: '03',
-        title: 'Support applicatif & MCO',
+        title: 'Support applicatif et maintenance (MCO)',
         description:
           'Maintenir les systèmes critiques en fonctionnement avec une maintenance fiable et une résolution rapide des incidents.',
         points: [
@@ -1650,13 +1651,13 @@ const fr = {
       {
         icon: 'cloud',
         number: '04',
-        title: 'DevOps, cloud & home lab',
+        title: 'Linux, conteneurs et bases du cloud',
         description:
-          'Expérience opérationnelle avec conteneurs, CI/CD, fondamentaux cloud et systèmes auto-hébergés.',
+          'Pratique sur mes propres serveurs : conteneurs, VPN et durcissement de sécurité, plus les fondamentaux d’AWS.',
         points: [
-          'Docker, Linux et CI/CD',
-          'AWS Cloud Foundations',
-          'Infrastructure auto-hébergée et durcissement',
+          'Docker et serveurs Linux',
+          'AWS Academy Cloud Foundations',
+          'Pipeline GitHub Actions de ce site',
         ],
       },
       {
@@ -1702,7 +1703,7 @@ const fr = {
       linkedin: 'LinkedIn',
       github: 'GitHub',
       location: 'Localisation',
-      locationValue: 'Murcie, Espagne · Télétravail prioritaire en Europe (CET)',
+      locationValue: 'Murcie, Espagne · Télétravail (UE, CET) ou hybride (Espagne)',
     },
   },
   footer: {

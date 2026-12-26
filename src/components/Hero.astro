@@ -67,6 +67,16 @@ const t = getContent(lang);
       <a href="#contact" class="hero-btn hero-btn--ghost me-2 mb-2">
         {t.hero.ctaContact}
       </a>
+      <a
+        href={personal.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-btn hero-btn--ghost me-2 mb-2"
+      >
+        <Icon name="linkedin" class="me-1" />
+        LinkedIn
+        <span class="visually-hidden"> {t.ui.newTab}</span>
+      </a>
       <a href="#portfolio" class="hero-work-link mb-2">
         {t.hero.ctaWork} <span aria-hidden="true">→</span>
       </a>
