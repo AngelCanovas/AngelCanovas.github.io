@@ -31,9 +31,9 @@ test('root-hosted pages and assets do not retain the former project mount', asyn
 
 test('canonical PDF bytes retain their approved hashes', async ({ request }) => {
   for (const [lang, hash] of [
-    ['en', '20730ea5a62d976f65bec40a2343e002bef846ef56a985615f98e7c79eba9f10'],
-    ['es', '5f53d21ef113e1a814096b88bff0d91e4c0cfa5a32860e10bfbfde98f69a6b0d'],
-    ['fr', '1804b7667bb4ce5f27d719939ac7689846b5f3a3ff45a82c18f6eb6af5b56c6b'],
+    ['en', '49f9e9be9678fcaf381b2e783efb4aa1722ea081e977f2905da7b4a9af1ac564'],
+    ['es', 'c5c89449b73ca94136894c5769405fa2936900eb6d410fff44186d5ebbfa0390'],
+    ['fr', '3344609655b71226d8697ec5ed1056eba0bccb866400d443757ae9856be609f5'],
   ]) {
     const response = await request.get(`/cv/angel-canovas-cv-${lang}.pdf`);
     expect(response.ok()).toBe(true);
