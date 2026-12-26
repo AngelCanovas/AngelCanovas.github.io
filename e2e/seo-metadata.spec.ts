@@ -101,7 +101,8 @@ const routes = [
     path: '/404.html',
     lang: 'en',
     title: '404 — Angel Cánovas Mula',
-    description: 'Page not found. La página que buscas no existe o se ha movido.',
+    description:
+      "Page not found. La página que buscas no existe o se ha movido. La page que vous recherchez n'existe pas ou a été déplacée.",
     alternateEn: '/',
     alternateEs: '/es/',
     alternateFr: '/fr/',
