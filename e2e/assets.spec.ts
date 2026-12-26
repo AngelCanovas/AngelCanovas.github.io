@@ -180,6 +180,15 @@ test('the 404 page is not indexable and keeps a self canonical', async ({ reques
   const html = await (await request.get('/404.html')).text();
   expect(html).toContain('name="robots" content="noindex, follow"');
   expect(html).toContain(`rel="canonical" href="${siteUrl}/404.html"`);
+  for (const [lang, home] of [
+    ['en', '/'],
+    ['es', '/es/'],
+    ['fr', '/fr/'],
+  ]) {
+    expect(html, `404 page links to the ${lang} home`).toMatch(
+      new RegExp(`<a href="${home}" class="btn btn-primary error-btn"`),
+    );
+  }
 });
 
 test('the security.txt is published with a contact and a canonical URL', async ({ request }) => {
