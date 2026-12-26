@@ -63,7 +63,7 @@ const routes = [
     lang: 'en',
     title: 'Angel Cánovas Mula — Full-Stack Java Engineer (Online CV)',
     description:
-      'CV of Angel Cánovas Mula, Full-Stack Java Engineer: Spring Boot, Angular and secure development. 5+ years at Capgemini. 100% remote in the EU.',
+      'CV of Angel Cánovas Mula, Full-Stack Java Engineer: Spring Boot, Angular and secure development. 5+ years at Capgemini. Open to remote (EU) or hybrid (Spain).',
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -76,7 +76,7 @@ const routes = [
     lang: 'es',
     title: 'Angel Cánovas Mula — Ingeniero Full-Stack Java (CV online)',
     description:
-      'CV de Angel Cánovas Mula, ingeniero Full-Stack Java: Spring Boot, Angular y desarrollo seguro. Más de 5 años en Capgemini. 100 % remoto en la UE.',
+      'CV de Angel Cánovas Mula, ingeniero Full-Stack Java: Spring Boot, Angular y desarrollo seguro. Más de 5 años en Capgemini. Remoto (UE) o híbrido (España).',
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -89,7 +89,7 @@ const routes = [
     lang: 'fr',
     title: 'Angel Cánovas Mula — Ingénieur Full-Stack Java (CV en ligne)',
     description:
-      "CV d'Angel Cánovas Mula, ingénieur Full-Stack Java : Spring Boot, Angular et développement sécurisé. Plus de 5 ans chez Capgemini. 100 % télétravail.",
+      "CV d'Angel Cánovas Mula, ingénieur Full-Stack Java : Spring Boot, Angular et développement sécurisé. Plus de 5 ans chez Capgemini. Télétravail (UE) ou hybride (Espagne).",
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',

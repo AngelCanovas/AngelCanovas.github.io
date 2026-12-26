@@ -60,7 +60,10 @@ changes derived from them.
 
 ## Job-search pass (December 2026)
 
-- Availability reads "100% remote" everywhere: hero, CV, contact, `.txt`, `llms.txt`.
+- Availability reads remote (EU) or hybrid (Spain) everywhere: hero, CV, contact,
+  `.txt`, `llms.txt`.
+- 1.2M LPI records is the total as of September 2026; PHP is listed as basic and
+  Oracle Cloud as limited personal use.
 - LPI figures appear once in the CV summary area (Selected highlights) and once in
   the experience bullet, and the word "livrets" is explained outside French.
 - Case studies state the same contribution as the CV: part of the team on the DB2

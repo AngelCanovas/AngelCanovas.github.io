@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Prepare the site for the job search: 100% remote availability in the three
-  languages, plain wording for LPI records, project case studies aligned with the
+- Prepare the site for the job search: open to remote (EU) or hybrid (Spain) in
+  the three languages, basic PHP and personal Oracle Cloud use stated as such, plain wording for LPI records, project case studies aligned with the
   CV, a LinkedIn button in the hero, clearer section names and selected-work links
   that open the matching case study.
 - The visual style cycle starts paused; visitors can still start it or change the
