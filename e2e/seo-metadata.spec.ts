@@ -63,7 +63,7 @@ const routes = [
     lang: 'en',
     title: 'Angel Cánovas Mula — Full-Stack Java Engineer (Online CV)',
     description:
-      'Machine-readable online CV of Angel Cánovas Mula, Full-Stack Java Engineer: experience, skills, education, certifications and languages.',
+      'CV of Angel Cánovas Mula, Full-Stack Java Engineer: Spring Boot, Angular and secure development. 5+ years at Capgemini. 100% remote in the EU.',
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -76,7 +76,7 @@ const routes = [
     lang: 'es',
     title: 'Angel Cánovas Mula — Ingeniero Full-Stack Java (CV online)',
     description:
-      'CV online legible por máquinas de Angel Cánovas Mula, Ingeniero Full-Stack Java: experiencia, habilidades, formación, certificaciones e idiomas.',
+      'CV de Angel Cánovas Mula, ingeniero Full-Stack Java: Spring Boot, Angular y desarrollo seguro. Más de 5 años en Capgemini. 100 % remoto en la UE.',
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -89,7 +89,7 @@ const routes = [
     lang: 'fr',
     title: 'Angel Cánovas Mula — Ingénieur Full-Stack Java (CV en ligne)',
     description:
-      "CV en ligne lisible par les machines d'Angel Cánovas Mula, ingénieur Full-Stack Java : expérience, compétences, formation, certifications et langues.",
+      "CV d'Angel Cánovas Mula, ingénieur Full-Stack Java : Spring Boot, Angular et développement sécurisé. Plus de 5 ans chez Capgemini. 100 % télétravail.",
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -165,6 +165,9 @@ for (const route of routes) {
       expect(content('meta[property="og:url"]')).toBe(canonical);
       expect(content('meta[property="og:locale"]')).toBe(meta.ogLocale);
       expect(content('meta[property="og:image"]')).toBe(ogImageFor(route.lang));
+      expect(content('meta[property="og:image:type"]')).toBe('image/jpeg');
+      expect(attribute('link[type="application/json"]', 'href')).toBe(absoluteUrl('/profile.json'));
+      expect(content('meta[name="twitter:image:alt"]')).toBeTruthy();
       expect(content('meta[property="og:image:width"]')).toBe('1200');
       expect(content('meta[property="og:image:height"]')).toBe('630');
       expect(content('meta[name="twitter:card"]')).toBe('summary_large_image');
