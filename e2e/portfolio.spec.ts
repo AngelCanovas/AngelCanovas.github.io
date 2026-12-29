@@ -28,6 +28,24 @@ test('portfolio filter shows only the selected category and updates ARIA state',
   await expect(page.locator('.portfolio-item.is-hidden')).toHaveCount(0);
 });
 
+test('selected work links open the matching case study, even behind a filter', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.filter-btn[data-filter="web"]').click();
+  const link = page.locator('.selected-link').nth(1);
+  const target = (await link.getAttribute('href')) ?? '';
+  const card = page.locator(target);
+  await expect(card).toBeHidden();
+
+  await link.click();
+  await expect(card).toBeInViewport();
+  await expect(card.locator('details')).toHaveAttribute('open', '');
+  await expect(card.locator('h3')).toHaveText('Security Audit Remediation');
+
+  await page.goto(`/es/${target}`);
+  await expect(page.locator(target)).toBeInViewport();
+  await expect(page.locator(`${target} details`)).toHaveAttribute('open', '');
+});
+
 test('impact counters render locale-aware final values', async ({ page }) => {
   await page.goto('/');
   await page.locator('#stats').scrollIntoViewIfNeeded();

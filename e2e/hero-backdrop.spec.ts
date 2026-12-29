@@ -92,9 +92,6 @@ test.describe('original blue hero backdrop', () => {
   test('renders the interactive code labels and switches renderers cleanly', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-style', 'original');
-    await page.locator('[data-style-progress-control]').evaluate((element) => {
-      (element as HTMLButtonElement).click();
-    });
     await expect(page.locator('[data-style-progress-control]')).toHaveAttribute(
       'aria-pressed',
       'true',

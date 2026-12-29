@@ -213,9 +213,18 @@
   .hero .container {
     padding-inline: 1.25rem;
   }
+}
+
+/* Phones: the CV takes the full row; contact and LinkedIn share the next one. */
+@media (max-width: 575px) {
+  .hero-actions {
+    column-gap: 0.5rem;
+  }
   .hero-btn {
-    width: 100%;
+    flex: 1 1 40%;
     margin-right: 0 !important;
-    justify-content: center;
+  }
+  .hero-btn--primary {
+    flex-basis: 100%;
   }
 }

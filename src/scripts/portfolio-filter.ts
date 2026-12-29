@@ -52,3 +52,28 @@ export function initPortfolioFilter(root: HTMLElement): () => void {
     for (const [button, listener] of listeners) button.removeEventListener('click', listener);
   };
 }
+
+/**
+ * Links such as `#project-1` lead to one card: show it even when a filter hides
+ * it and open its case study, before the browser scrolls to the anchor.
+ *
+ * Returns a cleanup function that removes the click listener.
+ */
+export function initCaseStudyLinks(root: HTMLElement): () => void {
+  const reveal = (hash: string) => {
+    const item = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (!item || !root.contains(item)) return;
+    if (item.classList.contains('is-hidden')) {
+      root.querySelector<HTMLButtonElement>('.filter-btn[data-filter="*"]')?.click();
+    }
+    const details = item.querySelector('details');
+    if (details) details.open = true;
+  };
+  const onClick = (event: MouseEvent) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link?.hash && link.pathname === window.location.pathname) reveal(link.hash);
+  };
+  document.addEventListener('click', onClick);
+  reveal(window.location.hash);
+  return () => document.removeEventListener('click', onClick);
+}

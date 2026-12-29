@@ -115,7 +115,7 @@ export function initStyleToggle(): void {
     'Pause automatic style changes';
   const pausedLabel =
     progressElements.find((element) => element.dataset.labelPaused)?.dataset.labelPaused ??
-    'Resume automatic style changes';
+    'Start automatic style changes';
   const progressUpdateMs = 250;
 
   const clearScheduledWork = () => {
@@ -150,6 +150,7 @@ export function initStyleToggle(): void {
       if (progressControl) {
         progressControl.setAttribute('aria-label', label);
         progressControl.setAttribute('aria-pressed', String(paused));
+        progressControl.title = paused ? pausedLabel : runningLabel;
       } else {
         progressElement.setAttribute('aria-label', label);
         progressElement.setAttribute('aria-pressed', String(paused));
@@ -237,5 +238,6 @@ export function initStyleToggle(): void {
     if (motion?.matches && !paused) toggleProgress();
   };
   motion?.addEventListener('change', pauseForReducedMotion);
-  pauseForReducedMotion();
+  // Visitors come here to read: the page keeps its look until they ask for the cycle.
+  toggleProgress();
 }

@@ -11,7 +11,8 @@ export function scrollToSection(id: string): boolean {
   if (!section) return false;
 
   const margin = Number.parseInt(getComputedStyle(section).scrollMarginTop, 10) || 0;
-  window.scrollTo({ top: section.offsetTop - margin, behavior: smoothBehavior() });
+  const top = section.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: top - margin, behavior: smoothBehavior() });
   return true;
 }
 

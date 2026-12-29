@@ -39,7 +39,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expect(page.locator('#hero-canvas')).toBeHidden();
         await expect(page.locator('#hero-canvas')).not.toHaveAttribute('data-ready');
         await expect(page.locator('h1')).toBeVisible();
-        await expect(page.locator('.hero-actions a')).toHaveCount(3);
+        await expect(page.locator('.hero-actions a')).toHaveCount(4);
         await page.screenshot({ path: info.outputPath('hero-touch-portrait.png') });
 
         const accessibility = await new AxeBuilder({ page })

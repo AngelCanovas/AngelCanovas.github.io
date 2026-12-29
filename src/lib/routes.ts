@@ -37,3 +37,8 @@ export function cvTextHref(lang: Lang): string {
 export function localeTag(lang: Lang): string {
   return LOCALE[lang];
 }
+
+/** Anchor of one project card, shared by the grid and the links that point at it. */
+export function caseStudyId(index: number): string {
+  return `project-${index + 1}`;
+}
