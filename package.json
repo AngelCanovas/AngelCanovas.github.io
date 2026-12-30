@@ -28,7 +28,7 @@
   "dependencies": {
     "@fontsource-variable/roboto": "^5.3.1",
     "@fontsource/raleway": "^5.3.1",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "bootstrap": "^5.3.9",
     "http-cache-semantics": "file:vendor/http-cache-semantics"
   },
@@ -48,14 +48,14 @@
     "chrome-launcher": "1.2.3",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "lighthouse": "13.9.1",
     "playwright": "^1.65.2",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.1"
   },
   "allowScripts": {
