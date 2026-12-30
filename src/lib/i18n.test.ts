@@ -32,9 +32,9 @@ describe('content', () => {
   });
 
   it('exposes the same number of projects per locale', () => {
-    expect(content.en.portfolio.projects).toHaveLength(6);
-    expect(content.es.portfolio.projects).toHaveLength(6);
-    expect(content.fr.portfolio.projects).toHaveLength(6);
+    expect(content.en.portfolio.projects).toHaveLength(7);
+    expect(content.es.portfolio.projects).toHaveLength(7);
+    expect(content.fr.portfolio.projects).toHaveLength(7);
   });
 });
 

@@ -79,9 +79,9 @@ and the absence of CSP errors. A successful root request alone is insufficient.
 
 Canonical PDF SHA-256 values:
 
-- English: `1e0e081a13056f9d3fc587a3aa5afa3f982e5f475c5ecbbf56a658732e284907`
-- Spanish: `71ac30d00a0d7cffa4144afce950b14acee7abc2c36a27c7cc88e0501c859a47`
-- French: `bd0d160366716d4ccc63fd574daa1b773d9be93ec9205da0433114f0556870a4`
+- English: `152bee7f7ee902035eb940ce0c92f2a5854c16653db774c16f279ae12a28cee8`
+- Spanish: `f1586cf780ca725e98172ac9492cf45b83c90f3f366cec4567314b10b7f7f94e`
+- French: `a464cd04d8d9d963d4f31bb57295a0d4c465a1ecda4b7b759cb6bc7f02baab15`
 
 These values mirror the approved hashes pinned in `e2e/base-path.spec.ts`; treat
 that test as the authoritative source and keep this list in sync.

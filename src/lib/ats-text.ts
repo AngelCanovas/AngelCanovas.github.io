@@ -1,4 +1,4 @@
-import { content, personal } from '../data/site';
+import { content, personal, tpsStats } from '../data/site';
 import type { Lang } from './types';
 
 /**
@@ -59,6 +59,12 @@ export function buildAtsText(lang: Lang = 'en'): string {
     }
     lines.push('');
   }
+
+  lines.push(clean(c.cv.projectTitle).toUpperCase());
+  lines.push(`${tpsStats.title} - OpenCode Desktop`);
+  lines.push(clean(c.cv.projectSummary));
+  lines.push(tpsStats.link);
+  lines.push('');
 
   lines.push(clean(resume.educationTitle).toUpperCase());
   for (const entry of resume.education) {

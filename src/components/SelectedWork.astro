@@ -1,4 +1,6 @@
 ---
+import demo from '../assets/tps-stats.webp';
+import { tpsStats } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
 import { getContent, type Lang } from '../lib/i18n';
@@ -50,6 +52,16 @@ const selected = [
         </div>
       ))}
     </div>
+    <article class="open-source">
+      <div>
+        <h3>{tpsStats.title} · OpenCode Desktop</h3>
+        <p>{content.cv.projectSummary}</p>
+        <a class="selected-link" href={tpsStats.link}>
+          {t.demoLink}
+        </a>
+      </div>
+      <img src={demo.src} width={demo.width} height={demo.height} alt={t.demoAlt} />
+    </article>
     <p class="selected-cta">
       <a href="#portfolio">
         {t.cta}
@@ -140,6 +152,33 @@ const selected = [
   .selected-link:hover,
   .selected-cta a:hover {
     text-decoration-color: currentColor;
+  }
+  .open-source {
+    margin-top: 2rem;
+    padding-block: 1.75rem;
+    border-block: 1px solid var(--rule-color);
+    display: grid;
+    align-items: center;
+    gap: 1.25rem 2rem;
+  }
+  .open-source h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .open-source p {
+    max-width: 65ch;
+    margin-bottom: 0.4rem;
+  }
+  .open-source img {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+  @media (min-width: 992px) {
+    .open-source {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .selected-cta {
     margin: 2rem 0 0;
