@@ -46,6 +46,14 @@ export const siteMeta: Record<
   },
 };
 
+export const tpsStats = {
+  title: 'TPS Stats',
+  category: 'app',
+  featured: true,
+  tags: ['JavaScript', 'OpenCode', 'Node.js', 'GitHub Actions'],
+  link: `${personal.github}/opencode-tps-stats`,
+} as const;
+
 const en = {
   nav: {
     home: 'Home',
@@ -67,7 +75,7 @@ const en = {
     roles: ['Full-Stack Java Engineer', 'Java Backend Engineer', 'Cybersecurity-Trained Developer'],
     headline: 'Secure enterprise applications with Java, Spring Boot and Angular',
     valueProp:
-      'At Capgemini since 2021, on national platforms for the French Ministry of Education. One of them, LPI, held 1.2M student support records in total as of September 2026 and has gained 170,000 new users since then.',
+      'Since 2021 I’ve built software for France’s Ministry of Education at Capgemini. Outside work, I designed and published TPS Stats, a plugin for developers using AI agents.',
     ctaContact: 'Contact me',
     ctaWork: 'See selected work',
     ctaCv: 'Download CV',
@@ -83,11 +91,11 @@ const en = {
   about: {
     title: 'About',
     summary:
-      'Full-stack Java engineer with 5+ years at Capgemini building enterprise web applications for the French Ministry of National Education, including Livret de Parcours Inclusif (LPI) and Faits Établissement. I work across the full lifecycle with Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf and Angular on IBM DB2: new features, corrective maintenance, production support, releases, database migrations and batch processes.',
+      'Full-stack Java engineer with 5+ years at Capgemini. I build and support applications for the French Ministry of National Education with Spring Boot, Spring Security, Angular and IBM DB2.',
     secureSummary:
-      'Since 2025 I have specialised in secure software development. During the remediation of a technical security audit I implemented most of the fixes myself as part of the team: SAML2 authentication, role-based access control, secure cookie and session handling and a stronger cryptographic PIN generation algorithm. I also worked on CSRF protection, code hardening and vulnerability remediation. In 2025 I completed the official Specialisation Course in Cybersecurity for IT Environments with a grade of 8.83/10.',
+      'I take features from design through release and production support. Since 2025 I’ve specialised in application security, particularly authentication and access control.',
     languages:
-      'I work in English and French every day (English C1, French B1). I am authorised to work in the EU and I am looking for a permanent role, remote or hybrid, in backend or full-stack Java, or in secure enterprise applications, in an international team.',
+      'I work daily in English (C1) and French (B1). Authorised to work in the EU, I’m looking for a permanent Java backend or full-stack role in an international team.',
     meta: {
       location: 'Location',
       workModel: 'Work model',
@@ -98,7 +106,7 @@ const en = {
     },
     role: 'Full-Stack Java Engineer',
     location: 'Murcia, Spain',
-    workModel: 'Remote across the EU (CET) or hybrid in Spain',
+    workModel: 'Remote in the EU (CET) or hybrid in Spain',
     homeLab: {
       title: 'Home Lab / Self-hosted Systems',
       intro: 'I also practise on my own infrastructure what I do not get to touch at work:',
@@ -106,7 +114,6 @@ const en = {
         'I provision and operate my own Linux servers — cloud instances and hardware at home — with containers, VPN and SSH tunnelling, security hardening and resource tuning on deliberately small machines.',
         'Personal use of Oracle Cloud (limited): I created and configured my own VPS there, including firewall rules, open ports and backups.',
         'I run self-hosted network services and have experimented with local language models, which has given me practical judgement on operations rather than only on development.',
-        'Happy to go into the specifics in an interview.',
       ],
     },
   },
@@ -176,10 +183,12 @@ const en = {
       {
         icon: 'robot',
         title: 'AI-assisted engineering',
-        description: 'AI tools that speed up delivery, always reviewed by hand.',
+        description:
+          'I split work between AI agents, review changes and test the result in real workflows.',
         skills: [
           'OpenCode',
           'GitHub Copilot',
+          'AI agent orchestration',
           'Code analysis',
           'Documentation',
           'Test preparation',
@@ -228,12 +237,12 @@ const en = {
         context:
           'Full-stack Java developer · French Ministry of National Education · Livret de Parcours Inclusif, Faits Établissement',
         highlights: [
-          'Developed accessibility features for LPI, a national Ministry platform that digitises support plans and processes for students with special educational needs across France, used by teaching staff nationwide.',
-          'Contributed as LPI grew: 1.2M livrets (student support records) in total as of September 2026, and 170,000+ new users since then; urgent production incidents (document generation, user login) were resolved end-to-end in under a month each.',
-          'Contributed to the migration of the production database from MySQL to IBM DB2: schema changes and Liquibase changesets, data migration support and resolution of production incidents.',
-          'Implemented most of the security audit remediation myself as part of the team: SAML2 authentication, role-based access control, secure cookie and session handling and a stronger cryptographic PIN generation algorithm; also worked on CSRF protection, code hardening and vulnerability remediation.',
-          'Contributed to raising customer satisfaction from 3.5 to 4.23 / 5 in the first year through proactive issue resolution and consistent delivery quality.',
-          'Onboarded and mentored 2 new team members with functional and technical training and troubleshooting support.',
+          'Built accessibility features for teachers who use LPI to plan support for students with special educational needs across France.',
+          'Helped resolve urgent document generation and sign-in incidents in production. The team resolved each in under a month.',
+          'Adapted schemas and wrote Liquibase changesets for the MySQL to IBM DB2 migration. Supported data transfer and resolved production issues.',
+          'Implemented SAML2 authentication, role-based access control, secure cookie and session handling and stronger PIN generation. Contributed to CSRF protection and code hardening.',
+          'Helped improve client satisfaction by resolving issues early and delivering changes consistently.',
+          'Trained two new colleagues on the applications and helped them troubleshoot production issues.',
           'Resolved 1-2 production blockers per month in a team of about 10 people serving thousands of active users.',
         ],
         stack: [
@@ -321,7 +330,7 @@ const en = {
   portfolio: {
     title: 'Projects',
     subtitle:
-      'Six projects I contributed to: two national platforms, a production database migration, a security remediation, my home lab and this site.',
+      'Explore my work in public education, application security and developer tools. Each case explains the problem, my contribution and the outcome.',
     filtersLabel: 'Filter projects',
     allLabel: 'All',
     categories: [
@@ -350,7 +359,7 @@ const en = {
         category: 'app',
         featured: true,
         description:
-          'French Ministry of National Education application used nationwide by teaching staff to support students with special needs: 1.2M support records (livrets) in total as of September 2026, and 170,000+ new users since then.',
+          'I built accessibility features for teachers who plan support for students with special educational needs. LPI held 1.2M records in September 2026.',
         tags: ['Java', 'Spring Boot', 'Thymeleaf', 'IBM DB2'],
         caseStudy: {
           problem:
@@ -444,15 +453,31 @@ const en = {
         },
         link: `${personal.github}/AngelCanovas.github.io`,
       },
+      {
+        ...tpsStats,
+        description:
+          'I wanted to check my remaining subscription quota without leaving the chat. I designed a plugin that also shows the speed and context usage of each active subagent.',
+        caseStudy: {
+          problem:
+            'OpenCode Desktop made it hard to see how much of my plan I had used while several agents were working.',
+          approach:
+            'I designed the product and interface, coordinated AI agents and tested the plugin in my sessions. It uses usage data reported by the host or provider without requesting API keys.',
+          impact:
+            'I published version 1.5.0 under the MIT licence with nine interface languages. All 59 tests passed on Node.js 22 and 24, including checks that readings stay separate across providers.',
+        },
+      },
     ],
   },
   selectedWork: {
     title: 'Selected work',
     subtitle:
-      'Three projects: the national platform with the most responsibility, the database migration and the security remediation.',
+      'From securing access to student records to building an open-source tool for developers.',
+    demoLink: 'See the demo and code on GitHub',
+    demoAlt:
+      'TPS Stats demo showing two subagents, each with a separate speed and context indicator.',
     cta: 'View all projects',
-    badgeLpi: 'Most responsibility',
-    badgeSecurity: 'Security & cybersecurity',
+    badgeLpi: 'Inclusive education',
+    badgeSecurity: 'Access control',
   },
   quote: {
     ariaLabel: 'Quote of the moment',
@@ -482,10 +507,13 @@ const en = {
     copyFailed: 'Could not copy the CV',
     highlightsTitle: 'Selected highlights',
     highlights: [
-      'LPI growth: 1.2M student support records (livrets) in total as of September 2026, 170,000+ new users since then; urgent document-generation and login incidents resolved end-to-end in under a month each.',
-      'Client satisfaction: contributed to raising it from 3.5 to 4.23 / 5 in the first year.',
-      'Security audit: implemented most of the remediation myself as part of the team.',
+      'LPI held 1.2M student support records in September 2026 and gained over 170,000 new users afterwards.',
+      'Helped raise client satisfaction from 3.5 to 4.23/5 in the first year.',
+      'Implemented most of the fixes identified in a production application security audit.',
     ],
+    projectTitle: 'Open-source project',
+    projectSummary:
+      'I designed the product and interface of a JavaScript plugin for OpenCode Desktop that shows provider-reported subscription usage, token speed and subagent activity. I coordinated AI agents and tested the plugin in my own sessions. Version 1.5.0 passed 59 automated tests.',
   },
   services: {
     title: 'What I bring',
@@ -624,7 +652,7 @@ const es = {
     ],
     headline: 'Aplicaciones empresariales seguras con Java, Spring Boot y Angular',
     valueProp:
-      'En Capgemini desde 2021, en plataformas nacionales del Ministerio de Educación francés. Una de ellas, LPI, acumulaba 1,2\u00a0millones de expedientes de apoyo al alumnado a septiembre de 2026 y ha sumado 170.000 nuevos usuarios desde entonces.',
+      'Desde 2021 desarrollo en Capgemini aplicaciones para el Ministerio de Educación de Francia. Fuera del trabajo diseñé y publiqué TPS Stats, un plugin para quienes trabajan con agentes de IA.',
     ctaContact: 'Contactar',
     ctaWork: 'Ver proyectos destacados',
     ctaCv: 'Descargar CV',
@@ -640,11 +668,11 @@ const es = {
   about: {
     title: 'Sobre mí',
     summary:
-      'Ingeniero Full-Stack Java con más de 5 años en Capgemini desarrollando aplicaciones web empresariales para el Ministerio de Educación Nacional de Francia, en particular Livret de Parcours Inclusif (LPI) y Faits Établissement. Cubro todo el ciclo de vida con Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf y Angular sobre IBM DB2: nuevas funcionalidades, mantenimiento correctivo, soporte en producción, releases, migraciones de base de datos y procesos batch.',
+      'Ingeniero Full-Stack Java con más de 5 años en Capgemini. Desarrollo y mantengo aplicaciones para el Ministerio de Educación Nacional de Francia con Spring Boot, Spring Security, Angular e IBM DB2.',
     secureSummary:
-      'Desde 2025 me he especializado en desarrollo seguro. En la remediación de una auditoría técnica de seguridad implementé personalmente la mayor parte de las correcciones dentro del equipo: autenticación SAML2, control de acceso basado en roles, gestión segura de cookies y sesiones y un algoritmo criptográfico más fuerte de generación de PIN. También trabajé en protección CSRF, hardening de código y corrección de vulnerabilidades. En 2025 completé el Curso de Especialización en Ciberseguridad en Entornos de las Tecnologías de la Información (Formación Profesional) con una nota de 8,83/10.',
+      'Acompaño funcionalidades desde el diseño hasta el despliegue y el soporte en producción. Desde 2025 me especializo en seguridad de aplicaciones, con especial atención a la autenticación y al control de acceso.',
     languages:
-      'Trabajo a diario en inglés y francés (inglés C1, francés B1). Tengo permiso de trabajo en la UE y busco un puesto indefinido, remoto o híbrido, de backend o full-stack Java, o de aplicaciones empresariales seguras, en un equipo internacional.',
+      'Trabajo a diario en inglés (C1) y francés (B1). Tengo permiso de trabajo en la UE y busco un puesto indefinido de backend o full-stack Java en un equipo internacional.',
     meta: {
       location: 'Ubicación',
       workModel: 'Modalidad',
@@ -663,7 +691,6 @@ const es = {
         'Aprovisiono y opero mis propios servidores Linux — instancias cloud y hardware en casa — con contenedores, VPN y túneles SSH, endurecimiento de seguridad y ajuste de recursos en máquinas deliberadamente modestas.',
         'Uso personal y puntual de Oracle Cloud: creé y configuré mi propio VPS (reglas de firewall, apertura de puertos y copias de seguridad).',
         'Ejecuto servicios de red autoalojados y he experimentado con modelos de lenguaje locales, lo que me ha dado criterio práctico sobre operación, no solo sobre desarrollo.',
-        'Encantado de entrar en detalles en una entrevista.',
       ],
     },
   },
@@ -733,10 +760,12 @@ const es = {
       {
         icon: 'robot',
         title: 'Ingeniería asistida por IA',
-        description: 'Herramientas de IA que aceleran la entrega, siempre revisadas a mano.',
+        description:
+          'Distribuyo tareas entre agentes de IA, reviso los cambios y pruebo el resultado en situaciones reales.',
         skills: [
           'OpenCode',
           'GitHub Copilot',
+          'Coordinación de agentes de IA',
           'Análisis de código',
           'Documentación',
           'Preparación de tests',
@@ -785,12 +814,12 @@ const es = {
         context:
           'Desarrollador Full-Stack Java · Ministerio de Educación Nacional de Francia · Livret de Parcours Inclusif, Faits Établissement',
         highlights: [
-          'Desarrollé funcionalidades de accesibilidad para LPI, una plataforma nacional del Ministerio que digitaliza los planes y procesos de apoyo al alumnado con necesidades educativas especiales en toda Francia, usada por personal docente a nivel nacional.',
-          'Acompañé el crecimiento de LPI: 1,2\u00a0millones de livrets (expedientes de apoyo al alumnado) en total a septiembre de 2026 y 170.000 nuevos usuarios desde entonces; los incidentes urgentes de producción derivados (generación de documentos y acceso de usuarios) se resolvieron de principio a fin en menos de un mes en cada caso.',
-          'Contribuí a la migración de la base de datos de producción de MySQL a IBM DB2: cambios de esquema y changesets con Liquibase, apoyo a la migración de datos y resolución de incidencias en producción.',
-          'Implementé personalmente la mayor parte de las correcciones de la auditoría de seguridad dentro del equipo: autenticación SAML2, control de acceso basado en roles, gestión segura de cookies y sesiones y un algoritmo criptográfico más fuerte de generación de PIN; también trabajé en protección CSRF, hardening de código y corrección de vulnerabilidades.',
-          'Contribuí a subir la satisfacción del cliente de 3,5 a 4,23 / 5 en el primer año mediante resolución proactiva de incidencias y una entrega constante.',
-          'Incorporé y formé a 2 nuevos miembros del equipo con formación funcional y técnica y apoyo en la resolución de problemas.',
+          'Desarrollé mejoras de accesibilidad en LPI, la plataforma que utiliza el profesorado en Francia para planificar el apoyo al alumnado con necesidades educativas especiales.',
+          'El equipo resolvió en menos de un mes cada incidencia urgente de acceso y generación de documentos.',
+          'Adapté esquemas y preparé cambios con Liquibase para la migración de MySQL a IBM DB2. Apoyé el traslado de datos y resolví incidencias en producción.',
+          'Implementé SAML2, control de acceso por roles, cookies y sesiones seguras y una generación de PIN más robusta. También reforcé la protección CSRF.',
+          'Ayudé a mejorar la satisfacción del cliente resolviendo incidencias y manteniendo el ritmo de entregas.',
+          'Formé a dos compañeros en el funcionamiento de las aplicaciones y la resolución de incidencias.',
           'Resolví 1-2 incidencias críticas de producción al mes en un equipo de unas 10 personas con miles de usuarios activos.',
         ],
         stack: [
@@ -879,7 +908,7 @@ const es = {
   portfolio: {
     title: 'Proyectos',
     subtitle:
-      'Seis proyectos en los que participé: dos plataformas nacionales, una migración de base de datos en producción, una remediación de seguridad, mi laboratorio propio y este sitio.',
+      'Aplicaciones para la educación pública, seguridad y herramientas para desarrolladores. En cada caso explico el problema, qué hice y qué cambió.',
     filtersLabel: 'Filtrar proyectos',
     allLabel: 'Todos',
     categories: [
@@ -908,7 +937,7 @@ const es = {
         category: 'app',
         featured: true,
         description:
-          'Aplicación del Ministerio de Educación Nacional de Francia usada a nivel nacional por el profesorado para apoyar al alumnado con necesidades especiales: 1,2\u00a0millones de expedientes de apoyo (livrets) en total a septiembre de 2026 y 170.000 nuevos usuarios desde entonces.',
+          'Mejoré la accesibilidad de la plataforma que usa el profesorado en Francia para planificar apoyos. En septiembre de 2026 reunía 1,2 millones de expedientes.',
         tags: ['Java', 'Spring Boot', 'Thymeleaf', 'IBM DB2'],
         caseStudy: {
           problem:
@@ -1005,15 +1034,31 @@ const es = {
         },
         link: `${personal.github}/AngelCanovas.github.io`,
       },
+      {
+        ...tpsStats,
+        description:
+          'Quería saber cuánta cuota me quedaba sin salir del chat. Diseñé un plugin que también muestra la velocidad y el uso de contexto de cada subagente activo.',
+        caseStudy: {
+          problem:
+            'En OpenCode Desktop me costaba consultar el consumo de mi suscripción mientras trabajaban varios agentes.',
+          approach:
+            'Diseñé el producto y la interfaz, coordiné agentes de IA y probé el plugin en mis sesiones. Usa los datos de uso que notifican OpenCode o el proveedor sin pedir claves de API.',
+          impact:
+            'Publiqué la versión 1.5.0 con licencia MIT e interfaz en nueve idiomas. Las 59 pruebas pasaron en Node.js 22 y 24, incluidas las que verifican que las cuotas de distintos proveedores se mantienen separadas.',
+        },
+      },
     ],
   },
   selectedWork: {
     title: 'Proyectos destacados',
     subtitle:
-      'Tres proyectos: la plataforma nacional con más responsabilidad, la migración de base de datos y la remediación de seguridad.',
+      'Desde proteger el acceso a expedientes de alumnos hasta crear una herramienta de código abierto para desarrolladores.',
+    demoLink: 'Ver la demo y el código en GitHub',
+    demoAlt:
+      'Demo de TPS Stats con dos subagentes y sus respectivos indicadores de velocidad y uso de contexto.',
     cta: 'Ver todos los proyectos',
-    badgeLpi: 'Más responsabilidad',
-    badgeSecurity: 'Seguridad y ciberseguridad',
+    badgeLpi: 'Educación inclusiva',
+    badgeSecurity: 'Control de acceso',
   },
   quote: {
     ariaLabel: 'Cita del momento',
@@ -1043,10 +1088,13 @@ const es = {
     copyFailed: 'No se pudo copiar el CV',
     highlightsTitle: 'Aspectos destacados',
     highlights: [
-      'Crecimiento de LPI: 1,2\u00a0millones de expedientes de apoyo (livrets) en total a septiembre de 2026 y 170.000 nuevos usuarios desde entonces; incidentes urgentes de generación de documentos y acceso resueltos de principio a fin en menos de un mes cada uno.',
-      'Satisfacción del cliente: contribuí a subirla de 3,5 a 4,23 / 5 en el primer año.',
-      'Auditoría de seguridad: implementé personalmente la mayor parte de la remediación dentro del equipo.',
+      'LPI reunía 1,2 millones de expedientes de apoyo al alumnado en septiembre de 2026 y desde entonces ha sumado 170.000 nuevos usuarios.',
+      'Contribuí a mejorar la satisfacción del cliente de 3,5 a 4,23 sobre 5 en el primer año.',
+      'Implementé la mayoría de las correcciones de una auditoría de seguridad en una aplicación en producción.',
     ],
+    projectTitle: 'Proyecto personal de código abierto',
+    projectSummary:
+      'Diseñé el producto y la interfaz de un plugin en JavaScript para OpenCode Desktop que muestra el consumo notificado por el proveedor, la velocidad de generación y la actividad de los subagentes. Coordiné agentes de IA y probé el plugin en mis sesiones. La versión 1.5.0 superó 59 pruebas automatizadas.',
   },
   services: {
     title: 'Qué aporto',
@@ -1184,7 +1232,7 @@ const fr = {
     ],
     headline: 'Applications d’entreprise sécurisées avec Java, Spring Boot et Angular',
     valueProp:
-      'Chez Capgemini depuis 2021, sur des plateformes nationales du ministère de l’Éducation nationale. L’une d’elles, LPI, totalisait 1,2\u00a0million de livrets en septembre 2026 et a gagné 170\u00a0000 nouveaux utilisateurs depuis.',
+      'Depuis 2021, je développe chez Capgemini des applications pour le ministère français de l’Éducation nationale. À titre personnel, j’ai conçu et publié TPS Stats, un plugin pour les développeurs qui utilisent des agents IA.',
     ctaContact: 'Me contacter',
     ctaWork: 'Voir les projets phares',
     ctaCv: 'Télécharger le CV',
@@ -1200,11 +1248,11 @@ const fr = {
   about: {
     title: 'À propos',
     summary:
-      "Ingénieur Full-Stack Java avec plus de 5 ans d'expérience chez Capgemini, où je développe des applications web d'entreprise pour le ministère français de l'Éducation nationale, notamment Livret de Parcours Inclusif (LPI) et Faits Établissement. J'interviens sur tout le cycle de vie avec Java, Spring Boot, Spring Security, JPA/Hibernate, Thymeleaf et Angular sur IBM DB2 : nouvelles fonctionnalités, maintenance corrective, support de production, mises en production, migrations de bases de données et traitements batch.",
+      'Ingénieur Full-Stack Java avec plus de 5 ans d’expérience chez Capgemini. Je développe et maintiens des applications pour le ministère de l’Éducation nationale avec Spring Boot, Spring Security, Angular et IBM DB2.',
     secureSummary:
-      "Depuis 2025, je me suis spécialisé dans le développement logiciel sécurisé. Lors de la remédiation d'un audit de sécurité technique, j'ai implémenté moi-même la plupart des correctifs au sein de l'équipe : authentification SAML2, contrôle d'accès basé sur les rôles, gestion sécurisée des cookies et des sessions, et algorithme de génération de PIN cryptographique plus robuste. J'ai également travaillé sur la protection CSRF, le durcissement du code et la remédiation des vulnérabilités. En 2025, j'ai terminé une formation officielle de spécialisation en cybersécurité des environnements informatiques avec une note de 8,83/10.",
+      'J’interviens de la conception à la mise en production et j’assure le support. Depuis 2025, je me spécialise en sécurité applicative, notamment en authentification et en contrôle d’accès.',
     languages:
-      'Je travaille au quotidien en anglais et en français (anglais C1, français B1). Je suis autorisé à travailler dans l’UE et je recherche un CDI, en télétravail ou hybride, en Java backend ou full-stack, ou sur des applications d’entreprise sécurisées, au sein d’une équipe internationale.',
+      'Je travaille au quotidien en anglais (C1) et en français (B1). Autorisé à travailler dans l’UE, je recherche un CDI en développement Java backend ou full-stack au sein d’une équipe internationale.',
     meta: {
       location: 'Localisation',
       workModel: 'Mode de travail',
@@ -1224,7 +1272,6 @@ const fr = {
         "Je provisionne et j'exploite mes propres serveurs Linux — instances cloud et matériel à domicile — avec des conteneurs, un VPN, des tunnels SSH, du durcissement de sécurité et de l'optimisation de ressources sur des machines volontairement limitées.",
         'Usage personnel et limité d’Oracle Cloud : j’y ai créé et configuré mon propre VPS (règles de pare-feu, ouverture de ports, sauvegardes).',
         "J'exploite des services réseau auto-hébergés et j'ai expérimenté des modèles de langage locaux, ce qui m'a donné un jugement pratique sur l'exploitation et pas seulement sur le développement.",
-        "Je peux entrer dans les détails lors d'un entretien.",
       ],
     },
   },
@@ -1294,10 +1341,12 @@ const fr = {
       {
         icon: 'robot',
         title: 'Ingénierie assistée par IA',
-        description: 'Des outils IA qui accélèrent la livraison, toujours revus à la main.',
+        description:
+          'Je répartis les tâches entre agents IA, je vérifie les modifications et je teste le résultat en conditions réelles.',
         skills: [
           'OpenCode',
           'GitHub Copilot',
+          'Coordination d’agents IA',
           'Analyse de code',
           'Documentation',
           'Préparation de tests',
@@ -1346,12 +1395,12 @@ const fr = {
         context:
           "Développeur Full-Stack Java · Ministère français de l'Éducation nationale · Livret de Parcours Inclusif, Faits Établissement",
         highlights: [
-          "Développement de fonctionnalités d'accessibilité pour LPI, une plateforme nationale du ministère qui numérise les plans et processus d'accompagnement des élèves à besoins éducatifs particuliers partout en France, utilisée par les enseignants au niveau national.",
-          "J'ai accompagné la croissance de LPI : 1,2\u00a0million de livrets au total en septembre 2026 et 170\u00a0000 nouveaux utilisateurs depuis ; les incidents de production urgents qui en découlent (génération de documents, connexion des utilisateurs) ont été résolus de bout en bout en moins d’un mois chacun.",
-          "Participation à la migration de la base de données de production de MySQL vers IBM DB2 : modifications de schéma et changesets Liquibase, support à la migration des données et résolution d'incidents de production.",
-          "J'ai implémenté moi-même la plupart des correctifs de l'audit de sécurité au sein de l'équipe : authentification SAML2, contrôle d'accès basé sur les rôles, gestion sécurisée des cookies et sessions, et algorithme de génération de PIN cryptographique plus robuste ; travail également sur la protection CSRF, le durcissement du code et la remédiation des vulnérabilités.",
-          "Contribution à l'augmentation de la satisfaction client de 3,5 à 4,23/5 la première année, grâce à une résolution proactive des incidents et une qualité de livraison constante.",
-          "Accompagnement et formation de 2 nouveaux membres de l'équipe, avec formation fonctionnelle et technique et support au dépannage.",
+          'J’ai amélioré l’accessibilité de LPI, la plateforme nationale qui permet aux enseignants d’organiser l’accompagnement des élèves à besoins éducatifs particuliers.',
+          'J’ai participé à la résolution d’incidents urgents de génération de documents et de connexion. L’équipe a résolu chaque incident en moins d’un mois.',
+          'J’ai adapté les schémas et préparé les changesets Liquibase pour la migration de MySQL vers IBM DB2. J’ai accompagné le transfert des données et résolu des incidents en production.',
+          'J’ai mis en place l’authentification SAML2, le contrôle d’accès par rôle, la gestion sécurisée des cookies et des sessions et renforcé la génération des codes PIN. J’ai aussi contribué à la protection CSRF et au durcissement du code.',
+          'J’ai contribué à la satisfaction du client en anticipant les incidents et en assurant des livraisons régulières.',
+          'J’ai formé deux collègues au fonctionnement des applications et à la résolution des incidents.',
           "Résolution de 1 à 2 incidents critiques de production par mois dans une équipe d'environ 10 personnes servant des milliers d'utilisateurs actifs.",
         ],
         stack: [
@@ -1439,7 +1488,7 @@ const fr = {
   portfolio: {
     title: 'Projets',
     subtitle:
-      'Six projets auxquels j’ai contribué : deux plateformes nationales, une migration de base de données en production, une remédiation de sécurité, mon laboratoire domestique et ce site.',
+      'Éducation nationale, sécurité applicative et outils de développement. Chaque étude de cas présente le problème, ma contribution et le résultat.',
     filtersLabel: 'Filtrer les projets',
     allLabel: 'Tous',
     categories: [
@@ -1468,7 +1517,7 @@ const fr = {
         category: 'app',
         featured: true,
         description:
-          "Application du ministère français de l'Éducation nationale utilisée au niveau national par les enseignants pour accompagner les élèves à besoins particuliers : 1,2\u00a0million de livrets au total en septembre 2026 et 170\u00a0000 nouveaux utilisateurs depuis.",
+          'J’ai amélioré l’accessibilité de la plateforme où les enseignants préparent les plans d’accompagnement des élèves. Elle comptait 1,2 million de livrets en septembre 2026.',
         tags: ['Java', 'Spring Boot', 'Thymeleaf', 'IBM DB2'],
         caseStudy: {
           problem:
@@ -1564,15 +1613,31 @@ const fr = {
         },
         link: `${personal.github}/AngelCanovas.github.io`,
       },
+      {
+        ...tpsStats,
+        description:
+          'Je voulais consulter mon quota restant sans quitter la conversation. J’ai conçu un plugin qui indique aussi la vitesse et l’utilisation du contexte de chaque sous-agent actif.',
+        caseStudy: {
+          problem:
+            'Dans OpenCode Desktop, il était difficile de suivre la consommation de mon forfait lorsque plusieurs agents travaillaient en parallèle.',
+          approach:
+            'J’ai conçu le produit et l’interface, coordonné des agents IA et testé le plugin dans mes sessions. Il exploite les données de consommation fournies par OpenCode ou le fournisseur sans demander de clé API.',
+          impact:
+            'J’ai publié la version 1.5.0 sous licence MIT avec une interface en neuf langues. Les 59 tests ont réussi sous Node.js 22 et 24, notamment ceux qui vérifient la séparation des quotas par fournisseur.',
+        },
+      },
     ],
   },
   selectedWork: {
     title: 'Projets phares',
     subtitle:
-      'Trois projets : la plateforme nationale où j’ai eu le plus de responsabilités, la migration de base de données et la remédiation de sécurité.',
+      'De la protection des dossiers scolaires à la création d’un outil open source pour les développeurs.',
+    demoLink: 'Voir la démo et le code sur GitHub',
+    demoAlt:
+      'Démo de TPS Stats avec deux sous-agents et leurs indicateurs de vitesse et d’utilisation du contexte.',
     cta: 'Voir tous les projets',
-    badgeLpi: 'Le plus de responsabilités',
-    badgeSecurity: 'Sécurité et cybersécurité',
+    badgeLpi: 'École inclusive',
+    badgeSecurity: 'Contrôle d’accès',
   },
   quote: {
     ariaLabel: 'Citation du moment',
@@ -1602,10 +1667,13 @@ const fr = {
     copyFailed: 'Impossible de copier le CV',
     highlightsTitle: 'Points forts',
     highlights: [
-      'Croissance de LPI : 1,2\u00a0million de livrets au total en septembre 2026 et 170\u00a0000 nouveaux utilisateurs depuis ; incidents urgents de génération de documents et de connexion résolus de bout en bout en moins d’un mois chacun.',
-      'Satisfaction client : contribution à son passage de 3,5 à 4,23/5 la première année.',
-      'Audit de sécurité : j’ai implémenté moi-même la plupart des correctifs au sein de l’équipe.',
+      'LPI comptait 1,2 million de livrets en septembre 2026 et a accueilli 170 000 nouveaux utilisateurs depuis.',
+      'J’ai contribué à faire passer la satisfaction client de 3,5 à 4,23/5 la première année.',
+      'J’ai réalisé la majorité des correctifs issus d’un audit de sécurité sur une application en production.',
     ],
+    projectTitle: 'Projet personnel open source',
+    projectSummary:
+      'J’ai conçu le produit et l’interface d’un plugin JavaScript pour OpenCode Desktop qui affiche la consommation signalée par le fournisseur, la vitesse de génération et l’activité des sous-agents. J’ai coordonné des agents IA et testé le plugin dans mes sessions. La version 1.5.0 a passé 59 tests automatisés.',
   },
   services: {
     title: 'Ce que j’apporte',

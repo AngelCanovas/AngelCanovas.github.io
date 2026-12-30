@@ -93,3 +93,21 @@ test('a malformed hash does not break the page', async ({ page }) => {
   expect(errors).toEqual([]);
   await expect(page.locator('h1')).toBeVisible();
 });
+
+test('TPS Stats links to the published repository across the portfolio and CV', async ({
+  page,
+}) => {
+  const repository = 'https://github.com/AngelCanovas/opencode-tps-stats';
+  for (const locale of ['', 'es/', 'fr/']) {
+    await page.goto(`/${locale}`);
+    const demo = page.locator('#selected-work .open-source');
+    await expect(demo.getByRole('link')).toHaveAttribute('href', repository);
+    await expect(demo.getByRole('img')).toHaveAccessibleName(/TPS Stats/);
+    const card = page.locator('.portfolio-item').filter({ hasText: 'TPS Stats' });
+    await expect(card.getByRole('link')).toHaveAttribute('href', repository);
+    await page.goto(`/cv/${locale}`);
+    const project = page.locator('.cv-project');
+    await expect(project.getByRole('link')).toHaveAttribute('href', repository);
+    await expect(project).toContainText('OpenCode Desktop');
+  }
+});

@@ -1,5 +1,5 @@
 ---
-import { personal } from '../data/site';
+import { personal, tpsStats } from '../data/site';
 import PeriodRange from './PeriodRange.astro';
 import { getContent, type Lang } from '../lib/i18n';
 import { splitPeriod } from '../lib/format';
@@ -159,6 +159,13 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
         ))}
       </div>
     ))}
+  </section>
+
+  <section class="cv-section cv-project">
+    <h2>{labels.projectTitle}</h2>
+    <h3>{tpsStats.title} · OpenCode Desktop</h3>
+    <p>{labels.projectSummary}</p>
+    <a href={tpsStats.link}>{tpsStats.link.replace('https://', '')}</a>
   </section>
 
   <section class="cv-section cv-skills">
@@ -395,6 +402,19 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     font-weight: 600;
     margin-bottom: 0.4rem;
   }
+  .cv-project {
+    break-inside: avoid;
+  }
+  .cv-project h3 {
+    font-size: 1.08em;
+    margin: 0 0 0.3em;
+  }
+  .cv-project a {
+    overflow-wrap: anywhere;
+    color: #963d28;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
   .cv-stack,
   .cv-skill-group {
     font-size: 0.92rem;
@@ -514,8 +534,20 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
       margin: 0.35em 0 0;
       font-size: 1em;
     }
+    /* Keep the project with experience and give the skills lists room on page two. */
     .cv-skills {
+      break-before: page;
       break-inside: avoid;
+    }
+    .cv-skills,
+    .cv-skills ~ .cv-section {
+      line-height: 1.45;
+    }
+    .cv-skills ~ .cv-section {
+      margin-top: 1.45em;
+    }
+    .cv-skills .cv-skill-group + .cv-skill-group {
+      margin-top: 0.65em;
     }
     .cv-doc .cv-assignment {
       margin-top: 0.5em;
