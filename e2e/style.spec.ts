@@ -591,7 +591,14 @@ for (const mode of ['original', 'editorial', 'technical', 'noir']) {
       const progressControl = page.locator('[data-style-progress-control]');
       await expect(progress).toHaveAttribute('aria-hidden', 'true');
       await expect(progressControl).toHaveAttribute('aria-pressed', 'true');
-      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        for (const image of Array.from(document.images)) {
+          if (image.dataset.poster) image.src = image.dataset.poster;
+          image.loading = 'eager';
+          await image.decode();
+        }
+      });
       await expect(page.locator('html')).toHaveAttribute('data-style', mode);
       if (mode === 'original') {
         await expect(page.locator('#hero-canvas')).toHaveAttribute('data-ready', 'true', {

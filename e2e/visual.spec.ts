@@ -32,6 +32,10 @@ async function ready(page: Page) {
   if (await canvas.count()) await expect(canvas).toHaveAttribute('data-ready', 'true');
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // Freeze animated GIFs to their static poster so repeated captures stay stable.
+    for (const image of Array.from(document.images)) {
+      if (image.dataset.poster) image.src = image.dataset.poster;
+    }
     // Screenshots include sections well beyond the lazy loading threshold.
     await Promise.all(
       Array.from(document.images, (image) => {
