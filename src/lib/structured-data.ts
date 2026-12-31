@@ -1,3 +1,4 @@
+import { getCvContent } from './i18n';
 import { personal } from '../data/site';
 import { splitPeriod } from './format';
 import { getContent } from './i18n';
@@ -63,6 +64,16 @@ const LANGUAGE_CODES: Record<string, string> = {
   Français: 'fr',
 };
 
+interface PersonData {
+  role: string;
+  description: string;
+  skillGroups: ReadonlyArray<{ readonly skills: readonly string[] }>;
+  experience: ReadonlyArray<{ readonly company: string; readonly period: string }>;
+  education: ReadonlyArray<{ readonly school: string }>;
+  certifications: readonly string[];
+  languages: ReadonlyArray<{ readonly language: string; readonly level: string }>;
+}
+
 /**
  * The current employer is the job with an open-ended period ("present",
  * "actualidad" or "aujourd'hui"), not simply the first entry: reordering the
@@ -83,13 +94,14 @@ export function currentEmployer(
   };
 }
 
-export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
-  const content = getContent(lang);
-  const { about, resume, skills } = content;
-
-  const allSkills = [...new Set(skills.groups.flatMap((group) => group.skills))];
+function buildPersonSchemaFromData({
+  url,
+  image,
+  data: { role, description, skillGroups, experience, education, certifications, languages },
+}: PersonSchemaInput & { data: PersonData }) {
+  const allSkills = [...new Set(skillGroups.flatMap((group) => group.skills))];
   const pickedSkills = selectSkills(allSkills);
-  const schools = [...new Set(resume.education.map((entry) => entry.school))];
+  const schools = [...new Set(education.map((entry) => entry.school))];
 
   return {
     '@context': 'https://schema.org',
@@ -99,29 +111,29 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
     alternateName: personal.name,
     url,
     image,
-    description: about.summary,
-    jobTitle: about.role,
+    description,
+    jobTitle: role,
     address: {
       '@type': 'PostalAddress',
       addressLocality: personal.address.locality,
       addressRegion: personal.address.region,
       addressCountry: personal.address.country,
     },
-    knowsLanguage: resume.languages.map((entry): PersonLanguage => ({
+    knowsLanguage: languages.map((entry): PersonLanguage => ({
       '@type': 'Language',
       name: entry.language,
       alternateName: LANGUAGE_CODES[entry.language] ?? '',
       description: entry.level.split(CREDENTIAL_SEPARATOR)[0] ?? entry.level,
     })),
-    worksFor: currentEmployer(resume.experience),
+    worksFor: currentEmployer(experience),
     hasOccupation: {
       '@type': 'Occupation',
-      name: about.role,
+      name: role,
       occupationalCategory: 'Software and applications developers and analysts (ISCO-08 2512)',
       skills: pickedSkills,
     },
     alumniOf: schools.map((name) => ({ '@type': 'EducationalOrganization', name })),
-    hasCredential: resume.certifications.map((certification) => {
+    hasCredential: certifications.map((certification) => {
       const [name = certification, issuer = ''] = certification.split(CREDENTIAL_SEPARATOR);
       return {
         '@type': 'EducationalOccupationalCredential',
@@ -129,8 +141,62 @@ export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
         ...(issuer ? { recognizedBy: { '@type': 'Organization', name: issuer } } : {}),
       };
     }),
-    sameAs: [personal.github, personal.linkedin],
+    sameAs: [personal.github, personal.linkedin, personal.x],
     knowsAbout: pickedSkills,
+  } as const;
+}
+
+export function buildPersonSchema({ lang, url, image }: PersonSchemaInput) {
+  const content = getContent(lang);
+  const { about, resume, skills } = content;
+  return buildPersonSchemaFromData({
+    lang,
+    url,
+    image,
+    data: {
+      role: about.role,
+      description: about.summary,
+      skillGroups: skills.groups,
+      experience: resume.experience,
+      education: resume.education,
+      certifications: resume.certifications,
+      languages: resume.languages,
+    },
+  });
+}
+
+/** Person schema built from the online CV source of truth. */
+export function buildCvPersonSchema({ lang, url, image }: PersonSchemaInput) {
+  const cv = getCvContent(lang);
+  return buildPersonSchemaFromData({
+    lang,
+    url,
+    image,
+    data: {
+      role: cv.role,
+      description: cv.summary.join(' '),
+      skillGroups: cv.skillGroups,
+      experience: cv.experience,
+      education: cv.education,
+      certifications: cv.certifications,
+      languages: cv.languages,
+    },
+  });
+}
+
+function buildProfilePageSchemaFrom(
+  person: ReturnType<typeof buildPersonSchemaFromData>,
+  { lang, url, dateModified }: Pick<ProfilePageSchemaInput, 'lang' | 'url' | 'dateModified'>,
+) {
+  const { '@context': context, ...personData } = person;
+  return {
+    '@context': context,
+    '@type': 'ProfilePage',
+    '@id': `${url}#profile`,
+    url,
+    inLanguage: lang,
+    ...(dateModified ? { dateModified } : {}),
+    mainEntity: personData,
   } as const;
 }
 
@@ -141,16 +207,26 @@ export function buildProfilePageSchema({
   image,
   dateModified,
 }: ProfilePageSchemaInput) {
-  const { '@context': context, ...person } = buildPersonSchema({ lang, url: personUrl, image });
-  return {
-    '@context': context,
-    '@type': 'ProfilePage',
-    '@id': `${url}#profile`,
+  return buildProfilePageSchemaFrom(buildPersonSchema({ lang, url: personUrl, image }), {
+    lang,
     url,
-    inLanguage: lang,
-    ...(dateModified ? { dateModified } : {}),
-    mainEntity: person,
-  } as const;
+    dateModified,
+  });
+}
+
+/** ProfilePage schema for /cv/ pages, generated from the CV content. */
+export function buildCvProfilePageSchema({
+  lang,
+  url,
+  personUrl,
+  image,
+  dateModified,
+}: ProfilePageSchemaInput) {
+  return buildProfilePageSchemaFrom(buildCvPersonSchema({ lang, url: personUrl, image }), {
+    lang,
+    url,
+    dateModified,
+  });
 }
 
 /** `schema.org/WebSite` node for the home page, declared in both site languages. */

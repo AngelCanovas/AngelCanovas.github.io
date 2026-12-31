@@ -335,19 +335,21 @@ const en = {
   portfolio: {
     title: 'Projects',
     subtitle:
-      'I work on national education services at Capgemini. My own projects focus on developer tools, Linux and accessible websites.',
+      'I work on national education services at Capgemini. My own projects focus on agentic AI workflows, developer tools, Linux and accessible websites.',
     professional: 'Professional work',
     personal: 'Personal projects',
     filtersLabel: 'Filter projects',
     allLabel: 'All',
     categories: [
       { key: 'app', label: 'Applications' },
+      { key: 'ai', label: 'AI' },
       { key: 'security', label: 'Security' },
       { key: 'infra', label: 'Infrastructure' },
       { key: 'web', label: 'Web' },
     ],
     categoryLabels: {
       app: 'Application',
+      ai: 'AI',
       security: 'Security',
       infra: 'Infrastructure',
       web: 'Web',
@@ -380,20 +382,20 @@ const en = {
         link: '',
       },
       {
-        title: 'Faits Établissement',
-        category: 'app',
+        title: 'Faits Établissement · Security Audit Remediation',
+        category: 'security',
         personal: false,
-        featured: false,
+        featured: true,
         description:
-          'I develop and support the Java and Angular application French schools use to report and track incidents.',
-        tags: ['Java', 'Spring Boot', 'Angular'],
+          'I develop and support the Java and Angular application French schools use to report and track incidents, and implemented most of the fixes from its production security audit.',
+        tags: ['Java', 'Spring Boot', 'Angular', 'Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
-            'Schools and administration needed one reliable national channel to report and track incidents.',
+            'Schools and administration needed one reliable national channel to report and track incidents, and a security audit later flagged weaknesses in the production application.',
           approach:
-            'Full-stack Java and Angular development, plus corrective maintenance and production support on a national-scope application.',
+            'Full-stack Java and Angular development, corrective maintenance and production support. I implemented most of the audit fixes myself as part of the team: SAML2 authentication, role-based access control, secure cookies and sessions and stronger PIN generation; I also worked on CSRF protection and code hardening.',
           impact:
-            'Schools and administration now report incidents in one national system, with a follow-up record for each case.',
+            'Schools and administration report and follow up incidents in one national system, and the security remediation is in production: SAML2 sign-in, role checks, secure cookies and sessions and CSRF fixes.',
         },
         link: '',
       },
@@ -411,23 +413,6 @@ const en = {
             'Contributed schema changes and Liquibase changesets, supported the data migration and resolved production incidents.',
           impact:
             'Production runs on DB2 now, and the schema changes are versioned as Liquibase changesets.',
-        },
-        link: '',
-      },
-      {
-        title: 'Security Audit Remediation',
-        category: 'security',
-        personal: false,
-        featured: true,
-        description:
-          'I implemented most of the fixes identified by a security audit, including SAML2 sign-in, role checks and session protection.',
-        tags: ['Spring Security', 'SAML2', 'CSRF'],
-        caseStudy: {
-          problem: 'A technical security audit flagged weaknesses in an application in production.',
-          approach:
-            'Implemented most of the fixes myself as part of the team: SAML2 authentication, role-based access control, secure cookies and sessions and a stronger PIN generation algorithm. Also worked on CSRF protection and code hardening.',
-          impact:
-            'The remediation is in production: SAML2 sign-in, role checks, secure cookies and sessions, and CSRF fixes.',
         },
         link: '',
       },
@@ -467,16 +452,34 @@ const en = {
         link: `${personal.github}/AngelCanovas.github.io`,
       },
       {
+        title: 'Agentic AI Workflow',
+        category: 'ai',
+        personal: true,
+        featured: false,
+        description:
+          'My day-to-day use of agentic AI with OpenCode, Claude Code and Codex for planning, implementation, code review and testing, with manual review and security checks.',
+        tags: ['OpenCode', 'Claude Code', 'Codex'],
+        caseStudy: {
+          problem:
+            'Planning, implementation and review work across projects can consume time without a repeatable workflow.',
+          approach:
+            'I use OpenCode, Claude Code and Codex as coding agents: I give them focused context, split work into steps, review every change manually and test the result before accepting it.',
+          impact:
+            'A repeatable agentic workflow that speeds up routine work while keeping code ownership, manual review and security checks in my hands.',
+        },
+        link: '',
+      },
+      {
         ...tpsStats,
         description:
-          'I wanted to know how much of my AI plan I had left without leaving the chat. I designed a live indicator and a statistics tab for OpenCode Desktop, coordinated AI agents during development and tested the plugin in my own sessions.',
+          'A JavaScript plugin for OpenCode Desktop: live AI speed, provider-reported plan usage and active agents, plus an hourly token-stats view.',
         caseStudy: {
           problem:
             'OpenCode Desktop made it hard to see how much of my plan I had used while several agents were working.',
           approach:
-            'I separated the live speed estimate from the average of completed steps. The plugin shows each active agent’s speed and reads usage only when OpenCode or the provider reports it, without asking for API keys.',
+            'The plugin separates the live speed estimate from completed-step averages, shows active agents and reads usage only when OpenCode or the provider reports it, without requiring API keys.',
           impact:
-            'I published version 1.5.0 under the MIT licence with nine interface languages. All 59 tests passed on Node.js 22 and 24, including checks that readings stay separate across providers.',
+            'Version 1.5.0 (MIT, nine interface languages) passed 59 automated tests on Node.js 22 and 24, including checks that readings stay separate across providers.',
         },
       },
     ],
@@ -484,19 +487,10 @@ const en = {
   selectedWork: {
     title: 'Selected work',
     demoLink: 'See the demo and code on GitHub',
-    screenshots: 'See TPS Stats screenshots',
-    demoNote: 'OpenCode Desktop with demo data · Version 1.5.0 passed 59 automated tests.',
-    speedTitle: 'Live speed and plan usage',
-    speedCaption:
-      'The AI is writing at about 101.5 tokens (pieces of text) per second. The yellow warning shows 82% of the weekly allowance used, with 18% left.',
-    speedAlt: 'TPS Stats: highlighted speed estimate and weekly usage warning in the chat.',
-    panelTitle: 'Token stats tab',
-    panelCaption:
-      'Each bar shows the average speed for one hour. The rows below compare two AI models over the same 48 hours.',
-    panelAlt: 'TPS Stats: hourly chart and highlighted rows for GPT-5 and Claude Opus 5.5.',
-    zoom: 'Enlarge screenshot',
-    demoAlt:
-      'TPS Stats demo showing two subagents, each with a separate speed and context indicator.',
+    speedAlt: 'TPS Stats: speed indicator updating in real time in the OpenCode Desktop chat.',
+    panelAlt: 'TPS Stats: small general view of the Token stats tab.',
+    detailAlt: 'TPS Stats: live speed estimate, plan usage and model details.',
+    zoom: 'Enlarge image',
     cta: 'View all projects',
   },
   quote: {
@@ -929,19 +923,21 @@ const es = {
   portfolio: {
     title: 'Proyectos',
     subtitle:
-      'En Capgemini trabajo en servicios educativos de ámbito nacional. En mis proyectos personales desarrollo herramientas para programadores y trabajo con Linux y accesibilidad web.',
+      'En Capgemini trabajo en servicios educativos de ámbito nacional. En mis proyectos personales desarrollo flujos con IA agéntica y herramientas para programadores, y trabajo con Linux y accesibilidad web.',
     professional: 'Trabajo profesional',
     personal: 'Proyectos personales',
     filtersLabel: 'Filtrar proyectos',
     allLabel: 'Todos',
     categories: [
       { key: 'app', label: 'Aplicaciones' },
+      { key: 'ai', label: 'IA' },
       { key: 'security', label: 'Seguridad' },
       { key: 'infra', label: 'Infraestructura' },
       { key: 'web', label: 'Web' },
     ],
     categoryLabels: {
       app: 'Aplicación',
+      ai: 'IA',
       security: 'Seguridad',
       infra: 'Infraestructura',
       web: 'Web',
@@ -974,20 +970,20 @@ const es = {
         link: '',
       },
       {
-        title: 'Faits Établissement',
-        category: 'app',
+        title: 'Faits Établissement · Remediación de la auditoría de seguridad',
+        category: 'security',
         personal: false,
-        featured: false,
+        featured: true,
         description:
-          'Desarrollo y mantengo la aplicación Java y Angular que usan los centros educativos franceses para comunicar incidencias y seguir su evolución.',
-        tags: ['Java', 'Spring Boot', 'Angular'],
+          'Desarrollo y mantengo la aplicación Java y Angular que usan los centros educativos franceses para comunicar incidencias, e implementé la mayoría de las correcciones de su auditoría de seguridad en producción.',
+        tags: ['Java', 'Spring Boot', 'Angular', 'Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
-            'Los centros y la administración necesitaban un canal nacional fiable para reportar y hacer seguimiento de incidencias.',
+            'Los centros y la administración necesitaban un canal nacional fiable para reportar y hacer seguimiento de incidencias, y una auditoría de seguridad señaló después debilidades en la aplicación en producción.',
           approach:
-            'Desarrollo full-stack en Java y Angular, además de mantenimiento correctivo y soporte en producción de una aplicación de ámbito nacional.',
+            'Desarrollo full-stack en Java y Angular, mantenimiento correctivo y soporte en producción. Implementé personalmente la mayor parte de las correcciones de la auditoría dentro del equipo: autenticación SAML2, control de acceso por roles, cookies y sesiones seguras y generación de PIN más fuerte; también trabajé en protección CSRF y hardening de código.',
           impact:
-            'Los centros y la administración reportan ahora las incidencias en un único sistema nacional, con registro de seguimiento de cada caso.',
+            'Los centros y la administración reportan y siguen las incidencias en un único sistema nacional, y la remediación está en producción: acceso SAML2, control por roles, cookies y sesiones seguras y correcciones CSRF.',
         },
         link: '',
       },
@@ -1006,24 +1002,6 @@ const es = {
             'Aporté cambios de esquema y changesets de Liquibase, di apoyo a la migración de datos y resolví incidencias en producción.',
           impact:
             'La producción corre ahora sobre DB2 y los cambios de esquema quedan versionados como changesets de Liquibase.',
-        },
-        link: '',
-      },
-      {
-        title: 'Correcciones tras una auditoría de seguridad',
-        category: 'security',
-        personal: false,
-        featured: true,
-        description:
-          'Implementé la mayoría de las correcciones de una auditoría de seguridad, entre ellas el acceso con SAML2, los permisos por rol y la protección de sesiones.',
-        tags: ['Spring Security', 'SAML2', 'CSRF'],
-        caseStudy: {
-          problem:
-            'Una auditoría técnica de seguridad señaló debilidades en una aplicación en producción.',
-          approach:
-            'Implementé personalmente la mayor parte de las correcciones dentro del equipo: autenticación SAML2, control de acceso por roles, cookies y sesiones seguras y un algoritmo de generación de PIN más fuerte. También trabajé en protección CSRF y hardening de código.',
-          impact:
-            'La remediación está en producción: acceso SAML2, control por roles, cookies y sesiones seguras y correcciones CSRF.',
         },
         link: '',
       },
@@ -1064,16 +1042,34 @@ const es = {
         link: `${personal.github}/AngelCanovas.github.io`,
       },
       {
+        title: 'Flujo de trabajo con IA agéntica',
+        category: 'ai',
+        personal: true,
+        featured: false,
+        description:
+          'Uso diario de IA agéntica con OpenCode, Claude Code y Codex para planificar, implementar, revisar código y probar, con revisión manual y controles de seguridad.',
+        tags: ['OpenCode', 'Claude Code', 'Codex'],
+        caseStudy: {
+          problem:
+            'Planificar, implementar y revisar cambios entre proyectos puede consumir tiempo sin un flujo de trabajo repetible.',
+          approach:
+            'Uso OpenCode, Claude Code y Codex como agentes de programación: les doy contexto acotado, divido el trabajo en pasos, reviso cada cambio manualmente y pruebo el resultado antes de aceptarlo.',
+          impact:
+            'Un flujo agéntico repetible que acelera el trabajo rutinario mientras mantengo la propiedad del código, la revisión manual y los controles de seguridad.',
+        },
+        link: '',
+      },
+      {
         ...tpsStats,
         description:
-          'Quería saber cuánta cuota me quedaba sin salir del chat. Diseñé un indicador en tiempo real y una pestaña de estadísticas para OpenCode Desktop, coordiné agentes de IA durante el desarrollo y probé el plugin en mis propias sesiones.',
+          'Un plugin en JavaScript para OpenCode Desktop con velocidad de la IA en directo, consumo comunicado por el proveedor, agentes activos y estadísticas por hora.',
         caseStudy: {
           problem:
             'En OpenCode Desktop me costaba consultar el consumo de mi suscripción mientras trabajaban varios agentes.',
           approach:
-            'Separé la estimación de velocidad en directo de la media de los pasos completados. El plugin muestra la velocidad de cada agente activo y solo enseña el consumo que comunican OpenCode o el proveedor, sin pedir claves de API.',
+            'El plugin separa la estimación de velocidad en directo de la media de pasos completados, muestra los agentes activos y solo lee el consumo que comunican OpenCode o el proveedor, sin pedir claves de API.',
           impact:
-            'Publiqué la versión 1.5.0 con licencia MIT e interfaz en nueve idiomas. Las 59 pruebas pasaron en Node.js 22 y 24, incluidas las que verifican que las cuotas de distintos proveedores se mantienen separadas.',
+            'La versión 1.5.0 (MIT, nueve idiomas) superó 59 pruebas en Node.js 22 y 24, incluidas las que verifican que las lecturas se mantienen separadas por proveedor.',
         },
       },
     ],
@@ -1081,20 +1077,11 @@ const es = {
   selectedWork: {
     title: 'Proyectos destacados',
     demoLink: 'Ver la demo y el código en GitHub',
-    screenshots: 'Ver capturas de TPS Stats',
-    demoNote:
-      'OpenCode Desktop con datos de ejemplo · La versión 1.5.0 superó 59 pruebas automatizadas.',
-    speedTitle: 'Velocidad y cuota en directo',
-    speedCaption:
-      'La IA escribe a unos 101,5 tokens (fragmentos de texto) por segundo. El aviso amarillo indica que has usado el 82 % de tu cuota semanal. Te queda un 18 %.',
-    speedAlt: 'TPS Stats: velocidad estimada y aviso de consumo semanal resaltados en el chat.',
-    panelTitle: 'Pestaña Estadísticas',
-    panelCaption:
-      'Cada barra muestra la velocidad media de una hora. Abajo puedes comparar dos modelos de IA durante las mismas 48 horas.',
-    panelAlt: 'TPS Stats: gráfico por horas con las filas de GPT-5 y Claude Opus 5.5 resaltadas.',
-    zoom: 'Ampliar captura',
-    demoAlt:
-      'Demo de TPS Stats con dos subagentes y sus respectivos indicadores de velocidad y uso de contexto.',
+    speedAlt:
+      'TPS Stats: indicador de velocidad actualizándose en tiempo real en el chat de OpenCode Desktop.',
+    panelAlt: 'TPS Stats: imagen general pequeña de la pestaña Estadísticas.',
+    detailAlt: 'TPS Stats: estimación de velocidad, consumo y detalles del modelo.',
+    zoom: 'Ampliar imagen',
     cta: 'Ver todos los proyectos',
   },
   quote: {
@@ -1526,19 +1513,21 @@ const fr = {
   portfolio: {
     title: 'Projets',
     subtitle:
-      'Chez Capgemini, je travaille sur des services nationaux pour l’éducation. Mes projets personnels portent sur les outils de développement, Linux et l’accessibilité web.',
+      'Chez Capgemini, je travaille sur des services nationaux pour l’éducation. Mes projets personnels portent sur les flux de travail avec IA agentique, les outils de développement, Linux et l’accessibilité web.',
     professional: 'Projets professionnels',
     personal: 'Projets personnels',
     filtersLabel: 'Filtrer les projets',
     allLabel: 'Tous',
     categories: [
       { key: 'app', label: 'Applications' },
+      { key: 'ai', label: 'IA' },
       { key: 'security', label: 'Sécurité' },
       { key: 'infra', label: 'Infrastructure' },
       { key: 'web', label: 'Web' },
     ],
     categoryLabels: {
       app: 'Application',
+      ai: 'IA',
       security: 'Sécurité',
       infra: 'Infrastructure',
       web: 'Web',
@@ -1571,20 +1560,20 @@ const fr = {
         link: '',
       },
       {
-        title: 'Faits Établissement',
-        category: 'app',
+        title: 'Faits Établissement · Remédiation de l’audit de sécurité',
+        category: 'security',
         personal: false,
-        featured: false,
+        featured: true,
         description:
-          'Je développe et maintiens l’application Java et Angular qui permet aux établissements scolaires français de signaler et de suivre les incidents.',
-        tags: ['Java', 'Spring Boot', 'Angular'],
+          'Je développe et maintiens l’application Java et Angular que les établissements français utilisent pour signaler et suivre les incidents, et j’ai mis en œuvre la plupart des correctifs de son audit de sécurité en production.',
+        tags: ['Java', 'Spring Boot', 'Angular', 'Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
-            "Les écoles et l'administration avaient besoin d'un canal national fiable pour signaler et suivre les incidents.",
+            "Les écoles et l'administration avaient besoin d'un canal national fiable pour signaler et suivre les incidents, et un audit de sécurité a ensuite signalé des faiblesses dans l'application en production.",
           approach:
-            'Développement Full-Stack Java et Angular, maintenance corrective et support de production sur une application à portée nationale.',
+            'Développement Full-Stack Java et Angular, maintenance corrective et support de production. J’ai implémenté moi-même la plupart des correctifs de l’audit au sein de l’équipe : authentification SAML2, contrôle d’accès par rôles, cookies et sessions sécurisés et génération de PIN renforcée ; j’ai aussi travaillé sur la protection CSRF et le durcissement du code.',
           impact:
-            'Les écoles et l’administration signalent désormais les incidents dans un seul système national, avec un suivi pour chaque cas.',
+            'Les écoles et l’administration signalent et suivent les incidents dans un seul système national, et la remédiation est en production : connexion SAML2, contrôles par rôle, cookies et sessions sécurisés et correctifs CSRF.',
         },
         link: '',
       },
@@ -1603,24 +1592,6 @@ const fr = {
             'Contribution aux changements de schéma et aux changesets Liquibase, support à la migration des données et résolution des incidents de production.',
           impact:
             'La production tourne désormais sur DB2 et les changements de schéma sont versionnés sous forme de changesets Liquibase.',
-        },
-        link: '',
-      },
-      {
-        title: 'Correctifs après un audit de sécurité',
-        category: 'security',
-        personal: false,
-        featured: true,
-        description:
-          'J’ai mis en œuvre la plupart des correctifs issus d’un audit de sécurité, dont la connexion SAML2, les droits par rôle et la protection des sessions.',
-        tags: ['Spring Security', 'SAML2', 'CSRF'],
-        caseStudy: {
-          problem:
-            'Un audit de sécurité technique a signalé des faiblesses dans une application en production.',
-          approach:
-            'J’ai implémenté moi-même la plupart des correctifs au sein de l’équipe : authentification SAML2, contrôle d’accès par rôles, cookies et sessions sécurisés et algorithme de génération de PIN plus robuste. J’ai aussi travaillé sur la protection CSRF et le durcissement du code.',
-          impact:
-            'La remédiation est en production : connexion SAML2, contrôles par rôle, cookies et sessions sécurisés et correctifs CSRF.',
         },
         link: '',
       },
@@ -1660,16 +1631,34 @@ const fr = {
         link: `${personal.github}/AngelCanovas.github.io`,
       },
       {
+        title: 'Flux de travail avec IA agentique',
+        category: 'ai',
+        personal: true,
+        featured: false,
+        description:
+          'Mon usage quotidien de l’IA agentique avec OpenCode, Claude Code et Codex pour planifier, implémenter, relire le code et tester, avec revue manuelle et contrôles de sécurité.',
+        tags: ['OpenCode', 'Claude Code', 'Codex'],
+        caseStudy: {
+          problem:
+            'Planifier, implémenter et relire des changements sur plusieurs projets peut prendre du temps sans flux de travail reproductible.',
+          approach:
+            'J’utilise OpenCode, Claude Code et Codex comme agents de programmation : je leur fournis un contexte ciblé, je découpe le travail en étapes, je relis chaque modification manuellement et je teste le résultat avant de l’accepter.',
+          impact:
+            'Un flux de travail agentique reproductible qui accélère les tâches routinières tout en gardant la propriété du code, la revue manuelle et les contrôles de sécurité.',
+        },
+        link: '',
+      },
+      {
         ...tpsStats,
         description:
-          'Je voulais savoir quelle part de mon forfait restait disponible sans quitter la conversation. J’ai conçu un indicateur en temps réel et un onglet de statistiques pour OpenCode Desktop, coordonné des agents IA pendant le développement et testé le plugin dans mes sessions.',
+          'Un plugin JavaScript pour OpenCode Desktop : vitesse de l’IA en direct, consommation signalée par le fournisseur, agents actifs et statistiques par heure.',
         caseStudy: {
           problem:
             'Dans OpenCode Desktop, il était difficile de suivre la consommation de mon forfait lorsque plusieurs agents travaillaient en parallèle.',
           approach:
-            'J’ai distingué l’estimation en direct de la vitesse moyenne des étapes terminées. Le plugin affiche la vitesse de chaque agent actif et uniquement la consommation signalée par OpenCode ou le fournisseur, sans demander de clé API.',
+            'Le plugin sépare l’estimation de vitesse en direct de la moyenne des étapes terminées, affiche les agents actifs et ne lit la consommation que lorsque OpenCode ou le fournisseur la signale, sans demander de clé API.',
           impact:
-            'J’ai publié la version 1.5.0 sous licence MIT avec une interface en neuf langues. Les 59 tests ont réussi sous Node.js 22 et 24, notamment ceux qui vérifient la séparation des quotas par fournisseur.',
+            'La version 1.5.0 (MIT, neuf langues) a passé 59 tests sur Node.js 22 et 24, dont ceux qui vérifient que les lectures restent séparées par fournisseur.',
         },
       },
     ],
@@ -1677,22 +1666,11 @@ const fr = {
   selectedWork: {
     title: 'Projets phares',
     demoLink: 'Voir la démo et le code sur GitHub',
-    screenshots: 'Voir les captures de TPS Stats',
-    demoNote:
-      'OpenCode Desktop avec des données de démonstration · La version 1.5.0 a passé 59 tests automatisés.',
-    speedTitle: 'Vitesse et consommation en direct',
-    speedCaption:
-      'L’IA génère environ 101,5 tokens (fragments de texte) par seconde. L’alerte jaune indique que vous avez utilisé 82 % du quota hebdomadaire. Il vous reste 18 %.',
     speedAlt:
-      'TPS Stats : estimation de la vitesse et alerte de consommation hebdomadaire en surbrillance dans la conversation.',
-    panelTitle: 'Onglet Statistiques',
-    panelCaption:
-      'Chaque barre indique la vitesse moyenne sur une heure. Les lignes en dessous permettent de comparer deux modèles d’IA sur les mêmes 48 heures.',
-    panelAlt:
-      'TPS Stats : graphique par heure et lignes de GPT-5 et Claude Opus 5.5 en surbrillance.',
-    zoom: 'Agrandir la capture',
-    demoAlt:
-      'Démo de TPS Stats avec deux sous-agents et leurs indicateurs de vitesse et d’utilisation du contexte.',
+      'TPS Stats : indicateur de vitesse mis à jour en temps réel dans la conversation OpenCode Desktop.',
+    panelAlt: 'TPS Stats : petite vue générale de l’onglet Statistiques.',
+    detailAlt: 'TPS Stats : estimation de vitesse, consommation et détails du modèle.',
+    zoom: 'Agrandir l’image',
     cta: 'Voir tous les projets',
   },
   quote: {

@@ -79,9 +79,9 @@ and the absence of CSP errors. A successful root request alone is insufficient.
 
 Canonical PDF SHA-256 values:
 
-- English: `152bee7f7ee902035eb940ce0c92f2a5854c16653db774c16f279ae12a28cee8`
-- Spanish: `f1586cf780ca725e98172ac9492cf45b83c90f3f366cec4567314b10b7f7f94e`
-- French: `a464cd04d8d9d963d4f31bb57295a0d4c465a1ecda4b7b759cb6bc7f02baab15`
+- English: `c406721e60ab6b0431390754630324a292438c0f51f4c784a93dad4815e52626`
+- Spanish: `9463b491a3eb577dbecfb2d198dfc28c2946a34df5d016c1dbcb7af4ab4f5a71`
+- French: `49670bff65766a55475f90dd7aaf4ca1e8007d7b766b275ad70d3bb8af5b0015`
 
 These values mirror the approved hashes pinned in `e2e/base-path.spec.ts`; treat
 that test as the authoritative source and keep this list in sync.
@@ -98,18 +98,20 @@ public commits use a noreply identity.
 
 ## Visual references
 
-The repository contains 166 Linux PNG references: 158 for `e2e/visual.spec.ts` and
+The repository contains 167 Linux PNG references: 159 for `e2e/visual.spec.ts` and
 8 for `e2e/style.spec.ts`. Both suites compare references on Linux only. On Windows
 they capture review attachments instead; other assertions still run.
 
-The French routes (`/fr/`, `/cv/fr/`) are deliberately outside the pixel-reference
-matrix: they reuse the same layouts, components and tokens already covered by the
-EN/ES captures, and are verified functionally by the i18n, ATS, route,
-structured-data and axe suites (including the French `aujourd'hui` open-ended
-period).
-Adding a third locale to the full 3-viewport × 2-theme matrix would roughly double
-the reference set without covering new rendering logic. Any French-specific
-layout change must add a targeted reference at that time.
+The French routes (`/fr/`, `/cv/fr/`) are deliberately outside the full
+viewport/theme pixel-reference matrix: they reuse the same layouts, components
+and tokens already covered by the EN/ES captures, and are verified functionally
+by the i18n, ATS, route, structured-data and axe suites (including the French
+`aujourd'hui` open-ended period). The CV redesign added one targeted French print
+reference (`print reference /cv/fr/`) because French has a specific print body
+size; it is the exception, not a third locale in the full matrix. Adding French
+to the full 3-viewport × 2-theme matrix would roughly double the reference set
+without covering new rendering logic. Any other French-specific layout change
+must add a targeted reference at that time.
 
 All Linux screenshot comparisons use `threshold: 0`, which makes any color
 difference count as a differing pixel. It does not cancel `maxDiffPixels`:

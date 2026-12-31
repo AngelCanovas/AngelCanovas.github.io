@@ -99,7 +99,7 @@ jobs:
               e2e/runtime-lifecycle.spec.ts e2e/page-runtime.spec.ts e2e/theme.spec.ts
               e2e/assets.spec.ts e2e/seo-metadata.spec.ts e2e/i18n.spec.ts
               e2e/portfolio.spec.ts e2e/visual-contracts.spec.ts e2e/email.spec.ts
-              e2e/easter-eggs.spec.ts e2e/base-path.spec.ts
+              e2e/easter-eggs.spec.ts e2e/base-path.spec.ts e2e/cv.spec.ts
     name: e2e-${{ matrix.shard }}
     env:
       FONTCONFIG_FILE: ${{ github.workspace }}/e2e/fontconfig.conf

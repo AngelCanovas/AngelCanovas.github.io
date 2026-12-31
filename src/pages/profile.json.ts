@@ -1,27 +1,28 @@
 import type { APIRoute } from 'astro';
 
 import profileImage from '../assets/my-profile-img.webp';
-import { content, personal } from '../data/site';
+import { cvContent } from '../data/cv';
+import { personal } from '../data/site';
 import { getContentLastModified } from '../lib/content-date';
 import { absoluteUrl } from '../lib/site-url';
-import { buildPersonSchema } from '../lib/structured-data';
+import { buildCvPersonSchema } from '../lib/structured-data';
 
 /**
  * Stable machine-readable profile for agents and automation, generated from
- * the same content as the website. Kept in sync by construction: everything
- * below derives from `site.ts` via the shared schema builder.
+ * the online CV source of truth (`src/data/cv.ts`) via the shared schema
+ * builder so it stays aligned with the CV page, PDF and plain-text artifacts.
  */
 export const GET: APIRoute = () =>
   Response.json(
     {
-      ...buildPersonSchema({
+      ...buildCvPersonSchema({
         lang: 'en',
         url: absoluteUrl('/'),
         image: absoluteUrl(profileImage.src),
       }),
       email: personal.email,
       dateModified: getContentLastModified(),
-      workAuthorization: content.en.about.workModel,
+      workAuthorization: cvContent.en.workModel,
       links: {
         cvHtml: {
           en: absoluteUrl('/cv/'),
@@ -37,6 +38,11 @@ export const GET: APIRoute = () =>
           en: absoluteUrl('/cv/angel-canovas-cv-en.txt'),
           es: absoluteUrl('/cv/angel-canovas-cv-es.txt'),
           fr: absoluteUrl('/cv/angel-canovas-cv-fr.txt'),
+        },
+        cvMd: {
+          en: absoluteUrl('/cv/angel-canovas-cv-en.md'),
+          es: absoluteUrl('/cv/angel-canovas-cv-es.md'),
+          fr: absoluteUrl('/cv/angel-canovas-cv-fr.md'),
         },
         llmsFull: {
           en: absoluteUrl('/llms-full.txt'),

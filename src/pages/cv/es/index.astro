@@ -1,6 +1,9 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import CvDocument from '../../../components/CvDocument.astro';
+import { getCvContent } from '../../../lib/i18n';
+
+const cv = getCvContent('es');
 ---
 
 <Layout
@@ -10,8 +13,8 @@ import CvDocument from '../../../components/CvDocument.astro';
   alternateEn="/cv/"
   alternateEs="/cv/es/"
   alternateFr="/cv/fr/"
-  title="Angel Cánovas Mula — Ingeniero Full-Stack Java (CV online)"
-  description="CV de Angel Cánovas Mula, ingeniero Full-Stack Java: Spring Boot, Angular y desarrollo seguro. Más de 5 años en Capgemini. Remoto (UE) o híbrido (España)."
+  title={cv.meta.title}
+  description={cv.meta.description}
 >
   <main id="main-content" tabindex="-1">
     <CvDocument lang="es" />

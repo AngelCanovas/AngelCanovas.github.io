@@ -56,6 +56,7 @@ test('the default root mount serves home, CV and assets with no project alias', 
   writeFileSync(join(root, 'sprite.svg'), '<svg/>');
   mkdirSync(join(root, 'cv'));
   writeFileSync(join(root, 'cv/index.html'), 'cv');
+  writeFileSync(join(root, 'cv/cv.md'), '# CV');
   const { server, origin } = await startStaticServer({ root });
   const get = (path, headers = {}) =>
     new Promise((resolve, reject) => {
@@ -75,6 +76,7 @@ test('the default root mount serves home, CV and assets with no project alias', 
     assert.equal((await get('/')).body, 'home');
     assert.equal((await get('/cv/')).body, 'cv');
     assert.equal((await get('/sprite.svg')).headers['content-type'], 'image/svg+xml');
+    assert.equal((await get('/cv/cv.md')).headers['content-type'], 'text/markdown; charset=utf-8');
     for (const path of [
       '/CV/',
       '/CV/cv/',

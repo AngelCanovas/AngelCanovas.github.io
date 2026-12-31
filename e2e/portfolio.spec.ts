@@ -102,7 +102,7 @@ test('portfolio filter shows only the selected category and updates ARIA state',
 test('selected work links open the matching case study, even behind a filter', async ({ page }) => {
   await page.goto('/');
   await page.locator('.filter-btn[data-filter="web"]').click();
-  const link = page.locator('.selected-link[href="#project-4"]');
+  const link = page.locator('.selected-link[href="#project-2"]');
   const target = (await link.getAttribute('href')) ?? '';
   const card = page.locator(target);
   await expect(card).toBeHidden();
@@ -110,7 +110,9 @@ test('selected work links open the matching case study, even behind a filter', a
   await link.click();
   await expect(card).toBeInViewport();
   await expect(card.locator('details')).toHaveAttribute('open', '');
-  await expect(card.getByRole('heading')).toHaveText('Security Audit Remediation');
+  await expect(card.getByRole('heading')).toHaveText(
+    'Faits Établissement · Security Audit Remediation',
+  );
 
   await page.goto(`/es/${target}`);
   await expect(page.locator(target)).toBeInViewport();
@@ -165,6 +167,70 @@ test('a malformed hash does not break the page', async ({ page }) => {
   await expect(page.locator('h1')).toBeVisible();
 });
 
+test('projects show the merged professional card, the agentic AI project and TPS Stats last', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const professional = page.locator('#portfolio .project-group--professional .portfolio-item');
+  await expect(professional).toHaveCount(3);
+  await expect(professional.nth(0).locator('.portfolio-card-title')).toHaveText(
+    'Livret de Parcours Inclusif (LPI)',
+  );
+  await expect(professional.nth(1).locator('.portfolio-card-title')).toHaveText(
+    'Faits Établissement · Security Audit Remediation',
+  );
+  await expect(professional.nth(1)).toHaveAttribute('data-category', 'security');
+  await expect(professional.nth(1)).toContainText('SAML2');
+  await expect(professional.nth(2).locator('.portfolio-card-title')).toHaveText(
+    'MySQL to IBM DB2 Migration',
+  );
+  await expect(
+    page.locator('.portfolio-item').filter({ hasText: 'Security Audit Remediation' }),
+  ).toHaveCount(1);
+
+  const personal = page.locator('#portfolio .project-group--personal .portfolio-item');
+  await expect(personal).toHaveCount(4);
+  await expect(personal.nth(0).locator('.portfolio-card-title')).toHaveText('Self-hosted Home Lab');
+  await expect(personal.nth(1).locator('.portfolio-card-title')).toHaveText('Portfolio Website');
+  await expect(personal.nth(2).locator('.portfolio-card-title')).toHaveText('Agentic AI Workflow');
+  await expect(personal.nth(2)).toHaveAttribute('data-category', /\bai\b/);
+  await expect(personal.nth(2)).toContainText('OpenCode');
+  await expect(personal.nth(2)).toContainText('Claude Code');
+  await expect(personal.nth(2)).toContainText('Codex');
+  await expect(personal.nth(3).locator('.portfolio-card-title')).toHaveText('TPS Stats');
+  await expect(personal.nth(3)).toHaveAttribute('id', 'project-7');
+
+  await page.locator('.filter-btn[data-filter="ai"]').click();
+  await expect(page.locator('.portfolio-item:visible')).toHaveCount(1);
+  await expect(page.locator('.portfolio-item:visible .portfolio-card-title')).toHaveText(
+    'Agentic AI Workflow',
+  );
+});
+
+test('TPS media adapts to the viewport and keeps the card row height', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.tps-live')).toBeVisible();
+  await expect(page.locator('.tps-panel-small')).toBeVisible();
+  await expect(page.locator('.tps-media-detail')).toBeVisible();
+  const heights = await page
+    .locator('.project-group--personal .portfolio-item')
+    .evaluateAll((items) =>
+      items.map((item) =>
+        Math.round(item.querySelector('.portfolio-card')!.getBoundingClientRect().height),
+      ),
+    );
+  expect(new Set(heights).size).toBe(1);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator('.tps-media-detail')).toBeHidden();
+  await expect(page.locator('.tps-live')).toBeVisible();
+  await expect(page.locator('.tps-panel-small')).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+});
+
 test('TPS Stats links to the published repository across the portfolio and CV', async ({
   page,
 }) => {
@@ -172,15 +238,12 @@ test('TPS Stats links to the published repository across the portfolio and CV', 
   for (const locale of ['', 'es/', 'fr/']) {
     await page.goto(`/${locale}`);
     const groups = page.locator('#portfolio .project-group');
-    await expect(groups.nth(0).locator('.portfolio-item')).toHaveCount(4);
-    await expect(groups.nth(1).locator('.portfolio-item')).toHaveCount(3);
+    await expect(groups.nth(0).locator('.portfolio-item')).toHaveCount(3);
+    await expect(groups.nth(1).locator('.portfolio-item')).toHaveCount(4);
     const demo = groups.nth(1).locator('.open-source');
     await expect(demo.locator('.portfolio-external')).toHaveAttribute('href', repository);
     const figures = demo.locator('figure');
-    await expect(figures).toHaveCount(2);
-    await expect(figures.first()).toContainText(/82\s*%.*18\s*%/);
-    await expect(figures.last()).toContainText(/Token stats|Estadísticas|Statistiques/);
-    await expect(figures.last()).toContainText('48');
+    await expect(figures).toHaveCount(3);
     for (const figure of await figures.all()) {
       const image = figure.getByRole('img');
       await expect(image).toHaveAccessibleName(/TPS Stats/);
@@ -189,17 +252,21 @@ test('TPS Stats links to the published repository across the portfolio and CV', 
         (await image.getAttribute('src'))!,
       );
     }
+    await expect(demo.locator('.tps-live img')).toHaveAttribute('src', /\.webp$/);
+    await expect(demo.locator('.tps-panel-small img')).toHaveAttribute('src', /\.webp$/);
+    await expect(demo.locator('.tps-media-detail img')).toHaveAttribute('src', /\.webp$/);
     await page.locator('.filter-btn[data-filter="personal"]').click();
     await expect(groups.nth(0)).toBeHidden();
-    await expect(groups.nth(1).locator('.portfolio-item:visible')).toHaveCount(3);
+    await expect(groups.nth(1).locator('.portfolio-item:visible')).toHaveCount(4);
     await page.locator('.filter-btn[data-filter="security"]').click();
     await expect(groups.nth(1)).toBeHidden();
+    await expect(groups.nth(0).locator('.portfolio-item:visible')).toHaveCount(1);
     await page.locator('#selected-work a[href="#project-7"]').click();
     await expect(demo.locator('details')).toHaveAttribute('open', '');
     await expect(demo).toBeInViewport();
     const card = page.locator('.portfolio-item').filter({ hasText: 'TPS Stats' });
     await expect(card.locator('.portfolio-external')).toHaveAttribute('href', repository);
-    await expect(card.locator('details img')).toBeVisible();
+    await expect(card.locator('.tps-live img')).toBeVisible();
     await page.locator('.hero-actions a[href="/cv/' + locale + '"]').click();
     await expect(page).toHaveURL(new RegExp(`/cv/${locale}$`));
     await page.locator('.cv-index a[href="#project"]').click();

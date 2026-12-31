@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { expect, test } from '@playwright/test';
+import { cvContent } from '../src/data/cv';
 import { personal } from '../src/data/site';
 import packageInfo from '../package.json' with { type: 'json' };
 
@@ -139,6 +140,7 @@ test.describe('ready-made CV PDFs', () => {
   for (const { lang, file } of [
     { lang: 'en', file: 'angel-canovas-cv-en.pdf' },
     { lang: 'es', file: 'angel-canovas-cv-es.pdf' },
+    { lang: 'fr', file: 'angel-canovas-cv-fr.pdf' },
   ]) {
     test(`the ${lang.toUpperCase()} CV PDF is served and is a real PDF`, async ({ request }) => {
       const response = await request.get(`/cv/${file}`);
@@ -162,6 +164,12 @@ test.describe('ready-made CV PDFs', () => {
       'href',
       '/cv/angel-canovas-cv-es.pdf',
     );
+
+    await page.goto('/cv/fr/');
+    await expect(page.locator('a[download]').first()).toHaveAttribute(
+      'href',
+      '/cv/angel-canovas-cv-fr.pdf',
+    );
   });
 
   test('the online CV offers generating a PDF from the page', async ({ page }) => {
@@ -174,6 +182,46 @@ test.describe('ready-made CV PDFs', () => {
     await page.locator('[data-print-cv]').click();
     await expect(page.locator('body')).toHaveAttribute('data-printed', 'true');
   });
+});
+
+test('CV Markdown copies and ATS text are served for every language', async ({ request }) => {
+  for (const lang of ['en', 'es', 'fr'] as const) {
+    const md = await request.get(`/cv/angel-canovas-cv-${lang}.md`);
+    expect(md.status(), lang).toBe(200);
+    expect(md.headers()['content-type']).toContain('text/markdown');
+    const markdown = await md.text();
+    expect(markdown.startsWith(`# ${personal.fullName} — CV`)).toBe(true);
+    expect(markdown).toContain(cvContent[lang].role);
+    expect(markdown).toContain(personal.x);
+
+    const txt = await request.get(`/cv/angel-canovas-cv-${lang}.txt`);
+    expect(txt.status(), lang).toBe(200);
+    expect(txt.headers()['content-type']).toContain('text/plain');
+    const text = await txt.text();
+    expect(text).toContain(`X: ${personal.x}`);
+    expect(text).toContain('59');
+    expect(text).not.toContain('B1');
+  }
+});
+
+test('profile.json reflects the online CV source of truth', async ({ request }) => {
+  const response = await request.get('/profile.json');
+  expect(response.status()).toBe(200);
+  const profile = (await response.json()) as {
+    jobTitle: string;
+    description: string;
+    sameAs: string[];
+    knowsLanguage: { alternateName: string; description: string }[];
+    workAuthorization: string;
+    links: { cvMd: Record<string, string>; cvTxt: Record<string, string> };
+  };
+  expect(profile.jobTitle).toBe(cvContent.en.role);
+  expect(profile.description).toBe(cvContent.en.summary.join(' '));
+  expect(profile.sameAs).toContain(personal.x);
+  expect(profile.knowsLanguage.find((item) => item.alternateName === 'fr')?.description).toBe('B2');
+  expect(profile.workAuthorization).toBe(cvContent.en.workModel);
+  expect(profile.links.cvMd.en).toBe('https://angelcanovas.github.io/cv/angel-canovas-cv-en.md');
+  expect(profile.links.cvTxt.es).toBe('https://angelcanovas.github.io/cv/angel-canovas-cv-es.txt');
 });
 
 test('the 404 page is not indexable and keeps a self canonical', async ({ request }) => {
@@ -271,6 +319,8 @@ test('llms-full.txt is generated at build time from the site content', async ({ 
   expect(text).toContain('# Angel Cánovas Mula — Full CV');
   expect(text).toContain('## Professional Experience');
   expect(text).toContain('## Certifications');
+  expect(text).toContain('French:** B2');
+  expect(text).toContain(personal.x);
 
   for (const [path, heading] of [
     ['/llms-full-es.txt', '## Experiencia profesional'],
