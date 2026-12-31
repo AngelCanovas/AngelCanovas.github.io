@@ -1,11 +1,15 @@
 import type { DeepWiden, Lang } from '../lib/types';
 
+const xHandle = 'acanovas_dev';
+
 export const personal = {
   name: 'Angel Cánovas',
   fullName: 'Angel Cánovas Mula',
   email: 'aca_dev@hotmail.com',
   github: 'https://github.com/AngelCanovas',
   githubHandle: 'AngelCanovas',
+  xHandle,
+  x: `https://x.com/${xHandle}`,
   linkedin: 'https://www.linkedin.com/in/angel-c%C3%A1novas-mula-5a49a72a9',
   /** Readable form for the CV sheet: the PDF text must carry the address itself. */
   linkedinLabel: 'linkedin.com/in/angel-cánovas-mula-5a49a72a9',
@@ -505,7 +509,6 @@ const en = {
     skipLink: 'Skip to main content',
     scrollTop: 'Scroll to top',
     photoAlt: 'professional photo',
-    avatarAlt: 'profile photo',
     ogImageAlt: 'portrait and professional role as a preview card',
     toastCopied: 'Email copied: {email}',
     newTab: '(opens in a new tab)',
@@ -1104,7 +1107,6 @@ const es = {
     skipLink: 'Saltar al contenido principal',
     scrollTop: 'Volver arriba',
     photoAlt: 'foto profesional',
-    avatarAlt: 'foto de perfil',
     ogImageAlt: 'retrato y perfil profesional como tarjeta de vista previa',
     toastCopied: 'Email copiado: {email}',
     newTab: '(se abre en una pestaña nueva)',
@@ -1703,7 +1705,6 @@ const fr = {
     skipLink: 'Aller au contenu principal',
     scrollTop: 'Remonter en haut',
     photoAlt: 'photo professionnelle',
-    avatarAlt: 'photo de profil',
     ogImageAlt: 'portrait et rôle professionnel en carte d’aperçu',
     toastCopied: 'E-mail copié : {email}',
     newTab: '(s’ouvre dans un nouvel onglet)',
