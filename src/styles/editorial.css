@@ -243,21 +243,13 @@
     padding: 32px 28px 16px;
     border-color: var(--rule-color);
   }
-  .header .sidebar-avatar {
-    width: 72px;
-    height: 88px;
-    border: 0;
-    border-radius: 2px;
-    margin: 0 0 20px;
-    filter: saturate(0.65);
-  }
   .header .sidebar-name {
     justify-content: flex-start;
     margin-bottom: 20px;
   }
   .header .sitename {
     font-size: 25px;
-    max-width: 10ch;
+    text-wrap: balance;
     letter-spacing: -0.045em;
   }
   .header .sidebar-social,
@@ -308,23 +300,10 @@
       padding-block: clamp(8px, 4vh - 14px, 18px) 8px;
       gap: clamp(6px, 5vh - 21px, 16px);
     }
-    .header .sidebar-identity {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .header .sidebar-avatar {
-      width: clamp(48px, 10vh, 72px);
-      height: auto;
-      aspect-ratio: 4 / 5;
-    }
     .header .sitename {
-      max-width: none;
       font-size: 1.25rem;
-      text-wrap: balance;
     }
-    .header.header
-      :is(.sidebar-avatar, .sidebar-name, .sidebar-social, .sidebar-cv, .sidebar-controls) {
+    .header.header :is(.sidebar-name, .sidebar-social, .sidebar-cv, .sidebar-controls) {
       margin: 0;
     }
     .header .sidebar-sections {
@@ -353,7 +332,7 @@
     }
   }
   @media screen and (max-width: 360px) {
-    .header .sidebar-identity {
+    .header .sidebar-name {
       padding-right: 40px;
     }
   }

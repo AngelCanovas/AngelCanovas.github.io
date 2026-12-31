@@ -1,8 +1,6 @@
 ﻿---
 import { withBase } from '../lib/base-path';
-import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import myProfileImg from '../assets/my-profile-img.webp';
 import { personal } from '../data/site';
 import { getContent, type Lang } from '../lib/i18n';
 import { getStyleLabels } from '../lib/style-labels';
@@ -18,9 +16,9 @@ const ui = t.ui;
 const allNavItems = [
   { href: '#hero', icon: 'house', key: 'home' },
   { href: '#about', icon: 'person', key: 'about' },
-  { href: '#resume', icon: 'file-earmark-text', key: 'resume' },
   { href: '#portfolio', icon: 'images', key: 'portfolio' },
   { href: '#skills', icon: 'hdd-stack', key: 'skills' },
+  { href: '#resume', icon: 'file-earmark-text', key: 'resume' },
   { href: '#services', icon: 'briefcase', key: 'services' },
   { href: '#notes', icon: 'list', key: 'notes' },
   { href: '#contact', icon: 'envelope', key: 'contact' },
@@ -42,21 +40,9 @@ const styleLabels = getStyleLabels(lang);
     <Icon name="x-lg" class="header-toggle-icon header-toggle-icon--close" />
   </button>
 
-  <div class="sidebar-identity">
-    <Image
-      src={myProfileImg}
-      alt={`${personal.fullName} — ${ui.avatarAlt}`}
-      class="sidebar-avatar"
-      width={120}
-      height={120}
-      fit="cover"
-      loading="eager"
-      decoding="async"
-    />
-    <a href={homeHref(lang)} class="sidebar-name">
-      <span class="sitename">{personal.fullName}</span>
-    </a>
-  </div>
+  <a href={homeHref(lang)} class="sidebar-name">
+    <span class="sitename">{personal.fullName}</span>
+  </a>
 
   <ul class="sidebar-social social-links" role="list">
     {personal.linkedin && (
@@ -83,6 +69,16 @@ const styleLabels = getStyleLabels(lang);
         </a>
       </li>
     )}
+    <li>
+      <a
+        href={personal.x}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`X @${personal.xHandle} ${ui.newTab}`}
+      >
+        <Icon name="twitter-x" />
+      </a>
+    </li>
   </ul>
 
   <a class="sidebar-cv" href={cvPdfHref(lang)} download>

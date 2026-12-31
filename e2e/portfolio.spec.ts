@@ -1,5 +1,30 @@
 import { expect, test } from '@playwright/test';
 
+test('menu follows the reading order and both X links open the same profile', async ({ page }) => {
+  const sections = ['hero', 'about', 'portfolio', 'skills', 'resume', 'services', 'contact'];
+  await page.setViewportSize({ width: 1366, height: 650 });
+  for (const route of ['/', '/es/', '/fr/']) {
+    await page.goto(route);
+    expect(
+      await page
+        .locator('#navmenu a')
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    ).toEqual(sections.map((id) => `#${id}`));
+    expect(
+      await page.locator('main > section[id]').evaluateAll((els) => els.map((el) => el.id)),
+    ).toEqual([...sections, 'quote']);
+    await expect(page.locator('#header img')).toHaveCount(0);
+    await expect(page.locator('#about .about-portrait')).toBeVisible();
+    for (const container of ['#header .sidebar-name + .sidebar-social', '#contact']) {
+      const link = page.locator(`${container} a[href="https://x.com/acanovas_dev"]`);
+      await expect(link).toHaveAccessibleName(/X.*@acanovas_dev/);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(link.locator('svg use')).toHaveAttribute('href', '/sprite.svg#twitter-x');
+    }
+  }
+});
+
 test('all navigation and the CV fit short laptops and the open phone drawer', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ['/', '/es/', '/fr/']) {
