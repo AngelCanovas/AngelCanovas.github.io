@@ -93,7 +93,7 @@ the PDF document titles.
   light-only reading/print tokens and a localized "Updated <month year>" footer
   derived from the last content commit.
 - **Length:** the visible CV body is about 600-700 words per language
-  (EN 604, ES 687, FR 694 at the time of this pass), down from the previous
+  (EN 604, ES 690, FR 697 at the time of this pass), down from the previous
   800-900-word CV text.
 - **Print and PDF:** A4 page size with 10 mm / 12 mm margins; page one covers the
   header, summary, highlights and experience; page two covers the open-source

@@ -261,7 +261,7 @@ const es: CvContent = {
           highlights: [
             'Entregué mejoras de accesibilidad para el profesorado de toda Francia que planifica apoyo al alumnado con necesidades especiales.',
             'Implementé la mayoría de las correcciones de una auditoría de seguridad en producción: SAML2, control de acceso por roles, sesiones seguras y PIN más robusto; contribuí a la protección CSRF y al endurecimiento del código.',
-            'Adapté esquemas y escribí changesets de Liquibase para la migración MySQL→IBM DB2, apoyé el traslado de datos y resolví incidencias en producción.',
+            'Adapté esquemas y escribí changesets de Liquibase para la migración de MySQL a IBM DB2, apoyé el traslado de datos y resolví incidencias en producción.',
             'Resolví 1-2 bloqueos de producción al mes en un equipo de 10 personas con miles de usuarios activos y formé a dos compañeros.',
             'Contribuí a elevar la satisfacción del cliente de 3,5 a 4,23/5 el primer año.',
           ],
@@ -476,7 +476,7 @@ const fr: CvContent = {
           highlights: [
             'J’ai livré des améliorations d’accessibilité pour les enseignants qui organisent l’accompagnement des élèves à besoins particuliers en France.',
             'J’ai mis en œuvre la majorité des correctifs d’un audit de sécurité en production : SAML2, contrôle d’accès par rôle, sessions sécurisées et PIN renforcé ; contribution à la protection CSRF et au durcissement du code.',
-            'J’ai adapté les schémas et écrit les changesets Liquibase pour la migration MySQL→IBM DB2, accompagné le transfert des données et résolu des incidents en production.',
+            'J’ai adapté les schémas et écrit les changesets Liquibase pour la migration de MySQL à IBM DB2, accompagné le transfert des données et résolu des incidents en production.',
             'J’ai résolu 1 à 2 blocages de production par mois dans une équipe de 10 personnes servant des milliers d’utilisateurs actifs et formé deux collègues.',
             'J’ai contribué à faire passer la satisfaction client de 3,5 à 4,23/5 la première année.',
           ],
