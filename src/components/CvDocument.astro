@@ -1,9 +1,18 @@
 ---
 import { personal, tpsStats } from '../data/site';
 import PeriodRange from './PeriodRange.astro';
-import { getContent, type Lang } from '../lib/i18n';
+import { getContent, getCvContent, type Lang } from '../lib/i18n';
 import { splitPeriod } from '../lib/format';
-import { caseStudyId, cvPageHref, cvPdfHref, cvTextHref, homeHref } from '../lib/routes';
+import { getContentLastModified } from '../lib/content-date';
+import {
+  caseStudyId,
+  cvMarkdownHref,
+  cvPageHref,
+  cvPdfHref,
+  cvTextHref,
+  homeHref,
+  localeTag,
+} from '../lib/routes';
 import { emailParts, obfuscateEmail } from '../lib/security';
 import { siteHost } from '../lib/site-url';
 
@@ -12,14 +21,18 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const c = getContent(lang);
-const { about, resume, skills } = c;
+const cv = getCvContent(lang);
+const labels = cv.ui;
 const projectIndex = c.portfolio.projects.findIndex((project) => project.link === tpsStats.link);
 const { user: emailUser, domain: emailDomain } = emailParts();
 const emailHtml = obfuscateEmail();
+const lastModified = getContentLastModified();
+const updatedDate = new Intl.DateTimeFormat(localeTag(lang), {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(`${lastModified}T00:00:00Z`));
 
-const labels = {
-  ...c.cv,
-};
 const switchLinks = (['en', 'es', 'fr'] as const).map((code) => ({
   code,
   href: cvPageHref(code),
@@ -28,34 +41,17 @@ const switchLinks = (['en', 'es', 'fr'] as const).map((code) => ({
   aria: `${code.toUpperCase()} — ${code === 'en' ? 'English' : code === 'es' ? 'Español' : 'Français'}`,
 }));
 
-const jobs = resume.experience.map((job) => ({ ...job, period: splitPeriod(job.period) }));
-const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu.period) }));
+const jobs = cv.experience.map((job) => ({ ...job, period: splitPeriod(job.period) }));
+const studies = cv.education.map((edu) => ({ ...edu, period: splitPeriod(edu.period) }));
 ---
 
 <article class="cv-doc" itemscope itemtype="https://schema.org/Person">
-  <nav class="cv-nav" aria-label={resume.onlineCv}>
-    <a href={`${homeHref(lang)}#resume`} class="cv-back">
-      {labels.back}
-    </a>
-    <span class="cv-nav-actions">
-      <a href={cvPdfHref(lang)} download>
-        {labels.download}
+  <nav class="cv-nav" aria-label={labels.actions}>
+    <div class="cv-nav-top">
+      <a href={`${homeHref(lang)}#resume`} class="cv-back">
+        {labels.back}
       </a>
-      <button type="button" class="cv-generate" data-print-cv title={labels.generate}>
-        {labels.printShort}
-      </button>
-      <button
-        type="button"
-        class="cv-copy"
-        data-copy-cv
-        data-cv-url={cvTextHref(lang)}
-        data-label-copied={labels.copied}
-        data-label-failed={labels.copyFailed}
-      >
-        {labels.copy}
-      </button>
-      <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
-      <span class="cv-lang-switch" role="group" aria-label={c.nav.languageLabel}>
+      <span class="cv-lang-switch" role="group" aria-label={labels.languageLabel}>
         {switchLinks.map((link) => (
           <a
             href={link.href}
@@ -69,13 +65,52 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
           </a>
         ))}
       </span>
-    </span>
+    </div>
+    <div class="cv-nav-actions">
+      <a class="cv-download" href={cvPdfHref(lang)} download>
+        {labels.download}
+      </a>
+      <button type="button" class="cv-tool" data-print-cv title={labels.printTitle}>
+        {labels.print}
+      </button>
+      <button
+        type="button"
+        class="cv-tool"
+        data-copy-cv
+        data-cv-url={cvTextHref(lang)}
+        data-label-copied={labels.copied}
+        data-label-failed={labels.copyFailed}
+      >
+        {labels.copyText}
+      </button>
+      <button
+        type="button"
+        class="cv-tool"
+        data-copy-cv
+        data-cv-url={cvMarkdownHref(lang)}
+        data-label-copied={labels.markdownCopied}
+        data-label-failed={labels.markdownCopyFailed}
+      >
+        {labels.copyMarkdown}
+      </button>
+      <button
+        type="button"
+        class="cv-tool"
+        data-share-cv
+        data-label-shared={labels.shared}
+        data-label-link-copied={labels.linkCopied}
+        data-label-failed={labels.shareFailed}
+      >
+        {labels.share}
+      </button>
+    </div>
   </nav>
+  <span class="visually-hidden" role="status" aria-live="polite" data-cv-status></span>
 
   <header class="cv-head">
     <h1 itemprop="name">{personal.fullName}</h1>
     <p class="cv-role" itemprop="jobTitle">
-      {about.role} — {about.workModel}
+      {cv.role} — {cv.workModel}
     </p>
     <ul class="cv-contact" role="list">
       <li>
@@ -91,49 +126,59 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
       <li>
         <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
           {personal.linkedinLabel}
-          <span class="visually-hidden"> {c.ui.newTab}</span>
+          <span class="visually-hidden"> {labels.newTab}</span>
         </a>
       </li>
       <li>
         <a href={personal.github} target="_blank" rel="noopener noreferrer">
           github.com/{personal.githubHandle}
-          <span class="visually-hidden"> {c.ui.newTab}</span>
+          <span class="visually-hidden"> {labels.newTab}</span>
+        </a>
+      </li>
+      <li>
+        <a href={personal.x} target="_blank" rel="noopener noreferrer">
+          x.com/{personal.xHandle}
+          <span class="visually-hidden"> {labels.newTab}</span>
         </a>
       </li>
       <li>
         <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-          <span itemprop="addressLocality">{about.location}</span>
+          <span itemprop="addressLocality">{cv.location}</span>
         </span>
       </li>
     </ul>
   </header>
 
   <nav class="cv-index" aria-label={labels.contents}>
-    <a href="#highlights">{labels.highlightsTitle}</a>
-    <a href="#experience">{c.nav.resume}</a>
+    <a href="#summary">{cv.index.summary}</a>
+    <a href="#highlights">{cv.index.highlights}</a>
+    <a href="#experience">{cv.index.experience}</a>
     <a href="#project">{tpsStats.title}</a>
-    <a href="#skills">{skills.title}</a>
-    <a href="#languages">{resume.languagesTitle}</a>
+    <a href="#skills">{cv.index.skills}</a>
+    <a href="#education">{cv.index.education}</a>
+    <a href="#certifications">{cv.index.certifications}</a>
+    <a href="#languages">{cv.index.languages}</a>
+    <a href="#home-lab">{cv.index.homeLab}</a>
   </nav>
 
-  <section class="cv-section">
-    <h2>{labels.summary}</h2>
-    <p>{about.summary}</p>
-    <p>{about.secureSummary}</p>
-    <p>{about.languages}</p>
+  <section class="cv-section" id="summary">
+    <h2>{cv.summaryTitle}</h2>
+    {cv.summary.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
   </section>
 
   <section class="cv-section cv-highlights" id="highlights">
-    <h2>{labels.highlightsTitle}</h2>
+    <h2>{cv.highlightsTitle}</h2>
     <ul>
-      {labels.highlights.map((highlight) => (
+      {cv.highlights.map((highlight) => (
         <li>{highlight}</li>
       ))}
     </ul>
   </section>
 
   <section class="cv-section" id="experience">
-    <h2>{resume.experienceTitle}</h2>
+    <h2>{cv.experienceTitle}</h2>
     {jobs.map((job) => (
       <div class="cv-job">
         <h3>
@@ -146,51 +191,50 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
           <PeriodRange period={job.period} />
         </p>
         {job.context && <p class="cv-context">{job.context}</p>}
-        <ul>
-          {job.highlights.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        {job.stack.length > 0 && (
-          <p class="cv-stack">
-            <strong>{c.cv.stack}:</strong> {job.stack.join(', ')}
-          </p>
-        )}
-        {job.assignments.map((assignment) => (
-          <div class="cv-assignment">
-            <p class="cv-assignment-title">{assignment.title}</p>
+        {job.projects.map((project) => (
+          <div class="cv-project-block">
+            <h4>{project.title}</h4>
             <ul>
-              {assignment.details.map((detail) => (
-                <li>{detail}</li>
+              {project.highlights.map((item) => (
+                <li>{item}</li>
               ))}
             </ul>
           </div>
         ))}
+        {job.stack.length > 0 && (
+          <p class="cv-stack">
+            <strong>{labels.stack}:</strong> {job.stack.join(', ')}
+          </p>
+        )}
       </div>
     ))}
   </section>
 
   <section class="cv-section cv-project" id="project">
-    <h2>{labels.projectTitle}</h2>
+    <h2>{cv.projectTitle}</h2>
     <h3>{tpsStats.title} · OpenCode Desktop</h3>
-    <p>{labels.projectSummary}</p>
-    <div class="cv-index">
-      <a href={`${homeHref(lang)}#${caseStudyId(projectIndex)}`}>{c.selectedWork.screenshots}</a>
+    <p>{cv.project.summary}</p>
+    <div class="cv-project-links">
+      <a class="cv-screenshots-link" href={`${homeHref(lang)}#${caseStudyId(projectIndex)}`}>
+        {cv.project.screenshotsLabel}
+      </a>
+      <a class="cv-project-repo" href={tpsStats.link}>
+        {tpsStats.link.replace('https://', '')}
+      </a>
     </div>
-    <a href={tpsStats.link}>{tpsStats.link.replace('https://', '')}</a>
   </section>
 
   <section class="cv-section cv-skills" id="skills">
-    <h2>{skills.title}</h2>
-    {skills.groups.map((group) => (
+    <h2>{cv.skillsTitle}</h2>
+    {cv.skillGroups.map((group) => (
       <p class="cv-skill-group">
         <strong>{group.title}:</strong> {group.skills.join(' · ')}
       </p>
     ))}
   </section>
 
-  <section class="cv-section">
-    <h2>{resume.educationTitle}</h2>
+  <section class="cv-section" id="education">
+    <h2>{cv.educationTitle}</h2>
     {studies.map((edu) => (
       <div class="cv-entry">
         <h3>{edu.degree}</h3>
@@ -208,19 +252,19 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     ))}
   </section>
 
-  <section class="cv-section">
-    <h2>{resume.certificationsTitle}</h2>
+  <section class="cv-section" id="certifications">
+    <h2>{cv.certificationsTitle}</h2>
     <ul>
-      {resume.certifications.map((cert) => (
+      {cv.certifications.map((cert) => (
         <li>{cert}</li>
       ))}
     </ul>
   </section>
 
   <section class="cv-section" id="languages">
-    <h2>{resume.languagesTitle}</h2>
+    <h2>{cv.languagesTitle}</h2>
     <ul>
-      {resume.languages.map((item) => (
+      {cv.languages.map((item) => (
         <li>
           <strong>{item.language}:</strong> {item.level}
         </li>
@@ -228,41 +272,52 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     </ul>
   </section>
 
-  <section class="cv-section">
-    <h2>{about.homeLab.title}</h2>
-    <p>{about.homeLab.intro}</p>
+  <section class="cv-section" id="home-lab">
+    <h2>{cv.homeLab.title}</h2>
+    <p>{cv.homeLab.intro}</p>
     <ul>
-      {about.homeLab.points.map((point) => (
+      {cv.homeLab.points.map((point) => (
         <li>{point}</li>
       ))}
     </ul>
   </section>
 
   <footer class="cv-foot">
-    <div class="cv-index">
-      <a href={`${homeHref(lang)}#contact`}>{c.hero.ctaContact}</a>
+    <div class="cv-foot-links">
+      <a href={`${homeHref(lang)}#contact`}>{labels.contact}</a>
       <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
-        LinkedIn <span class="visually-hidden">{c.ui.newTab}</span>
+        LinkedIn <span class="visually-hidden">{labels.newTab}</span>
       </a>
       <a href={cvPdfHref(lang)} download>
         {labels.download}
       </a>
     </div>
     <p>
-      {personal.fullName} · {labels.updated} · {siteHost}
+      {personal.fullName} · {labels.updatedPrefix} {updatedDate} · {siteHost}
     </p>
   </footer>
+
+  <a class="cv-top" href="#main-content" data-cv-top hidden>
+    {labels.backToTop}
+  </a>
+  <a class="cv-mobile-pdf" href={cvPdfHref(lang)} download aria-label={labels.download}>
+    {labels.pdfShort}
+  </a>
 </article>
 
 <script>
   import { initCvPrint } from '../scripts/cv-print';
   import { initCvCopy } from '../scripts/cv-copy';
+  import { initCvShare } from '../scripts/cv-share';
+  import { initCvTop } from '../scripts/cv-top';
   import { initStandaloneLanguageSwitch } from '../scripts/navigation';
   import { safeInit } from '../scripts/safe-init';
 
   safeInit(initStandaloneLanguageSwitch);
   safeInit(initCvPrint);
   safeInit(initCvCopy);
+  safeInit(initCvShare);
+  safeInit(initCvTop);
 </script>
 
 <style>
@@ -270,37 +325,42 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     /* 45–75 characters per line for on-screen reading; print stays full width. */
     max-width: 660px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem 4rem;
+    padding: 1.25rem 1.25rem 3rem;
     color: #1c1f23;
     background: #ffffff;
-    line-height: 1.6;
+    font-size: 0.97rem;
+    line-height: 1.55;
   }
   .cv-nav {
     display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d9dee3;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .cv-nav-top {
+    display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 1.25rem;
-    margin-bottom: 1.75rem;
-    border-bottom: 1px solid #d9dee3;
-    font-size: 0.9rem;
-    font-weight: 600;
+    gap: 0.15rem 0.75rem;
   }
   .cv-nav-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.15rem 0.85rem;
   }
   .cv-nav a,
-  .cv-generate,
-  .cv-copy {
+  .cv-tool {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
   }
-  .cv-generate {
+  .cv-tool {
     padding: 0;
     border: 0;
     background: none;
@@ -312,25 +372,10 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     text-decoration-color: color-mix(in srgb, currentColor, transparent 60%);
     text-underline-offset: 3px;
   }
-  .cv-generate:hover {
+  .cv-tool:hover {
     text-decoration-color: currentColor;
   }
-  .cv-copy {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-weight: 600;
-    color: #963d28;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor, transparent 60%);
-    text-underline-offset: 3px;
-  }
-  .cv-copy:hover {
-    text-decoration-color: currentColor;
-  }
-  .cv-copy:disabled {
+  .cv-tool:disabled {
     cursor: wait;
     opacity: 0.7;
   }
@@ -362,19 +407,21 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     margin-bottom: 0;
   }
   .cv-highlights li {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.2rem;
   }
   .cv-head {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.1rem;
   }
   .cv-head h1 {
-    font-size: 2rem;
-    margin: 0 0 0.25rem;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    margin: 0 0 0.5rem;
     color: #050d18;
   }
   .cv-role {
     font-weight: 600;
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.55rem;
   }
   .cv-doc .cv-contact {
     list-style: none;
@@ -382,11 +429,11 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
-    font-size: 0.92rem;
+    gap: 0.25rem 1rem;
+    font-size: 0.88rem;
   }
   .cv-section {
-    margin-top: 2rem;
+    margin-top: 1.55rem;
   }
   .cv-section h2 {
     break-after: avoid;
@@ -396,11 +443,11 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     color: #050d18;
     border-bottom: 2px solid #963d28;
     padding-bottom: 0.35rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.65rem;
   }
   .cv-job,
   .cv-entry {
-    margin-bottom: 1.35rem;
+    margin-bottom: 1rem;
     break-inside: avoid;
   }
   .cv-job h3,
@@ -409,19 +456,30 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     margin: 0;
     color: #050d18;
   }
+  .cv-project-block {
+    margin-top: 0.55rem;
+  }
+  .cv-project-block h4 {
+    font-size: 0.98rem;
+    margin: 0.3rem 0 0.1rem;
+    color: #232720;
+  }
+  .cv-project-block + .cv-project-block {
+    margin-top: 0.7rem;
+  }
   .cv-company {
     font-weight: 500;
     color: #4a5158;
   }
   .cv-period {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #4a5158;
-    margin: 0.15rem 0 0.5rem;
+    margin: 0.1rem 0 0.35rem;
     font-variant-numeric: tabular-nums;
   }
   .cv-context {
     font-weight: 600;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.3rem;
   }
   .cv-project {
     break-inside: avoid;
@@ -436,104 +494,179 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
+  .cv-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
+    margin-top: 0.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
   .cv-stack,
   .cv-skill-group {
-    font-size: 0.92rem;
-    margin: 0.6rem 0 0;
-  }
-  .cv-assignment {
-    margin-top: 0.75rem;
-    padding: 0.75rem 1rem;
-    background: #f6f3eb;
-    border-left: 3px solid #963d28;
-  }
-  .cv-assignment-title {
-    font-weight: 700;
-    margin-bottom: 0.35rem;
+    font-size: 0.89rem;
+    margin: 0.45rem 0 0;
   }
   .cv-doc ul {
-    margin: 0.35rem 0 0;
-    padding-left: 1.25rem;
+    margin: 0.15rem 0 0;
+    padding-left: 1.15rem;
   }
   .cv-doc ul li {
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.2rem;
   }
   .cv-foot {
-    margin-top: 2.5rem;
-    padding-top: 1rem;
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
     border-top: 1px solid #d9dee3;
-    font-size: 0.82rem;
-    color: #6b7278;
+    font-size: 0.78rem;
+    color: #5e6870;
+  }
+  .cv-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .cv-foot-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .cv-foot p {
+    margin: 0.1rem 0 0;
+  }
+  .cv-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .cv-index a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  .cv-doc :is(a, button):focus-visible {
+    outline: 2px solid #963d28;
+    outline-offset: 2px;
+  }
+  .cv-contact a {
+    overflow-wrap: anywhere;
+  }
+  .cv-top,
+  .cv-mobile-pdf {
+    position: fixed;
+    bottom: 1rem;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 4px;
+    font-family: var(--heading-font);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 2px 10px rgba(5, 13, 24, 0.16);
+    text-decoration: none;
+  }
+  .cv-top {
+    left: 1rem;
+    color: #ffffff;
+    background: #050d18;
+  }
+  .cv-top:hover {
+    color: #ffffff;
+    background: #232720;
+  }
+  .cv-top[hidden] {
+    display: none;
+  }
+  .cv-mobile-pdf {
+    right: 1rem;
+    display: none;
+    color: #ffffff;
+    background: #963d28;
+  }
+  .cv-mobile-pdf:hover {
+    color: #ffffff;
+    background: #732f1e;
   }
   @media screen {
     .cv-doc {
-      max-width: 700px;
       padding: 1.5rem 2rem 4rem;
       border-inline: 1px solid #cbc7b8;
     }
     .cv-doc .cv-section {
       padding-block: 0;
       overflow: visible;
-      scroll-margin-top: 1.5rem;
+      scroll-margin-top: 1.25rem;
     }
     .cv-nav {
-      gap: 0.25rem 0.75rem;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 0.1rem;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
     }
     .cv-nav-actions {
-      gap: 0.25rem 1rem;
+      gap: 0.1rem 0.85rem;
     }
-    .cv-nav [download] {
+    .cv-nav .cv-download {
       background: #963d28;
-      color: white;
+      color: #ffffff;
       padding-inline: 0.75rem;
       border-radius: 4px;
       text-decoration: none;
     }
-    .cv-nav [download]:hover {
+    .cv-nav .cv-download:hover {
       background: #732f1e;
-    }
-    .cv-index {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-    .cv-index a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    .cv-contact a {
-      overflow-wrap: anywhere;
-    }
-    .cv-head h1 {
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      letter-spacing: -0.055em;
-      line-height: 1.05;
-      margin-bottom: 1rem;
+      color: #ffffff;
     }
     .cv-section h2 {
       text-transform: none;
       letter-spacing: -0.02em;
-      font-size: 1.5rem;
+      font-size: 1.42rem;
       border-bottom-width: 1px;
-      padding-bottom: 0.6rem;
+      padding-bottom: 0.45rem;
+    }
+  }
+  @media screen and (min-width: 900px) {
+    .cv-doc {
+      max-width: 760px;
+      padding: 1.5rem 2.25rem 4rem;
+    }
+    .cv-index {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin: 0 -2.25rem 1rem;
+      padding: 0.35rem 2.25rem;
+      background: #ffffff;
+      border-bottom: 1px solid #e4e0d5;
+      box-shadow: 0 2px 8px rgba(5, 13, 24, 0.05);
+      gap: 0 0.8rem;
+    }
+    .cv-index a {
+      min-height: 30px;
+    }
+    .cv-doc .cv-section {
+      scroll-margin-top: 3.75rem;
     }
   }
   @media screen and (max-width: 575px) {
     .cv-doc {
-      padding: 0.75rem 1.25rem 3rem;
+      padding: 0.75rem 1rem 4.75rem;
       border: 0;
+      font-size: 0.95rem;
     }
     .cv-nav-actions {
-      gap: 0 0.75rem;
+      gap: 0 0.7rem;
     }
     .cv-nav a,
-    .cv-nav button {
-      min-height: 44px;
+    .cv-tool {
+      min-height: 40px;
     }
     .cv-nav .cv-lang-option {
       justify-content: center;
@@ -541,20 +674,34 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     }
     .cv-nav,
     .cv-nav-actions {
-      font-size: 0.875rem;
+      font-size: 0.82rem;
     }
     .cv-head {
       margin-bottom: 0.75rem;
     }
     .cv-doc .cv-section {
-      margin-top: 1.5rem;
+      margin-top: 1.35rem;
+    }
+    .cv-mobile-pdf {
+      display: inline-flex;
+    }
+    .cv-top {
+      font-size: 0.75rem;
+      padding: 0.5rem 0.65rem;
     }
   }
   @media print {
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
     .cv-index,
     .cv-nav,
-    .cv-foot {
-      display: none;
+    .cv-foot,
+    .cv-top,
+    .cv-mobile-pdf,
+    [data-cv-status] {
+      display: none !important;
     }
     /* Sizes are in `em` so the whole sheet follows one body size. */
     .cv-doc {
@@ -601,6 +748,14 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
       font-size: 1.08em;
       break-after: avoid;
     }
+    .cv-project-block {
+      margin-top: 0.35em;
+    }
+    .cv-project-block h4 {
+      font-size: 1.02em;
+      margin: 0.25em 0 0.05em;
+      break-after: avoid;
+    }
     .cv-doc .cv-period {
       margin: 0.1em 0 0.25em;
       font-size: 0.95em;
@@ -610,28 +765,21 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
       margin: 0.35em 0 0;
       font-size: 1em;
     }
-    /* Keep the project with experience and give the skills lists room on page two. */
-    .cv-skills {
+    /* Keep page one on experience and start the second page with project/skills. */
+    .cv-project {
       break-before: page;
+    }
+    .cv-project-links {
+      font-size: 0.95em;
+    }
+    .cv-screenshots-link {
+      display: none;
+    }
+    .cv-skills {
       break-inside: avoid;
-    }
-    .cv-skills,
-    .cv-skills ~ .cv-section {
-      line-height: 1.45;
-    }
-    .cv-skills ~ .cv-section {
-      margin-top: 1.45em;
     }
     .cv-skills .cv-skill-group + .cv-skill-group {
-      margin-top: 0.65em;
-    }
-    .cv-doc .cv-assignment {
-      margin-top: 0.5em;
-      padding: 0.4em 0.75em;
-      break-inside: avoid;
-    }
-    .cv-doc .cv-assignment-title {
-      margin-bottom: 0.15em;
+      margin-top: 0.55em;
     }
     .cv-doc ul {
       margin-top: 0.15em;
@@ -639,7 +787,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     .cv-doc ul li {
       margin-bottom: 0.1em;
     }
-    /* French runs about 20% longer: a smaller body keeps the sheet at two pages. */
+    /* French runs slightly longer: a smaller body keeps the sheet at two pages. */
     :root:lang(fr) .cv-doc {
       font-size: 9.2pt;
       line-height: 1.28;

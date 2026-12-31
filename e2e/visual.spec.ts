@@ -224,7 +224,7 @@ for (const width of [320, 1199, 1200, 1201]) {
   }
 }
 
-for (const path of ['/', '/es/', '/cv/', '/cv/es/']) {
+for (const path of ['/', '/es/', '/cv/', '/cv/es/', '/cv/fr/']) {
   test(`print reference ${path}`, async ({ page }, info) => {
     await page.setViewportSize(viewports[2]);
     await page.goto(withBase(path, '/'));

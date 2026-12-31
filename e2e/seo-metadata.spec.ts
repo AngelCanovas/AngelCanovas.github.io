@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { JSDOM } from 'jsdom';
 import { personal } from '../src/data/site';
-import { getContent, getSiteMeta, type Lang } from '../src/lib/i18n';
+import { getContent, getCvContent, getSiteMeta, type Lang } from '../src/lib/i18n';
 import { withBase } from '../src/lib/base-path';
 
 const siteUrl = 'https://angelcanovas.github.io';
@@ -61,9 +61,8 @@ const routes = [
   {
     path: '/cv/',
     lang: 'en',
-    title: 'Angel Cánovas Mula — Full-Stack Java Engineer (Online CV)',
-    description:
-      'CV of Angel Cánovas Mula, Full-Stack Java Engineer: Spring Boot, Angular and secure development. 5+ years at Capgemini. Open to remote (EU) or hybrid (Spain).',
+    title: getCvContent('en').meta.title,
+    description: getCvContent('en').meta.description,
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -74,9 +73,8 @@ const routes = [
   {
     path: '/cv/es/',
     lang: 'es',
-    title: 'Angel Cánovas Mula — Ingeniero Full-Stack Java (CV online)',
-    description:
-      'CV de Angel Cánovas Mula, ingeniero Full-Stack Java: Spring Boot, Angular y desarrollo seguro. Más de 5 años en Capgemini. Remoto (UE) o híbrido (España).',
+    title: getCvContent('es').meta.title,
+    description: getCvContent('es').meta.description,
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -87,9 +85,8 @@ const routes = [
   {
     path: '/cv/fr/',
     lang: 'fr',
-    title: 'Angel Cánovas Mula — Ingénieur Full-Stack Java (CV en ligne)',
-    description:
-      "CV d'Angel Cánovas Mula, ingénieur Full-Stack Java : Spring Boot, Angular et développement sécurisé. Plus de 5 ans chez Capgemini. Télétravail (UE) ou hybride (Espagne).",
+    title: getCvContent('fr').meta.title,
+    description: getCvContent('fr').meta.description,
     alternateEn: '/cv/',
     alternateEs: '/cv/es/',
     alternateFr: '/cv/fr/',
@@ -198,7 +195,13 @@ for (const route of routes) {
         expect(person['@id']).toBe(`${siteUrl}/#person`);
         expect(person.url).toBe(`${siteUrl}/`);
         expect(person.name).toBe(personal.fullName);
-        expect(person.jobTitle).toBe(getContent(route.lang).about.role);
+        if (route.path.startsWith('/cv/')) {
+          expect(person.jobTitle).toBe(getCvContent(route.lang).role);
+          expect(person.description).toBe(getCvContent(route.lang).summary.join(' '));
+        } else {
+          expect(person.jobTitle).toBe(getContent(route.lang).about.role);
+          expect(person.description).toBe(getContent(route.lang).about.summary);
+        }
         expect(person.image).toMatch(/\/_astro\/my-profile-img\.[^/]+\.webp$/);
       }
 

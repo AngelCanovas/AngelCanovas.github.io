@@ -15,6 +15,11 @@ const CV_TEXT: Record<Lang, string> = {
   es: '/cv/angel-canovas-cv-es.txt',
   fr: '/cv/angel-canovas-cv-fr.txt',
 };
+const CV_MARKDOWN: Record<Lang, string> = {
+  en: '/cv/angel-canovas-cv-en.md',
+  es: '/cv/angel-canovas-cv-es.md',
+  fr: '/cv/angel-canovas-cv-fr.md',
+};
 const LOCALE: Record<Lang, string> = { en: 'en-US', es: 'es-ES', fr: 'fr-FR' };
 
 export function homeHref(lang: Lang): string {
@@ -29,9 +34,14 @@ export function cvPdfHref(lang: Lang): string {
   return withBase(CV_PDF[lang]);
 }
 
-/** Plain-text CV for ATS forms and copy/paste; generated from the same content. */
+/** Plain-text CV for ATS forms and copy/paste; generated from the CV content. */
 export function cvTextHref(lang: Lang): string {
   return withBase(CV_TEXT[lang]);
+}
+
+/** Markdown CV for clipboard copy and agent-friendly consumption. */
+export function cvMarkdownHref(lang: Lang): string {
+  return withBase(CV_MARKDOWN[lang]);
 }
 
 export function localeTag(lang: Lang): string {

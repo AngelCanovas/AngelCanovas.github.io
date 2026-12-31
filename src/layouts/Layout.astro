@@ -11,7 +11,7 @@ import profileImage from '../assets/my-profile-img.webp';
 import { getContentLastModified } from '../lib/content-date';
 import { personal } from '../data/site';
 import { getContent, getSiteMeta, type Lang } from '../lib/i18n';
-import { buildProfilePageSchema } from '../lib/structured-data';
+import { buildCvProfilePageSchema, buildProfilePageSchema } from '../lib/structured-data';
 import { safeJson } from '../lib/security';
 import { absoluteUrl } from '../lib/site-url';
 
@@ -52,7 +52,7 @@ const isCv = canonicalPath.startsWith('/cv');
 const preloadFonts = [raleway700, robotoVariable];
 
 const schema = Astro.props.profile
-  ? buildProfilePageSchema({
+  ? (isCv ? buildCvProfilePageSchema : buildProfilePageSchema)({
       lang,
       url: canonicalURL,
       personUrl: absoluteUrl('/'),

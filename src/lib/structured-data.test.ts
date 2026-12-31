@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import { cvContent } from '../data/cv';
 import { content, personal } from '../data/site';
 import {
+  buildCvPersonSchema,
+  buildCvProfilePageSchema,
   buildPersonSchema,
   buildProfilePageSchema,
   buildWebSiteSchema,
@@ -23,9 +26,10 @@ describe('buildPersonSchema', () => {
   });
 
   it('links the public professional profiles', () => {
-    expect(base.sameAs).toHaveLength(2);
+    expect(base.sameAs).toHaveLength(3);
     expect(base.sameAs.some((url) => new URL(url).hostname === 'github.com')).toBe(true);
     expect(base.sameAs.some((url) => new URL(url).hostname === 'www.linkedin.com')).toBe(true);
+    expect(base.sameAs).toContain(personal.x);
   });
 
   it('localizes the job title', () => {
@@ -147,6 +151,51 @@ describe('buildProfilePageSchema', () => {
     expect(schema).not.toHaveProperty('dateModified');
     expect(JSON.stringify(schema)).not.toContain(personal.email);
     expect(JSON.stringify(schema)).not.toContain('birthDate');
+  });
+});
+
+describe('CV schema builders', () => {
+  it.each(['en', 'es', 'fr'] as const)(
+    'builds the Person schema from the CV source of truth (%s)',
+    (lang) => {
+      const schema = buildCvPersonSchema({
+        lang,
+        url: 'https://angelcanovas.github.io/',
+        image: 'https://angelcanovas.github.io/profile.webp',
+      });
+      const cv = cvContent[lang];
+      expect(schema['@type']).toBe('Person');
+      expect(schema.jobTitle).toBe(cv.role);
+      expect(schema.description).toBe(cv.summary.join(' '));
+      expect(schema.hasOccupation.name).toBe(cv.role);
+      expect(schema.knowsLanguage).toHaveLength(cv.languages.length);
+      expect(schema.knowsLanguage.find((entry) => entry.alternateName === 'fr')?.description).toBe(
+        'B2',
+      );
+      expect(schema.hasCredential).toHaveLength(cv.certifications.length);
+      expect(schema.sameAs).toContain(personal.x);
+      expect(schema.knowsAbout.length).toBeLessThanOrEqual(14);
+      expect(schema.worksFor?.name).toBe('Capgemini');
+    },
+  );
+
+  it('wraps the CV Person schema in a ProfilePage without leaking context or email', () => {
+    const url = 'https://angelcanovas.github.io/cv/';
+    const schema = buildCvProfilePageSchema({
+      lang: 'en',
+      url,
+      personUrl: 'https://angelcanovas.github.io/',
+      image: 'https://angelcanovas.github.io/profile.webp',
+      dateModified: '2026-12-31',
+    });
+    expect(schema['@type']).toBe('ProfilePage');
+    expect(schema['@id']).toBe(`${url}#profile`);
+    expect(schema.dateModified).toBe('2026-12-31');
+    expect(schema.mainEntity['@type']).toBe('Person');
+    expect(Object.hasOwn(schema.mainEntity, '@context')).toBe(false);
+    expect(schema.mainEntity.jobTitle).toBe(cvContent.en.role);
+    expect(schema.mainEntity.description).toBe(cvContent.en.summary.join(' '));
+    expect(JSON.stringify(schema)).not.toContain(personal.email);
   });
 });
 
