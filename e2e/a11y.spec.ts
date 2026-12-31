@@ -179,10 +179,12 @@ test.describe('progress control keyboard focus', () => {
             await page.locator('[data-style-toggle]').click();
           }
           await expect(page.locator('html')).toHaveAttribute('data-style', style);
-          await page.evaluate(() => {
-            const hero = document.querySelector('#hero')!;
-            window.scrollTo(0, hero.getBoundingClientRect().bottom + window.scrollY + 100);
-          });
+          // A real scroll gesture takes precedence over style-change scroll restoration.
+          const distance = await page
+            .locator('#hero')
+            .evaluate((hero) => hero.getBoundingClientRect().bottom + 100);
+          await page.mouse.move(720, 450);
+          await page.mouse.wheel(0, distance);
           await expect(page.locator('[data-style-progress-backdrop]')).toHaveAttribute(
             'data-hero-visible',
             'false',

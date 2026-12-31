@@ -3,7 +3,7 @@ import { personal, tpsStats } from '../data/site';
 import PeriodRange from './PeriodRange.astro';
 import { getContent, type Lang } from '../lib/i18n';
 import { splitPeriod } from '../lib/format';
-import { cvPageHref, cvPdfHref, cvTextHref, homeHref } from '../lib/routes';
+import { caseStudyId, cvPageHref, cvPdfHref, cvTextHref, homeHref } from '../lib/routes';
 import { emailParts, obfuscateEmail } from '../lib/security';
 import { siteHost } from '../lib/site-url';
 
@@ -13,6 +13,7 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const c = getContent(lang);
 const { about, resume, skills } = c;
+const projectIndex = c.portfolio.projects.findIndex((project) => project.link === tpsStats.link);
 const { user: emailUser, domain: emailDomain } = emailParts();
 const emailHtml = obfuscateEmail();
 
@@ -32,16 +33,16 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
 ---
 
 <article class="cv-doc" itemscope itemtype="https://schema.org/Person">
-  <nav class="cv-nav">
-    <a href={homeHref(lang)} class="cv-back">
+  <nav class="cv-nav" aria-label={resume.onlineCv}>
+    <a href={`${homeHref(lang)}#resume`} class="cv-back">
       {labels.back}
     </a>
     <span class="cv-nav-actions">
       <a href={cvPdfHref(lang)} download>
         {labels.download}
       </a>
-      <button type="button" class="cv-generate" data-print-cv>
-        {labels.generate}
+      <button type="button" class="cv-generate" data-print-cv title={labels.generate}>
+        {labels.printShort}
       </button>
       <button
         type="button"
@@ -107,6 +108,14 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     </ul>
   </header>
 
+  <nav class="cv-index" aria-label={labels.contents}>
+    <a href="#highlights">{labels.highlightsTitle}</a>
+    <a href="#experience">{c.nav.resume}</a>
+    <a href="#project">{tpsStats.title}</a>
+    <a href="#skills">{skills.title}</a>
+    <a href="#languages">{resume.languagesTitle}</a>
+  </nav>
+
   <section class="cv-section">
     <h2>{labels.summary}</h2>
     <p>{about.summary}</p>
@@ -114,7 +123,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     <p>{about.languages}</p>
   </section>
 
-  <section class="cv-section cv-highlights">
+  <section class="cv-section cv-highlights" id="highlights">
     <h2>{labels.highlightsTitle}</h2>
     <ul>
       {labels.highlights.map((highlight) => (
@@ -123,7 +132,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     </ul>
   </section>
 
-  <section class="cv-section">
+  <section class="cv-section" id="experience">
     <h2>{resume.experienceTitle}</h2>
     {jobs.map((job) => (
       <div class="cv-job">
@@ -161,14 +170,17 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     ))}
   </section>
 
-  <section class="cv-section cv-project">
+  <section class="cv-section cv-project" id="project">
     <h2>{labels.projectTitle}</h2>
     <h3>{tpsStats.title} · OpenCode Desktop</h3>
     <p>{labels.projectSummary}</p>
+    <div class="cv-index">
+      <a href={`${homeHref(lang)}#${caseStudyId(projectIndex)}`}>{c.selectedWork.screenshots}</a>
+    </div>
     <a href={tpsStats.link}>{tpsStats.link.replace('https://', '')}</a>
   </section>
 
-  <section class="cv-section cv-skills">
+  <section class="cv-section cv-skills" id="skills">
     <h2>{skills.title}</h2>
     {skills.groups.map((group) => (
       <p class="cv-skill-group">
@@ -205,7 +217,7 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     </ul>
   </section>
 
-  <section class="cv-section">
+  <section class="cv-section" id="languages">
     <h2>{resume.languagesTitle}</h2>
     <ul>
       {resume.languages.map((item) => (
@@ -227,6 +239,15 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
   </section>
 
   <footer class="cv-foot">
+    <div class="cv-index">
+      <a href={`${homeHref(lang)}#contact`}>{c.hero.ctaContact}</a>
+      <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn <span class="visually-hidden">{c.ui.newTab}</span>
+      </a>
+      <a href={cvPdfHref(lang)} download>
+        {labels.download}
+      </a>
+    </div>
     <p>
       {personal.fullName} · {labels.updated} · {siteHost}
     </p>
@@ -444,16 +465,49 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
     font-size: 0.82rem;
     color: #6b7278;
   }
-  @media (max-width: 575px) {
-    .cv-doc {
-      padding: 1.5rem 1rem 3rem;
-    }
-  }
   @media screen {
     .cv-doc {
       max-width: 700px;
-      padding: 3rem 2rem 4rem;
+      padding: 1.5rem 2rem 4rem;
       border-inline: 1px solid #cbc7b8;
+    }
+    .cv-doc .cv-section {
+      padding-block: 0;
+      overflow: visible;
+      scroll-margin-top: 1.5rem;
+    }
+    .cv-nav {
+      gap: 0.25rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .cv-nav-actions {
+      gap: 0.25rem 1rem;
+    }
+    .cv-nav [download] {
+      background: #963d28;
+      color: white;
+      padding-inline: 0.75rem;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .cv-nav [download]:hover {
+      background: #732f1e;
+    }
+    .cv-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .cv-index a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .cv-contact a {
+      overflow-wrap: anywhere;
     }
     .cv-head h1 {
       font-size: clamp(2.3rem, 5vw, 3.6rem);
@@ -471,11 +525,33 @@ const studies = resume.education.map((edu) => ({ ...edu, period: splitPeriod(edu
   }
   @media screen and (max-width: 575px) {
     .cv-doc {
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 0.75rem 1.25rem 3rem;
       border: 0;
+    }
+    .cv-nav-actions {
+      gap: 0 0.75rem;
+    }
+    .cv-nav a,
+    .cv-nav button {
+      min-height: 44px;
+    }
+    .cv-nav .cv-lang-option {
+      justify-content: center;
+      min-width: 40px;
+    }
+    .cv-nav,
+    .cv-nav-actions {
+      font-size: 0.875rem;
+    }
+    .cv-head {
+      margin-bottom: 0.75rem;
+    }
+    .cv-doc .cv-section {
+      margin-top: 1.5rem;
     }
   }
   @media print {
+    .cv-index,
     .cv-nav,
     .cv-foot {
       display: none;

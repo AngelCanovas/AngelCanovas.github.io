@@ -68,6 +68,15 @@ describe('scroll reveal lifecycle', () => {
     expect(schedule).not.toHaveBeenCalled();
   });
 
+  it('ignores pending intersections after a language change', () => {
+    const { element } = setup(1200);
+    const cleanup = initScrollReveal();
+    cleanup?.();
+    notify([{ target: element, isIntersecting: true }]);
+    expect(disconnect).toHaveBeenCalledTimes(1);
+    expect(element.classList.contains('aos-animate')).toBe(false);
+  });
+
   it('still reveals a section skipped by a fast scroll', () => {
     const { element, rect } = setup(1200);
     initScrollReveal();

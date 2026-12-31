@@ -6,3 +6,14 @@ export function safeInit(init: () => void): void {
     console.error('[init]', error);
   }
 }
+
+/** Astro runs bundled scripts once, but each language has its own DOM. */
+export function onPage(init: () => void | (() => void)): void {
+  const mount = () =>
+    safeInit(() => {
+      const cleanup = init();
+      if (cleanup) document.addEventListener('astro:before-swap', cleanup, { once: true });
+    });
+  mount();
+  document.addEventListener('astro:after-swap', mount);
+}

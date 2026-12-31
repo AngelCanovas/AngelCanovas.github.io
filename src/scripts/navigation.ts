@@ -118,10 +118,11 @@ export function initScrollRestore(): void {
   );
 }
 
-/** Standalone language links (e.g. the online CV) only store the preference. */
+/** Keep the standalone CV section without touching portfolio scroll state. */
 export function initStandaloneLanguageSwitch(): void {
-  document.querySelectorAll<HTMLElement>('[data-set-standalone-lang]').forEach((element) => {
+  document.querySelectorAll<HTMLAnchorElement>('[data-set-standalone-lang]').forEach((element) => {
     element.addEventListener('click', () => {
+      element.hash = location.hash;
       const value = element.dataset.setStandaloneLang;
       if (value) setLanguagePreference(value);
     });

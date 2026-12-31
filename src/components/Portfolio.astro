@@ -1,6 +1,10 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
+import demo from '../assets/tps-stats.webp';
+import speed from '../assets/tps-speed.webp';
+import panel from '../assets/tps-panel.webp';
+import { tpsStats } from '../data/site';
 import type { IconName } from '../lib/icons';
 import { getContent, type Lang } from '../lib/i18n';
 import { caseStudyId } from '../lib/routes';
@@ -12,6 +16,23 @@ const { lang = 'en' } = Astro.props;
 const content = getContent(lang);
 const t = content.portfolio;
 const ui = content.ui;
+const work = content.selectedWork;
+const screenshots = [
+  { image: speed, title: work.speedTitle, caption: work.speedCaption, alt: work.speedAlt },
+  { image: panel, title: work.panelTitle, caption: work.panelCaption, alt: work.panelAlt },
+];
+
+// Keep published #project-N fragments stable when grouping work for display.
+const projects = t.projects.map((project, index) => ({ project, id: caseStudyId(index) }));
+const groups = [
+  { title: t.professional, items: projects.filter(({ project }) => !project.personal) },
+  {
+    title: t.personal,
+    items: projects
+      .filter(({ project }) => project.personal)
+      .sort((a, b) => Number(b.project.featured) - Number(a.project.featured)),
+  },
+];
 
 const categoryIcons: Record<string, IconName> = {
   app: 'window-stack',
@@ -34,90 +55,143 @@ const categoryIcons: Record<string, IconName> = {
           {cat.label}
         </button>
       ))}
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">
+        {t.personal}
+      </button>
     </div>
 
     <p class="visually-hidden" role="status" data-portfolio-status></p>
 
-    <div class="row gy-4 portfolio-grid">
-      {t.projects.map((project, index) => (
-        <div
-          id={caseStudyId(index)}
-          class="col-lg-4 col-md-6 portfolio-item"
-          data-category={project.category}
-        >
-          <article
-            class:list={[
-              'portfolio-card card h-100 p-4 d-flex flex-column',
-              project.featured && 'is-featured',
-              project.link && 'has-link',
-            ]}
-          >
-            <div class="portfolio-card-top d-flex align-items-start justify-content-between mb-3">
-              <div class="portfolio-icon">
-                <Icon name={categoryIcons[project.category] ?? 'folder'} />
-              </div>
-              {project.featured && <span class="portfolio-featured">{t.featuredLabel}</span>}
-            </div>
-            <span class="portfolio-category mb-2">
-              {t.categoryLabels[project.category] ?? project.category}
-            </span>
-            <h3 class="portfolio-card-title mb-2">{project.title}</h3>
-            <p class="portfolio-desc">{project.description}</p>
-            <div class="portfolio-tags d-flex flex-wrap gap-2 mt-3">
-              {project.tags.map((tag) => (
-                <span class="chip">{tag}</span>
-              ))}
-            </div>
-            <div class="portfolio-actions mt-auto pt-3">
-              {project.caseStudy && (
-                <details class="portfolio-case">
-                  <summary aria-label={`${t.caseStudyLabel}: ${project.title}`}>
-                    {t.caseStudyLabel}
-                  </summary>
-                  <dl class="portfolio-case-body mb-0">
-                    <dt>{t.caseStudyProblem}</dt>
-                    <dd>{project.caseStudy.problem}</dd>
-                    <dt>{t.caseStudyApproach}</dt>
-                    <dd>{project.caseStudy.approach}</dd>
-                    <dt>{t.caseStudyImpact}</dt>
-                    <dd>{project.caseStudy.impact}</dd>
-                  </dl>
-                </details>
-              )}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="portfolio-external"
-                >
-                  {t.viewProject}
-                  <Icon name="box-arrow-up-right" />
-                  <span class="visually-hidden">
-                    {project.title} {ui.newTab}
+    {groups.map(({ title, items }) => (
+      <div class="project-group">
+        <h3>{title}</h3>
+        <div class="portfolio-grid">
+          {items.map(({ project, id }) => (
+            <div
+              id={id}
+              class:list={['portfolio-item', project.link === tpsStats.link && 'open-source']}
+              data-category={project.personal ? `${project.category} personal` : project.category}
+            >
+              <article
+                class:list={[
+                  'portfolio-card card h-100 p-4 d-flex flex-column',
+                  project.featured && 'is-featured',
+                  project.link && 'has-link',
+                ]}
+              >
+                <div class="portfolio-card-top d-flex align-items-center gap-2 mb-3">
+                  <Icon name={categoryIcons[project.category] ?? 'folder'} />
+                  <span class="portfolio-category">
+                    {t.categoryLabels[project.category] ?? project.category}
                   </span>
-                </a>
-              )}
+                  {project.featured && <span class="portfolio-featured">{t.featuredLabel}</span>}
+                </div>
+                <h4 class="portfolio-card-title mb-2">{project.title}</h4>
+                <p class="portfolio-desc">{project.description}</p>
+                {project.link === tpsStats.link && (
+                  <div class="project-demo">
+                    {screenshots.map(({ image, title, caption, alt }) => (
+                      <figure>
+                        <figcaption>
+                          <strong>{title}</strong>
+                          {caption}
+                        </figcaption>
+                        <a href={image.src} target="_blank" rel="noopener noreferrer">
+                          <img
+                            src={image.src}
+                            width={image.width}
+                            height={image.height}
+                            alt={alt}
+                            loading="lazy"
+                          />
+                          <span class="visually-hidden">
+                            {work.zoom} {ui.newTab}
+                          </span>
+                        </a>
+                      </figure>
+                    ))}
+                    <p>{work.demoNote}</p>
+                  </div>
+                )}
+                <div class="portfolio-tags d-flex flex-wrap gap-2 mt-3">
+                  {project.tags.map((tag) => (
+                    <span class="chip">{tag}</span>
+                  ))}
+                </div>
+                <div class="portfolio-actions mt-auto pt-3">
+                  {project.caseStudy && (
+                    <details class="portfolio-case">
+                      <summary aria-label={`${t.caseStudyLabel}: ${project.title}`}>
+                        {t.caseStudyLabel}
+                      </summary>
+                      <dl class="portfolio-case-body mb-0">
+                        <dt>{t.caseStudyProblem}</dt>
+                        <dd>{project.caseStudy.problem}</dd>
+                        <dt>{t.caseStudyApproach}</dt>
+                        <dd>{project.caseStudy.approach}</dd>
+                        <dt>{t.caseStudyImpact}</dt>
+                        <dd>{project.caseStudy.impact}</dd>
+                      </dl>
+                      {project.link === tpsStats.link && (
+                        <img
+                          src={demo.src}
+                          width={demo.width}
+                          height={demo.height}
+                          alt={work.demoAlt}
+                          loading="lazy"
+                        />
+                      )}
+                      {project.personal && project.category === 'infra' && (
+                        <ul>
+                          {content.about.homeLab.points.map((point) => (
+                            <li>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </details>
+                  )}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="portfolio-external"
+                    >
+                      {project.link === tpsStats.link
+                        ? content.selectedWork.demoLink
+                        : t.viewProject}
+                      <Icon name="box-arrow-up-right" />
+                      <span class="visually-hidden">
+                        {project.title} {ui.newTab}
+                      </span>
+                    </a>
+                  )}
+                </div>
+              </article>
             </div>
-          </article>
+          ))}
         </div>
-      ))}
-      <p class="portfolio-empty" data-portfolio-empty hidden>
-        {t.empty}
-      </p>
-    </div>
+      </div>
+    ))}
+    <p class="portfolio-empty" data-portfolio-empty hidden>
+      {t.empty}
+    </p>
   </div>
 </section>
 
 <script>
   import { initCaseStudyLinks, initPortfolioFilter } from '../scripts/portfolio-filter';
-  import { safeInit } from '../scripts/safe-init';
+  import { onPage } from '../scripts/safe-init';
 
-  const root = document.querySelector<HTMLElement>('[data-portfolio]');
-  safeInit(() => {
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-portfolio]');
     if (!root) return;
-    initPortfolioFilter(root);
-    initCaseStudyLinks(root);
+    const removeFilters = initPortfolioFilter(root);
+    const removeLinks = initCaseStudyLinks(root);
+    return () => {
+      removeFilters();
+      removeLinks();
+    };
   });
 </script>
 
@@ -129,6 +203,11 @@ const categoryIcons: Record<string, IconName> = {
     gap: 0.5rem;
     margin: 0 auto 2rem;
     padding: 0;
+  }
+  @media (scripting: none) {
+    .portfolio-filters {
+      display: none;
+    }
   }
   .filter-btn {
     display: inline-flex;
@@ -162,6 +241,65 @@ const categoryIcons: Record<string, IconName> = {
     box-shadow: 0 6px 16px color-mix(in srgb, var(--accent-fill), transparent 65%);
   }
 
+  .project-group:not(:has(.portfolio-item:not(.is-hidden))) {
+    display: none;
+  }
+  .project-group + .project-group {
+    margin-top: 2rem;
+  }
+  .project-group h3 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .portfolio-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .open-source {
+    grid-column: 1 / -1;
+  }
+  .open-source img {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+  }
+  .project-demo {
+    display: grid;
+    gap: 1rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .project-demo figure {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .project-demo strong {
+    display: block;
+    color: var(--heading-color);
+    margin-bottom: 0.25rem;
+  }
+  .project-demo a {
+    display: block;
+    cursor: zoom-in;
+    align-self: start;
+  }
+  .project-demo p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  @media (min-width: 768px) {
+    .project-demo {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    }
+    .project-demo figure {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
   .portfolio-item {
     scroll-margin-top: 72px;
   }
@@ -218,18 +356,12 @@ const categoryIcons: Record<string, IconName> = {
   .portfolio-card.is-featured {
     border-color: color-mix(in srgb, var(--accent-color), transparent 75%);
   }
-  .portfolio-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--accent-color), transparent 90%);
-    color: var(--accent-color);
-    font-size: 1.5rem;
+  .portfolio-card-top {
+    color: var(--accent-ink);
+    flex-wrap: wrap;
   }
   .portfolio-featured {
+    margin-left: auto;
     font-size: 0.65rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -247,6 +379,7 @@ const categoryIcons: Record<string, IconName> = {
     color: var(--accent-ink);
   }
   .portfolio-card-title {
+    overflow-wrap: anywhere;
     font-size: 1.1rem;
     font-weight: 700;
     color: var(--heading-color);
@@ -266,10 +399,11 @@ const categoryIcons: Record<string, IconName> = {
     border-top: 1px dashed color-mix(in srgb, var(--default-color), transparent 85%);
   }
   .portfolio-case {
-    font-size: 0.85rem;
+    font-size: 1rem;
+    max-width: 70ch;
   }
   .portfolio-case > summary {
-    padding-block: 0.35rem;
+    padding-block: 0.625rem;
     cursor: pointer;
     font-weight: 600;
     color: var(--accent-ink);
@@ -298,7 +432,7 @@ const categoryIcons: Record<string, IconName> = {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 32px;
+    min-height: 44px;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--accent-ink);

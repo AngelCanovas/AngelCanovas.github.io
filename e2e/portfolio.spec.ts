@@ -1,5 +1,51 @@
 import { expect, test } from '@playwright/test';
 
+test('all navigation and the CV fit short laptops and the open phone drawer', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of ['/', '/es/', '/fr/']) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [1366, 650],
+      [1280, 600],
+      [1200, 540],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width, height });
+      if (width < 1200) await page.locator('.header-toggle').click();
+      const header = page.locator('#header');
+      await expect(header.locator('a[href="#contact"]')).toBeInViewport({ ratio: 1 });
+      await expect(header.locator('.sidebar-cv')).toBeInViewport({ ratio: 1 });
+      expect(
+        await header.evaluate((el) => [
+          el.scrollHeight - el.clientHeight,
+          el.scrollWidth - el.clientWidth,
+          el.scrollTop,
+        ]),
+      ).toEqual([0, 0, 0]);
+    }
+  }
+});
+
+test('switching languages keeps navigation, filters and case studies live', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await page.goto('/es/');
+  for (const locale of ['fr', 'en', 'es']) {
+    await page.locator(`[data-set-lang="${locale}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    const link = page.locator('#navmenu a[href="#portfolio"]');
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'true');
+    await page.locator('[data-filter="security"]').click();
+    await expect(page.locator('.portfolio-item:visible')).toHaveCount(1);
+    await page.locator('.selected-link[href="#project-7"]').click();
+    await expect(page.locator('#project-7 details')).toHaveAttribute('open', '');
+    await page.locator('#scroll-top').click();
+    await expect(page.locator('#hero')).toBeInViewport();
+  }
+});
+
 test('portfolio filter shows only the selected category and updates ARIA state', async ({
   page,
 }) => {
@@ -31,7 +77,7 @@ test('portfolio filter shows only the selected category and updates ARIA state',
 test('selected work links open the matching case study, even behind a filter', async ({ page }) => {
   await page.goto('/');
   await page.locator('.filter-btn[data-filter="web"]').click();
-  const link = page.locator('.selected-link').nth(1);
+  const link = page.locator('.selected-link[href="#project-4"]');
   const target = (await link.getAttribute('href')) ?? '';
   const card = page.locator(target);
   await expect(card).toBeHidden();
@@ -39,7 +85,7 @@ test('selected work links open the matching case study, even behind a filter', a
   await link.click();
   await expect(card).toBeInViewport();
   await expect(card.locator('details')).toHaveAttribute('open', '');
-  await expect(card.locator('h3')).toHaveText('Security Audit Remediation');
+  await expect(card.getByRole('heading')).toHaveText('Security Audit Remediation');
 
   await page.goto(`/es/${target}`);
   await expect(page.locator(target)).toBeInViewport();
@@ -100,14 +146,65 @@ test('TPS Stats links to the published repository across the portfolio and CV', 
   const repository = 'https://github.com/AngelCanovas/opencode-tps-stats';
   for (const locale of ['', 'es/', 'fr/']) {
     await page.goto(`/${locale}`);
-    const demo = page.locator('#selected-work .open-source');
-    await expect(demo.getByRole('link')).toHaveAttribute('href', repository);
-    await expect(demo.getByRole('img')).toHaveAccessibleName(/TPS Stats/);
+    const groups = page.locator('#portfolio .project-group');
+    await expect(groups.nth(0).locator('.portfolio-item')).toHaveCount(4);
+    await expect(groups.nth(1).locator('.portfolio-item')).toHaveCount(3);
+    const demo = groups.nth(1).locator('.open-source');
+    await expect(demo.locator('.portfolio-external')).toHaveAttribute('href', repository);
+    const figures = demo.locator('figure');
+    await expect(figures).toHaveCount(2);
+    await expect(figures.first()).toContainText(/82\s*%.*18\s*%/);
+    await expect(figures.last()).toContainText(/Token stats|Estadísticas|Statistiques/);
+    await expect(figures.last()).toContainText('48');
+    for (const figure of await figures.all()) {
+      const image = figure.getByRole('img');
+      await expect(image).toHaveAccessibleName(/TPS Stats/);
+      await expect(figure.getByRole('link')).toHaveAttribute(
+        'href',
+        (await image.getAttribute('src'))!,
+      );
+    }
+    await page.locator('.filter-btn[data-filter="personal"]').click();
+    await expect(groups.nth(0)).toBeHidden();
+    await expect(groups.nth(1).locator('.portfolio-item:visible')).toHaveCount(3);
+    await page.locator('.filter-btn[data-filter="security"]').click();
+    await expect(groups.nth(1)).toBeHidden();
+    await page.locator('#selected-work a[href="#project-7"]').click();
+    await expect(demo.locator('details')).toHaveAttribute('open', '');
+    await expect(demo).toBeInViewport();
     const card = page.locator('.portfolio-item').filter({ hasText: 'TPS Stats' });
-    await expect(card.getByRole('link')).toHaveAttribute('href', repository);
-    await page.goto(`/cv/${locale}`);
+    await expect(card.locator('.portfolio-external')).toHaveAttribute('href', repository);
+    await expect(card.locator('details img')).toBeVisible();
+    await page.locator('.hero-actions a[href="/cv/' + locale + '"]').click();
+    await expect(page).toHaveURL(new RegExp(`/cv/${locale}$`));
+    await page.locator('.cv-index a[href="#project"]').click();
     const project = page.locator('.cv-project');
-    await expect(project.getByRole('link')).toHaveAttribute('href', repository);
+    await expect(project).toBeInViewport();
+    await expect(project.locator('a[href^="https:"]')).toHaveAttribute('href', repository);
+    await expect(project.locator('a[href$="#project-7"]')).toHaveAttribute(
+      'href',
+      `/${locale}#project-7`,
+    );
     await expect(project).toContainText('OpenCode Desktop');
+    await expect(page.locator('.cv-foot a[download]')).toHaveAttribute(
+      'href',
+      `/cv/angel-canovas-cv-${locale.slice(0, 2) || 'en'}.pdf`,
+    );
+    await page.locator('.cv-foot a[href$="#contact"]').click();
+    await expect(page.locator('#contact')).toBeInViewport();
+  }
+});
+
+test('CV keeps the project across languages and links to both screenshots', async ({ page }) => {
+  await page.goto('/cv/es/#project');
+  await page.locator('[data-set-standalone-lang="fr"]').click();
+  await expect(page).toHaveURL('/cv/fr/#project');
+  await expect(page.locator('#project')).toBeInViewport();
+  await page.locator('#project a[href$="#project-7"]').click();
+  await expect(page).toHaveURL('/fr/#project-7');
+  await expect(page.locator('#project-7')).toBeInViewport();
+  for (const img of await page.locator('#project-7 figure img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate((el: HTMLImageElement) => el.decode());
   }
 });

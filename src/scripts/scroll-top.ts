@@ -1,7 +1,7 @@
 import { onScroll, smoothBehavior } from './scroll-utils';
 
 /** Show a "back to top" button after scrolling and smooth-scroll on click. */
-export function initScrollTop(): void {
+export function initScrollTop() {
   const control = document.getElementById('scroll-top');
   if (!control) return;
   const sync = () => {
@@ -15,7 +15,12 @@ export function initScrollTop(): void {
     window.scrollTo({ top: 0, behavior: smoothBehavior() });
   };
   control.addEventListener('click', returnToStart);
-  document.addEventListener('scroll', onScroll(sync), { passive: true });
+  const update = onScroll(sync);
+  document.addEventListener('scroll', update, { passive: true });
   window.addEventListener('load', sync, { once: true });
   sync();
+  return () => {
+    document.removeEventListener('scroll', update);
+    control.removeEventListener('click', returnToStart);
+  };
 }

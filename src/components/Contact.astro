@@ -126,7 +126,7 @@ const channels: Channel[] = [
       ))}
     </div>
 
-    <div class="contact-cta text-center mt-4">
+    <div class="contact-cta d-flex flex-wrap gap-3 align-items-center mt-4">
       <a
         href="mailto:aca_dev&#64;hotmail&#46;com"
         class="btn btn-primary contact-btn"
@@ -137,6 +137,15 @@ const channels: Channel[] = [
         <Icon name="send" class="me-2" />
         {t.cta}
       </a>
+      <a
+        class="contact-linkedin"
+        href={personal.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="linkedin" class="me-2" />
+        LinkedIn <span class="visually-hidden">{ui.newTab}</span>
+      </a>
     </div>
 
     <div class="contact-toast" data-contact-toast role="status" aria-live="polite"></div>
@@ -145,14 +154,14 @@ const channels: Channel[] = [
 
 <script>
   import { initEmailCopyFeedback } from '../scripts/email-feedback';
-  import { safeInit } from '../scripts/safe-init';
+  import { onPage } from '../scripts/safe-init';
 
-  const section = document.querySelector<HTMLElement>('#contact');
-  const toast = section?.querySelector<HTMLElement>('[data-contact-toast]');
-  safeInit(() => {
+  onPage(() => {
+    const section = document.querySelector<HTMLElement>('#contact');
+    const toast = section?.querySelector<HTMLElement>('[data-contact-toast]');
     if (section && toast) {
       const template = section.dataset.toastCopied ?? 'Email copied: {email}';
-      initEmailCopyFeedback(section, toast, {
+      return initEmailCopyFeedback(section, toast, {
         message: (email) => template.replace('{email}', email),
       });
     }
@@ -213,6 +222,13 @@ const channels: Channel[] = [
     color: var(--heading-color);
     overflow-wrap: anywhere;
   }
+  .contact-linkedin {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .contact-linkedin:hover,
   a.contact-value:hover {
     color: var(--accent-ink);
     text-decoration: underline;
@@ -223,8 +239,8 @@ const channels: Channel[] = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-control);
     border: 1px solid color-mix(in srgb, var(--accent-ink), transparent 65%);
     background: transparent;

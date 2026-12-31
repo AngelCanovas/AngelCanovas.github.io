@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import SelectedWork from './SelectedWork.astro';
 import SectionHeading from './SectionHeading.astro';
 import myProfileImg from '../assets/my-profile-img.webp';
 import { personal } from '../data/site';
@@ -85,18 +86,7 @@ const factColumns = [
 
         <p class="py-3">{a.languages}</p>
 
-        <div class="home-lab-box p-4 rounded-3 mt-3" data-editorial-depth>
-          <h3 class="h5 mb-3">
-            <Icon name="server" class="me-2" />
-            {a.homeLab.title}
-          </h3>
-          <p class="home-lab-intro">{a.homeLab.intro}</p>
-          <ul class="mb-0" role="list">
-            {a.homeLab.points.map((point) => (
-              <li>{point}</li>
-            ))}
-          </ul>
-        </div>
+        <SelectedWork lang={lang} />
       </div>
     </div>
   </div>
@@ -139,35 +129,6 @@ const factColumns = [
   .about-meta strong {
     color: var(--heading-color);
   }
-  .home-lab-box {
-    /* Recessed panel: the shared token, not a second hardcoded tone. */
-    background-color: var(--panel-color);
-    border-left: 4px solid var(--accent-color);
-  }
-  .home-lab-intro {
-    margin-bottom: 1rem;
-    font-weight: 500;
-    color: var(--heading-color);
-  }
-  .home-lab-box ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  /* Hanging indent: the bullet lives in its own gutter column, so wrapped
-     lines align with the text and the dot never drops to the second line. */
-  .home-lab-box ul li {
-    display: grid;
-    grid-template-columns: 1em 1fr;
-    align-items: center;
-    gap: 0 0.25rem;
-    margin-bottom: 0.5rem;
-  }
-  .home-lab-box ul li::before {
-    content: '•';
-    color: var(--accent-color);
-    font-weight: 700;
-  }
   @media (min-width: 768px) and (max-width: 991px) {
     img {
       max-width: 300px;
@@ -180,7 +141,7 @@ const factColumns = [
       margin-top: 0.5rem;
     }
     img {
-      max-width: 320px;
+      max-width: min(100%, 180px);
       margin: 0 auto;
       display: block;
     }

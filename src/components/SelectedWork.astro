@@ -1,187 +1,69 @@
 ---
-import demo from '../assets/tps-stats.webp';
-import { tpsStats } from '../data/site';
-import SectionHeading from './SectionHeading.astro';
-import Icon from './Icon.astro';
 import { getContent, type Lang } from '../lib/i18n';
 import { caseStudyId } from '../lib/routes';
 
 interface Props {
-  lang?: Lang;
+  lang: Lang;
 }
-const { lang = 'en' } = Astro.props;
-const content = getContent(lang);
-const t = content.selectedWork;
-const projects = content.portfolio.projects;
-
-/** The three cases that best show responsibility, security work and delivery. */
-const selected = [
-  { index: 0, badge: t.badgeLpi, icon: 'window-stack' as const },
-  { index: 3, badge: t.badgeSecurity, icon: 'shield-lock' as const },
-  { index: 2, badge: '', icon: 'hdd-network' as const },
-].map((entry) => ({ ...entry, project: projects[entry.index] }));
+const { lang } = Astro.props;
+const { selectedWork: t, portfolio } = getContent(lang);
 ---
 
-<section id="selected-work" class="selected-work section">
-  <SectionHeading title={t.title} summary={t.subtitle} />
-
-  <div class="container">
-    <div class="row gy-4">
-      {selected.map(({ index, project, badge, icon }) => (
-        <div class="col-lg-4">
-          <article class="selected-card h-100">
-            <div class="selected-card-top">
-              <span class="selected-icon" aria-hidden="true">
-                <Icon name={icon} />
-              </span>
-              {badge && <span class="selected-badge">{badge}</span>}
-            </div>
-            <h3 class="selected-title">{project.title}</h3>
-            <p class="selected-desc">{project.description}</p>
-            <ul class="selected-tags" role="list">
-              {project.tags.map((tag) => (
-                <li>{tag}</li>
-              ))}
-            </ul>
+<div id="selected-work">
+  <h3>{t.title}</h3>
+  <ul role="list">
+    {portfolio.projects.map(
+      (project, index) =>
+        project.featured && (
+          <li>
             <a class="selected-link" href={`#${caseStudyId(index)}`}>
-              {content.portfolio.caseStudyLabel}
-              <span class="visually-hidden">: {project.title}</span>
-              <span aria-hidden="true">→</span>
+              <span>{project.title}</span>
+              <span class="selected-tech">{project.tags.slice(0, 2).join(' · ')}</span>
             </a>
-          </article>
-        </div>
-      ))}
-    </div>
-    <article class="open-source">
-      <div>
-        <h3>{tpsStats.title} · OpenCode Desktop</h3>
-        <p>{content.cv.projectSummary}</p>
-        <a class="selected-link" href={tpsStats.link}>
-          {t.demoLink}
-        </a>
-      </div>
-      <img src={demo.src} width={demo.width} height={demo.height} alt={t.demoAlt} />
-    </article>
-    <p class="selected-cta">
-      <a href="#portfolio">
-        {t.cta}
-        <span aria-hidden="true">→</span>
-      </a>
-    </p>
-  </div>
-</section>
+          </li>
+        ),
+    )}
+  </ul>
+  <a class="all-projects" href="#portfolio">
+    {t.cta}
+  </a>
+</div>
 
 <style>
-  .selected-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    border: 1px solid var(--rule-color);
-    border-left: 3px solid var(--accent-ink);
-    border-radius: var(--radius-card);
-    background: var(--surface-color);
-    transition:
-      transform 0.25s ease,
-      border-color 0.25s ease;
+  #selected-work {
+    scroll-margin-top: 72px;
   }
-  .selected-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent-ink), transparent 45%);
-  }
-  .selected-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-  .selected-icon {
-    display: inline-flex;
-    color: var(--accent-ink);
-    font-size: 1.35rem;
-  }
-  .selected-badge {
-    padding: 0.2rem 0.55rem;
-    border: 1px solid color-mix(in srgb, var(--accent-ink), transparent 55%);
-    border-radius: 999px;
-    color: var(--accent-ink);
-    font-size: 0.68rem;
+  h3 {
+    font-size: 1.25rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
-  .selected-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-  .selected-desc {
-    flex: 1;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-  .selected-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin: 0 0 1rem;
-    padding: 0;
+  ul {
     list-style: none;
+    padding: 0;
+    margin: 0;
   }
-  .selected-tags li {
-    padding: 0.15rem 0.45rem;
-    border-radius: 4px;
-    background: var(--panel-color);
-    color: var(--default-color);
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-  .selected-link,
-  .selected-cta a {
-    display: inline-flex;
+  a {
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 32px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    min-height: 44px;
+    padding-block: 0.625rem;
+    font-weight: 600;
     color: var(--accent-ink);
-    font-size: 0.85rem;
-    font-weight: 600;
+  }
+  .selected-link {
+    border-bottom: 1px solid var(--rule-color);
+  }
+  .selected-tech {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--default-color);
+  }
+  a:hover > :first-child,
+  .all-projects:hover {
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor, transparent 55%);
     text-underline-offset: 3px;
-  }
-  .selected-link:hover,
-  .selected-cta a:hover {
-    text-decoration-color: currentColor;
-  }
-  .open-source {
-    margin-top: 2rem;
-    padding-block: 1.75rem;
-    border-block: 1px solid var(--rule-color);
-    display: grid;
-    align-items: center;
-    gap: 1.25rem 2rem;
-  }
-  .open-source h3 {
-    font-size: 1.35rem;
-    font-weight: 700;
-  }
-  .open-source p {
-    max-width: 65ch;
-    margin-bottom: 0.4rem;
-  }
-  .open-source img {
-    width: 100%;
-    max-width: 640px;
-    height: auto;
-    border-radius: var(--radius-card);
-  }
-  @media (min-width: 992px) {
-    .open-source {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .selected-cta {
-    margin: 2rem 0 0;
-    text-align: center;
   }
 </style>

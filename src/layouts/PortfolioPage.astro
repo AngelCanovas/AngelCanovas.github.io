@@ -4,7 +4,6 @@ import Icon from '../components/Icon.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
-import SelectedWork from '../components/SelectedWork.astro';
 import Skills from '../components/Skills.astro';
 import Resume from '../components/Resume.astro';
 import Portfolio from '../components/Portfolio.astro';
@@ -96,10 +95,9 @@ const websiteSchema = buildWebSiteSchema({ url: `${siteUrl}/`, name: personal.fu
     </div>
     <Hero lang={lang} />
     <About lang={lang} />
-    <SelectedWork lang={lang} />
-    <Skills lang={lang} />
     <Resume lang={lang} />
     <Portfolio lang={lang} />
+    <Skills lang={lang} />
     <Services lang={lang} />
     <Notes lang={lang} />
     <Contact lang={lang} />

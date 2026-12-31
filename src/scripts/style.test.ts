@@ -27,7 +27,13 @@ it('accepts the four styles and a 30-second automatic interval', () => {
   for (const value of [null, '', 'dark', 'sepia']) expect(resolveStyle(value)).toBe('original');
 });
 
-it('cycles through all styles and ignores the previous stored style independently of theme', () => {
+it('cycles through all styles and ignores the previous stored style independently of theme', ({
+  onTestFinished,
+}) => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
   localStorage.setItem(STYLE_KEY, 'editorial');
   initStyleToggle();
   initThemeToggle();

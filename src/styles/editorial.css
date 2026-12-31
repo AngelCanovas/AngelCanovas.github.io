@@ -47,7 +47,6 @@
   .main .about .profile-fact dd {
     overflow-wrap: anywhere;
   }
-  .main .section .home-lab-box,
   .main .section .assignment-box {
     border-left-width: 1px;
     border-radius: 2px !important;
@@ -106,7 +105,7 @@
   .main .section .portfolio-card::before {
     display: none;
   }
-  .main .section :is(.skill-group-icon, .portfolio-icon, .service-icon, .contact-icon) {
+  .main .section :is(.skill-group-icon, .service-icon, .contact-icon) {
     border-radius: 2px;
     background: transparent;
     color: var(--accent-ink);
@@ -302,6 +301,62 @@
     display: flex;
     align-items: center;
   }
+  /* Keep the last destination visible when browser chrome reduces laptop height.
+     The header still scrolls if zoom or a landscape phone needs more room. */
+  @media screen and (max-height: 800px) {
+    .header.header {
+      padding-block: clamp(8px, 4vh - 14px, 18px) 8px;
+      gap: clamp(6px, 5vh - 21px, 16px);
+    }
+    .header .sidebar-identity {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header .sidebar-avatar {
+      width: clamp(48px, 10vh, 72px);
+      height: auto;
+      aspect-ratio: 4 / 5;
+    }
+    .header .sitename {
+      max-width: none;
+      font-size: 1.25rem;
+      text-wrap: balance;
+    }
+    .header.header
+      :is(.sidebar-avatar, .sidebar-name, .sidebar-social, .sidebar-cv, .sidebar-controls) {
+      margin: 0;
+    }
+    .header .sidebar-sections {
+      padding: 0;
+    }
+    .header .sidebar-section {
+      min-height: 44px;
+      padding-block: clamp(8px, 4vh - 14px, 13px);
+    }
+  }
+  @media screen and (max-width: 1199px) {
+    .header.header {
+      padding-inline: 16px;
+    }
+    .header.header .sidebar-controls {
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .header.header .lang-switch {
+      gap: 4px;
+    }
+    .header.header .lang-option {
+      justify-content: center;
+      min-width: 40px;
+      padding-inline: 0.4rem;
+    }
+  }
+  @media screen and (max-width: 360px) {
+    .header .sidebar-identity {
+      padding-right: 40px;
+    }
+  }
   @media (min-width: 992px) {
     .main .resume > .container:not(.section-title) > .row > :first-child {
       width: 61%;
@@ -309,37 +364,6 @@
     }
     .main .resume > .container:not(.section-title) > .row > :last-child {
       width: 39%;
-    }
-    .main .portfolio-grid > .portfolio-item {
-      width: 50%;
-    }
-    .main .portfolio-grid > .portfolio-item:first-child {
-      width: 100%;
-    }
-    .main .portfolio-grid > .portfolio-item:first-child .portfolio-card {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-      gap: 0.5rem 2rem;
-      padding: 2rem !important;
-    }
-    .main .portfolio-item:first-child .portfolio-card-top {
-      grid-column: 1 / -1;
-    }
-    .main .portfolio-item:first-child .portfolio-category {
-      grid-column: 1;
-    }
-    .main .portfolio-item:first-child .portfolio-card-title {
-      grid-column: 1;
-      grid-row: 3 / 5;
-      font-size: 2.8rem;
-    }
-    .main .portfolio-item:first-child .portfolio-desc {
-      grid-column: 2;
-      grid-row: 2 / 4;
-    }
-    .main .portfolio-item:first-child .portfolio-tags,
-    .main .portfolio-item:first-child .portfolio-actions {
-      grid-column: 2;
     }
   }
   @media (max-width: 767px) {
