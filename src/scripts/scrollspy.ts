@@ -2,7 +2,7 @@ import { onScroll } from './scroll-utils';
 
 /** The reading cursor sits 200px below the viewport top. Resolve destinations
  * once, then measure the document rectangles together before painting links. */
-export function initScrollspy(): void {
+export function initScrollspy() {
   const destinations = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('#navmenu a'),
   ).flatMap((link) => {
@@ -28,5 +28,11 @@ export function initScrollspy(): void {
   };
   render();
   window.addEventListener('load', render, { once: true });
-  document.addEventListener('scroll', onScroll(render), { passive: true });
+  const update = onScroll(render);
+  document.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  return () => {
+    document.removeEventListener('scroll', update);
+    window.removeEventListener('resize', update);
+  };
 }

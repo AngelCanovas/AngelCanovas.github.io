@@ -49,12 +49,12 @@ const first = items[Math.floor(Math.random() * items.length)];
 
 <script>
   import { initQuoteRotator } from '../scripts/quote-rotator';
-  import { safeInit } from '../scripts/safe-init';
+  import { onPage } from '../scripts/safe-init';
 
-  const card = document.querySelector<HTMLElement>('[data-quote]');
-  const pauseButton = document.querySelector<HTMLButtonElement>('[data-quote-pause]');
-  safeInit(() => {
-    if (card) initQuoteRotator(card, { pauseButton });
+  onPage(() => {
+    const card = document.querySelector<HTMLElement>('[data-quote]');
+    const pauseButton = document.querySelector<HTMLButtonElement>('[data-quote-pause]');
+    if (card) return initQuoteRotator(card, { pauseButton });
   });
 </script>
 

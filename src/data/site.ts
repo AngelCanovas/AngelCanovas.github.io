@@ -48,6 +48,7 @@ export const siteMeta: Record<
 
 export const tpsStats = {
   title: 'TPS Stats',
+  personal: true,
   category: 'app',
   featured: true,
   tags: ['JavaScript', 'OpenCode', 'Node.js', 'GitHub Actions'],
@@ -75,9 +76,9 @@ const en = {
     roles: ['Full-Stack Java Engineer', 'Java Backend Engineer', 'Cybersecurity-Trained Developer'],
     headline: 'Secure enterprise applications with Java, Spring Boot and Angular',
     valueProp:
-      'Since 2021 I’ve built software for France’s Ministry of Education at Capgemini. Outside work, I designed and published TPS Stats, a plugin for developers using AI agents.',
+      'I build and maintain software for France’s Ministry of Education at Capgemini. My work spans classroom support plans, secure sign-in and production support.',
     ctaContact: 'Contact me',
-    ctaWork: 'See selected work',
+    ctaWork: 'See projects',
     ctaCv: 'Download CV',
   },
   stats: {
@@ -221,7 +222,7 @@ const en = {
   resume: {
     title: 'Experience and education',
     subtitle:
-      'Full-stack Java engineer with a recent specialisation in cybersecurity, focused on secure enterprise applications and international delivery.',
+      'At Capgemini since 2021, I develop Java applications for French schools and support them in production. I also tested APIs for Telia in Sweden and Finland.',
     experienceTitle: 'Professional Experience',
     educationTitle: 'Education',
     certificationsTitle: 'Certifications',
@@ -330,7 +331,9 @@ const en = {
   portfolio: {
     title: 'Projects',
     subtitle:
-      'Explore my work in public education, application security and developer tools. Each case explains the problem, my contribution and the outcome.',
+      'I work on national education services at Capgemini. My own projects focus on developer tools, Linux and accessible websites.',
+    professional: 'Professional work',
+    personal: 'Personal projects',
     filtersLabel: 'Filter projects',
     allLabel: 'All',
     categories: [
@@ -357,6 +360,7 @@ const en = {
       {
         title: 'Livret de Parcours Inclusif (LPI)',
         category: 'app',
+        personal: false,
         featured: true,
         description:
           'I built accessibility features for teachers who plan support for students with special educational needs. LPI held 1.2M records in September 2026.',
@@ -374,9 +378,10 @@ const en = {
       {
         title: 'Faits Établissement',
         category: 'app',
+        personal: false,
         featured: false,
         description:
-          'National-scope incident-reporting platform for French schools and administration.',
+          'I develop and support the Java and Angular application French schools use to report and track incidents.',
         tags: ['Java', 'Spring Boot', 'Angular'],
         caseStudy: {
           problem:
@@ -391,9 +396,10 @@ const en = {
       {
         title: 'MySQL to IBM DB2 Migration',
         category: 'infra',
+        personal: false,
         featured: true,
         description:
-          'Production database migration for a Ministry application, from MySQL to IBM DB2, with schema changes managed in Liquibase.',
+          'I prepared schema changes in Liquibase, helped move production data to IBM DB2 and resolved migration issues.',
         tags: ['IBM DB2', 'MySQL', 'Liquibase'],
         caseStudy: {
           problem: 'Move the production database of a national service from MySQL to IBM DB2.',
@@ -407,9 +413,10 @@ const en = {
       {
         title: 'Security Audit Remediation',
         category: 'security',
+        personal: false,
         featured: true,
         description:
-          'Most of the fixes after a technical security audit: SAML2 sign-in, role-based access, secure cookies and sessions, and stronger PIN generation.',
+          'I implemented most of the fixes identified by a security audit, including SAML2 sign-in, role checks and session protection.',
         tags: ['Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem: 'A technical security audit flagged weaknesses in an application in production.',
@@ -423,6 +430,7 @@ const en = {
       {
         title: 'Self-hosted Home Lab',
         category: 'infra',
+        personal: true,
         featured: false,
         description:
           'Linux servers, containers, VPN, SSH tunnelling, security hardening and local language models for continuous learning.',
@@ -439,6 +447,7 @@ const en = {
       {
         title: 'Portfolio Website',
         category: 'web',
+        personal: true,
         featured: false,
         description:
           'This site: static Astro pages, same-origin fonts, hashed CSP and automated accessibility tests.',
@@ -456,12 +465,12 @@ const en = {
       {
         ...tpsStats,
         description:
-          'I wanted to check my remaining subscription quota without leaving the chat. I designed a plugin that also shows the speed and context usage of each active subagent.',
+          'I wanted to know how much of my AI plan I had left without leaving the chat. I designed a live indicator and a statistics tab for OpenCode Desktop, coordinated AI agents during development and tested the plugin in my own sessions.',
         caseStudy: {
           problem:
             'OpenCode Desktop made it hard to see how much of my plan I had used while several agents were working.',
           approach:
-            'I designed the product and interface, coordinated AI agents and tested the plugin in my sessions. It uses usage data reported by the host or provider without requesting API keys.',
+            'I separated the live speed estimate from the average of completed steps. The plugin shows each active agent’s speed and reads usage only when OpenCode or the provider reports it, without asking for API keys.',
           impact:
             'I published version 1.5.0 under the MIT licence with nine interface languages. All 59 tests passed on Node.js 22 and 24, including checks that readings stay separate across providers.',
         },
@@ -470,14 +479,21 @@ const en = {
   },
   selectedWork: {
     title: 'Selected work',
-    subtitle:
-      'From securing access to student records to building an open-source tool for developers.',
     demoLink: 'See the demo and code on GitHub',
+    screenshots: 'See TPS Stats screenshots',
+    demoNote: 'OpenCode Desktop with demo data · Version 1.5.0 passed 59 automated tests.',
+    speedTitle: 'Live speed and plan usage',
+    speedCaption:
+      'The AI is writing at about 101.5 tokens (pieces of text) per second. The yellow warning shows 82% of the weekly allowance used, with 18% left.',
+    speedAlt: 'TPS Stats: highlighted speed estimate and weekly usage warning in the chat.',
+    panelTitle: 'Token stats tab',
+    panelCaption:
+      'Each bar shows the average speed for one hour. The rows below compare two AI models over the same 48 hours.',
+    panelAlt: 'TPS Stats: hourly chart and highlighted rows for GPT-5 and Claude Opus 5.5.',
+    zoom: 'Enlarge screenshot',
     demoAlt:
       'TPS Stats demo showing two subagents, each with a separate speed and context indicator.',
     cta: 'View all projects',
-    badgeLpi: 'Inclusive education',
-    badgeSecurity: 'Access control',
   },
   quote: {
     ariaLabel: 'Quote of the moment',
@@ -498,7 +514,9 @@ const en = {
     summary: 'Professional summary',
     download: 'Download CV (PDF)',
     generate: 'Print / Save as PDF',
-    back: 'Back to portfolio',
+    printShort: 'Print',
+    contents: 'CV sections',
+    back: 'Back to experience',
     updated: 'Generated from the live portfolio',
     stack: 'Stack',
     assignment: 'Assignment',
@@ -513,7 +531,7 @@ const en = {
     ],
     projectTitle: 'Open-source project',
     projectSummary:
-      'I designed the product and interface of a JavaScript plugin for OpenCode Desktop that shows provider-reported subscription usage, token speed and subagent activity. I coordinated AI agents and tested the plugin in my own sessions. Version 1.5.0 passed 59 automated tests.',
+      'I designed a JavaScript plugin for OpenCode Desktop that shows how fast the AI is writing, how much of the plan the provider reports as used and which agents are active. I built a tab to compare models over time, coordinated AI agents and tested the plugin in my own sessions. Version 1.5.0 passed 59 automated tests.',
   },
   services: {
     title: 'What I bring',
@@ -652,9 +670,9 @@ const es = {
     ],
     headline: 'Aplicaciones empresariales seguras con Java, Spring Boot y Angular',
     valueProp:
-      'Desde 2021 desarrollo en Capgemini aplicaciones para el Ministerio de Educación de Francia. Fuera del trabajo diseñé y publiqué TPS Stats, un plugin para quienes trabajan con agentes de IA.',
+      'En Capgemini desarrollo aplicaciones para el Ministerio de Educación de Francia. Trabajo en los planes de apoyo al alumnado, el control de acceso y el soporte en producción.',
     ctaContact: 'Contactar',
-    ctaWork: 'Ver proyectos destacados',
+    ctaWork: 'Ver proyectos',
     ctaCv: 'Descargar CV',
   },
   stats: {
@@ -798,7 +816,7 @@ const es = {
   resume: {
     title: 'Experiencia y formación',
     subtitle:
-      'Ingeniero Full-Stack Java con una especialización reciente en ciberseguridad, centrado en aplicaciones empresariales seguras y entrega internacional.',
+      'Desde 2021 desarrollo y mantengo aplicaciones Java en Capgemini para centros educativos franceses. También probé las API de Telia para Suecia y Finlandia.',
     experienceTitle: 'Experiencia profesional',
     educationTitle: 'Formación',
     certificationsTitle: 'Certificaciones',
@@ -908,7 +926,9 @@ const es = {
   portfolio: {
     title: 'Proyectos',
     subtitle:
-      'Aplicaciones para la educación pública, seguridad y herramientas para desarrolladores. En cada caso explico el problema, qué hice y qué cambió.',
+      'En Capgemini trabajo en servicios educativos de ámbito nacional. En mis proyectos personales desarrollo herramientas para programadores y trabajo con Linux y accesibilidad web.',
+    professional: 'Trabajo profesional',
+    personal: 'Proyectos personales',
     filtersLabel: 'Filtrar proyectos',
     allLabel: 'Todos',
     categories: [
@@ -935,6 +955,7 @@ const es = {
       {
         title: 'Livret de Parcours Inclusif (LPI)',
         category: 'app',
+        personal: false,
         featured: true,
         description:
           'Mejoré la accesibilidad de la plataforma que usa el profesorado en Francia para planificar apoyos. En septiembre de 2026 reunía 1,2 millones de expedientes.',
@@ -952,9 +973,10 @@ const es = {
       {
         title: 'Faits Établissement',
         category: 'app',
+        personal: false,
         featured: false,
         description:
-          'Plataforma nacional de reporte de incidencias para centros educativos y administración franceses.',
+          'Desarrollo y mantengo la aplicación Java y Angular que usan los centros educativos franceses para comunicar incidencias y seguir su evolución.',
         tags: ['Java', 'Spring Boot', 'Angular'],
         caseStudy: {
           problem:
@@ -969,9 +991,10 @@ const es = {
       {
         title: 'Migración de MySQL a IBM DB2',
         category: 'infra',
+        personal: false,
         featured: true,
         description:
-          'Migración de la base de datos de producción de una aplicación ministerial, de MySQL a IBM DB2, con los cambios de esquema gestionados en Liquibase.',
+          'Preparé los cambios de esquema con Liquibase, ayudé a trasladar los datos a IBM DB2 y resolví incidencias en producción.',
         tags: ['IBM DB2', 'MySQL', 'Liquibase'],
         caseStudy: {
           problem:
@@ -984,11 +1007,12 @@ const es = {
         link: '',
       },
       {
-        title: 'Remediación de auditoría de seguridad',
+        title: 'Correcciones tras una auditoría de seguridad',
         category: 'security',
+        personal: false,
         featured: true,
         description:
-          'La mayor parte de las correcciones tras una auditoría técnica de seguridad: acceso SAML2, control por roles, cookies y sesiones seguras y generación de PIN más robusta.',
+          'Implementé la mayoría de las correcciones de una auditoría de seguridad, entre ellas el acceso con SAML2, los permisos por rol y la protección de sesiones.',
         tags: ['Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
@@ -1003,6 +1027,7 @@ const es = {
       {
         title: 'Laboratorio propio autoalojado',
         category: 'infra',
+        personal: true,
         featured: false,
         description:
           'Servidores Linux, contenedores, VPN, túneles SSH, endurecimiento de seguridad y modelos de lenguaje locales para aprendizaje continuo.',
@@ -1020,6 +1045,7 @@ const es = {
       {
         title: 'Este portfolio',
         category: 'web',
+        personal: true,
         featured: false,
         description:
           'Este sitio: páginas estáticas con Astro, fuentes del mismo origen, CSP con hashes y tests automatizados de accesibilidad.',
@@ -1037,12 +1063,12 @@ const es = {
       {
         ...tpsStats,
         description:
-          'Quería saber cuánta cuota me quedaba sin salir del chat. Diseñé un plugin que también muestra la velocidad y el uso de contexto de cada subagente activo.',
+          'Quería saber cuánta cuota me quedaba sin salir del chat. Diseñé un indicador en tiempo real y una pestaña de estadísticas para OpenCode Desktop, coordiné agentes de IA durante el desarrollo y probé el plugin en mis propias sesiones.',
         caseStudy: {
           problem:
             'En OpenCode Desktop me costaba consultar el consumo de mi suscripción mientras trabajaban varios agentes.',
           approach:
-            'Diseñé el producto y la interfaz, coordiné agentes de IA y probé el plugin en mis sesiones. Usa los datos de uso que notifican OpenCode o el proveedor sin pedir claves de API.',
+            'Separé la estimación de velocidad en directo de la media de los pasos completados. El plugin muestra la velocidad de cada agente activo y solo enseña el consumo que comunican OpenCode o el proveedor, sin pedir claves de API.',
           impact:
             'Publiqué la versión 1.5.0 con licencia MIT e interfaz en nueve idiomas. Las 59 pruebas pasaron en Node.js 22 y 24, incluidas las que verifican que las cuotas de distintos proveedores se mantienen separadas.',
         },
@@ -1051,14 +1077,22 @@ const es = {
   },
   selectedWork: {
     title: 'Proyectos destacados',
-    subtitle:
-      'Desde proteger el acceso a expedientes de alumnos hasta crear una herramienta de código abierto para desarrolladores.',
     demoLink: 'Ver la demo y el código en GitHub',
+    screenshots: 'Ver capturas de TPS Stats',
+    demoNote:
+      'OpenCode Desktop con datos de ejemplo · La versión 1.5.0 superó 59 pruebas automatizadas.',
+    speedTitle: 'Velocidad y cuota en directo',
+    speedCaption:
+      'La IA escribe a unos 101,5 tokens (fragmentos de texto) por segundo. El aviso amarillo indica que has usado el 82 % de tu cuota semanal. Te queda un 18 %.',
+    speedAlt: 'TPS Stats: velocidad estimada y aviso de consumo semanal resaltados en el chat.',
+    panelTitle: 'Pestaña Estadísticas',
+    panelCaption:
+      'Cada barra muestra la velocidad media de una hora. Abajo puedes comparar dos modelos de IA durante las mismas 48 horas.',
+    panelAlt: 'TPS Stats: gráfico por horas con las filas de GPT-5 y Claude Opus 5.5 resaltadas.',
+    zoom: 'Ampliar captura',
     demoAlt:
       'Demo de TPS Stats con dos subagentes y sus respectivos indicadores de velocidad y uso de contexto.',
     cta: 'Ver todos los proyectos',
-    badgeLpi: 'Educación inclusiva',
-    badgeSecurity: 'Control de acceso',
   },
   quote: {
     ariaLabel: 'Cita del momento',
@@ -1079,7 +1113,9 @@ const es = {
     summary: 'Resumen profesional',
     download: 'Descargar CV (PDF)',
     generate: 'Imprimir / Guardar como PDF',
-    back: 'Volver al portfolio',
+    printShort: 'Imprimir',
+    contents: 'Secciones del CV',
+    back: 'Volver a la experiencia',
     updated: 'Documento generado desde el portfolio',
     stack: 'Tecnologías',
     assignment: 'Asignación',
@@ -1094,7 +1130,7 @@ const es = {
     ],
     projectTitle: 'Proyecto personal de código abierto',
     projectSummary:
-      'Diseñé el producto y la interfaz de un plugin en JavaScript para OpenCode Desktop que muestra el consumo notificado por el proveedor, la velocidad de generación y la actividad de los subagentes. Coordiné agentes de IA y probé el plugin en mis sesiones. La versión 1.5.0 superó 59 pruebas automatizadas.',
+      'Diseñé un plugin en JavaScript para OpenCode Desktop que muestra a qué velocidad escribe la IA, el consumo que comunica el proveedor y qué agentes están activos. Creé una pestaña para comparar modelos a lo largo del tiempo, coordiné agentes de IA y probé el plugin en mis sesiones. La versión 1.5.0 superó 59 pruebas automatizadas.',
   },
   services: {
     title: 'Qué aporto',
@@ -1232,9 +1268,9 @@ const fr = {
     ],
     headline: 'Applications d’entreprise sécurisées avec Java, Spring Boot et Angular',
     valueProp:
-      'Depuis 2021, je développe chez Capgemini des applications pour le ministère français de l’Éducation nationale. À titre personnel, j’ai conçu et publié TPS Stats, un plugin pour les développeurs qui utilisent des agents IA.',
+      'Chez Capgemini, je développe des applications pour le ministère de l’Éducation nationale. Je travaille sur l’accompagnement des élèves, le contrôle des accès et le support en production.',
     ctaContact: 'Me contacter',
-    ctaWork: 'Voir les projets phares',
+    ctaWork: 'Voir les projets',
     ctaCv: 'Télécharger le CV',
   },
   stats: {
@@ -1379,7 +1415,7 @@ const fr = {
   resume: {
     title: 'Expérience et formation',
     subtitle:
-      "Ingénieur Full-Stack Java avec une spécialisation récente en cybersécurité, orienté vers les applications d'entreprise sécurisées et les projets internationaux.",
+      'Depuis 2021, je développe et maintiens chez Capgemini des applications Java pour les établissements scolaires français. J’ai aussi testé les API de Telia en Suède et en Finlande.',
     experienceTitle: 'Expérience professionnelle',
     educationTitle: 'Formation',
     certificationsTitle: 'Certifications',
@@ -1488,7 +1524,9 @@ const fr = {
   portfolio: {
     title: 'Projets',
     subtitle:
-      'Éducation nationale, sécurité applicative et outils de développement. Chaque étude de cas présente le problème, ma contribution et le résultat.',
+      'Chez Capgemini, je travaille sur des services nationaux pour l’éducation. Mes projets personnels portent sur les outils de développement, Linux et l’accessibilité web.',
+    professional: 'Projets professionnels',
+    personal: 'Projets personnels',
     filtersLabel: 'Filtrer les projets',
     allLabel: 'Tous',
     categories: [
@@ -1515,6 +1553,7 @@ const fr = {
       {
         title: 'Livret de Parcours Inclusif (LPI)',
         category: 'app',
+        personal: false,
         featured: true,
         description:
           'J’ai amélioré l’accessibilité de la plateforme où les enseignants préparent les plans d’accompagnement des élèves. Elle comptait 1,2 million de livrets en septembre 2026.',
@@ -1532,9 +1571,10 @@ const fr = {
       {
         title: 'Faits Établissement',
         category: 'app',
+        personal: false,
         featured: false,
         description:
-          "Plateforme nationale de signalement d'incidents pour les écoles et l'administration françaises.",
+          'Je développe et maintiens l’application Java et Angular qui permet aux établissements scolaires français de signaler et de suivre les incidents.',
         tags: ['Java', 'Spring Boot', 'Angular'],
         caseStudy: {
           problem:
@@ -1549,9 +1589,10 @@ const fr = {
       {
         title: 'Migration MySQL vers IBM DB2',
         category: 'infra',
+        personal: false,
         featured: true,
         description:
-          'Migration de la base de données de production d’une application du ministère, de MySQL vers IBM DB2, avec les changements de schéma gérés dans Liquibase.',
+          'J’ai préparé les changements de schéma avec Liquibase, participé au transfert des données vers IBM DB2 et résolu des incidents en production.',
         tags: ['IBM DB2', 'MySQL', 'Liquibase'],
         caseStudy: {
           problem:
@@ -1564,11 +1605,12 @@ const fr = {
         link: '',
       },
       {
-        title: 'Remédiation d’audit de sécurité',
+        title: 'Correctifs après un audit de sécurité',
         category: 'security',
+        personal: false,
         featured: true,
         description:
-          'La plupart des correctifs après un audit de sécurité technique : connexion SAML2, accès par rôles, cookies et sessions sécurisés et génération de PIN plus robuste.',
+          'J’ai mis en œuvre la plupart des correctifs issus d’un audit de sécurité, dont la connexion SAML2, les droits par rôle et la protection des sessions.',
         tags: ['Spring Security', 'SAML2', 'CSRF'],
         caseStudy: {
           problem:
@@ -1583,6 +1625,7 @@ const fr = {
       {
         title: 'Home lab auto-hébergé',
         category: 'infra',
+        personal: true,
         featured: false,
         description:
           'Serveurs Linux, conteneurs, VPN, tunnels SSH, durcissement de sécurité et modèles de langage locaux pour apprendre en continu.',
@@ -1600,6 +1643,7 @@ const fr = {
       {
         title: 'Site portfolio',
         category: 'web',
+        personal: true,
         featured: false,
         description:
           'Ce site : pages statiques avec Astro, polices locales, CSP hachée et tests automatisés d’accessibilité.',
@@ -1616,12 +1660,12 @@ const fr = {
       {
         ...tpsStats,
         description:
-          'Je voulais consulter mon quota restant sans quitter la conversation. J’ai conçu un plugin qui indique aussi la vitesse et l’utilisation du contexte de chaque sous-agent actif.',
+          'Je voulais savoir quelle part de mon forfait restait disponible sans quitter la conversation. J’ai conçu un indicateur en temps réel et un onglet de statistiques pour OpenCode Desktop, coordonné des agents IA pendant le développement et testé le plugin dans mes sessions.',
         caseStudy: {
           problem:
             'Dans OpenCode Desktop, il était difficile de suivre la consommation de mon forfait lorsque plusieurs agents travaillaient en parallèle.',
           approach:
-            'J’ai conçu le produit et l’interface, coordonné des agents IA et testé le plugin dans mes sessions. Il exploite les données de consommation fournies par OpenCode ou le fournisseur sans demander de clé API.',
+            'J’ai distingué l’estimation en direct de la vitesse moyenne des étapes terminées. Le plugin affiche la vitesse de chaque agent actif et uniquement la consommation signalée par OpenCode ou le fournisseur, sans demander de clé API.',
           impact:
             'J’ai publié la version 1.5.0 sous licence MIT avec une interface en neuf langues. Les 59 tests ont réussi sous Node.js 22 et 24, notamment ceux qui vérifient la séparation des quotas par fournisseur.',
         },
@@ -1630,14 +1674,24 @@ const fr = {
   },
   selectedWork: {
     title: 'Projets phares',
-    subtitle:
-      'De la protection des dossiers scolaires à la création d’un outil open source pour les développeurs.',
     demoLink: 'Voir la démo et le code sur GitHub',
+    screenshots: 'Voir les captures de TPS Stats',
+    demoNote:
+      'OpenCode Desktop avec des données de démonstration · La version 1.5.0 a passé 59 tests automatisés.',
+    speedTitle: 'Vitesse et consommation en direct',
+    speedCaption:
+      'L’IA génère environ 101,5 tokens (fragments de texte) par seconde. L’alerte jaune indique que vous avez utilisé 82 % du quota hebdomadaire. Il vous reste 18 %.',
+    speedAlt:
+      'TPS Stats : estimation de la vitesse et alerte de consommation hebdomadaire en surbrillance dans la conversation.',
+    panelTitle: 'Onglet Statistiques',
+    panelCaption:
+      'Chaque barre indique la vitesse moyenne sur une heure. Les lignes en dessous permettent de comparer deux modèles d’IA sur les mêmes 48 heures.',
+    panelAlt:
+      'TPS Stats : graphique par heure et lignes de GPT-5 et Claude Opus 5.5 en surbrillance.',
+    zoom: 'Agrandir la capture',
     demoAlt:
       'Démo de TPS Stats avec deux sous-agents et leurs indicateurs de vitesse et d’utilisation du contexte.',
     cta: 'Voir tous les projets',
-    badgeLpi: 'École inclusive',
-    badgeSecurity: 'Contrôle d’accès',
   },
   quote: {
     ariaLabel: 'Citation du moment',
@@ -1658,7 +1712,9 @@ const fr = {
     summary: 'Résumé professionnel',
     download: 'Télécharger le CV (PDF)',
     generate: 'Imprimer / Enregistrer en PDF',
-    back: 'Retour au portfolio',
+    printShort: 'Imprimer',
+    contents: 'Rubriques du CV',
+    back: 'Retour à l’expérience',
     updated: 'Généré depuis le portfolio en ligne',
     stack: 'Stack',
     assignment: 'Mission',
@@ -1673,7 +1729,7 @@ const fr = {
     ],
     projectTitle: 'Projet personnel open source',
     projectSummary:
-      'J’ai conçu le produit et l’interface d’un plugin JavaScript pour OpenCode Desktop qui affiche la consommation signalée par le fournisseur, la vitesse de génération et l’activité des sous-agents. J’ai coordonné des agents IA et testé le plugin dans mes sessions. La version 1.5.0 a passé 59 tests automatisés.',
+      'J’ai conçu un plugin JavaScript pour OpenCode Desktop qui indique la vitesse de rédaction de l’IA, la consommation signalée par le fournisseur et les agents actifs. J’ai créé un onglet pour comparer les modèles dans le temps, coordonné des agents IA et testé le plugin dans mes sessions. La version 1.5.0 a passé 59 tests automatisés.',
   },
   services: {
     title: 'Ce que j’apporte',

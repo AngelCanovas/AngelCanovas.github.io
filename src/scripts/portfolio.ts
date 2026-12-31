@@ -1,5 +1,5 @@
 import { initMobileNav } from './mobile-nav';
-import { safeInit } from './safe-init';
+import { onPage, safeInit } from './safe-init';
 import { initScrollReveal } from './scroll-reveal';
 import { initScrollTop } from './scroll-top';
 import { initScrollspy } from './scrollspy';
@@ -14,9 +14,9 @@ import { initEditorialMotion } from './editorial-motion';
  * it is imported on first use: at desktop widths after the hero, and never
  * on smaller viewports unless the window grows and the hero is passed.
  */
-let styleProgressStarted = false;
-
-function initStyleProgressBackdropWhenNeeded(): void {
+function initStyleProgressBackdropWhenNeeded() {
+  let styleProgressStarted = false;
+  let cleanup: (() => void) | undefined;
   const onScrollOrResize = () => {
     if (styleProgressStarted) return;
     if (window.matchMedia('(max-width: 1199px)').matches) return;
@@ -26,7 +26,9 @@ function initStyleProgressBackdropWhenNeeded(): void {
     window.removeEventListener('scroll', onScrollOrResize);
     window.removeEventListener('resize', onScrollOrResize);
     void import('./style-progress-backdrop')
-      .then((module) => safeInit(module.initStyleProgressBackdrop))
+      .then((module) => {
+        if (backdrop?.isConnected) cleanup = module.initStyleProgressBackdrop();
+      })
       .catch((error) => console.error('[init]', error));
   };
   // The backdrop module also owns the initial hidden state of this inert
@@ -46,15 +48,20 @@ function initStyleProgressBackdropWhenNeeded(): void {
   window.addEventListener('scroll', onScrollOrResize, { passive: true });
   window.addEventListener('resize', onScrollOrResize);
   onScrollOrResize();
+  return () => {
+    window.removeEventListener('scroll', onScrollOrResize);
+    window.removeEventListener('resize', onScrollOrResize);
+    cleanup?.();
+  };
 }
 
 export function initPortfolio(): void {
   safeInit(initThemeToggle);
   safeInit(initStyleToggle);
-  safeInit(initStyleProgressBackdropWhenNeeded);
+  onPage(initStyleProgressBackdropWhenNeeded);
   safeInit(initMobileNav);
-  safeInit(initScrollTop);
-  safeInit(initScrollReveal);
-  safeInit(initScrollspy);
-  safeInit(initEditorialMotion);
+  onPage(initScrollTop);
+  onPage(initScrollReveal);
+  onPage(initScrollspy);
+  onPage(initEditorialMotion);
 }

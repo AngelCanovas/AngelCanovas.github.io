@@ -32,8 +32,12 @@ async function ready(page: Page) {
   if (await canvas.count()) await expect(canvas).toHaveAttribute('data-ready', 'true');
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // Screenshots include sections well beyond the lazy loading threshold.
     await Promise.all(
-      Array.from(document.images, (image) => image.decode().catch(() => undefined)),
+      Array.from(document.images, (image) => {
+        image.loading = 'eager';
+        return image.decode();
+      }),
     );
     // Reduced motion stops typing, counters, drift and quote rotation. The
     // server chooses a random initial quote, so select a real, fixed item.

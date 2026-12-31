@@ -43,6 +43,8 @@ async function renderOgImage(browser, origin, { suffix, path, lang, locale }) {
       };
       hide('.header');
       hide('.scroll-top');
+      // Social previews are static. Omit the controls and their subpixel button edges.
+      hide('.hero-actions');
       document.querySelectorAll('[data-aos]').forEach((element) => {
         element.style.opacity = '1';
         element.style.transform = 'none';

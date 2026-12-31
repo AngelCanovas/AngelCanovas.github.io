@@ -43,9 +43,9 @@ const locale = localeTag(lang);
 
 <script>
   import { initCounters } from '../scripts/counters';
-  import { safeInit } from '../scripts/safe-init';
+  import { onPage } from '../scripts/safe-init';
 
-  safeInit(initCounters);
+  onPage(initCounters);
 </script>
 
 <style>
@@ -94,16 +94,15 @@ const locale = localeTag(lang);
     color: var(--accent-ink);
   }
   .stats--proof .stat-label {
-    font-size: 0.68rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-wrap: balance;
     color: var(--default-color);
     opacity: 0.9;
   }
   @media (max-width: 575px) {
     .stats--proof {
       padding-top: 1.5rem;
-    }
-    .stats--proof .stat-label {
-      font-size: 0.62rem;
     }
   }
 </style>

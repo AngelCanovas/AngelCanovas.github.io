@@ -8,7 +8,7 @@ const REVEAL_MARGIN = 80;
  * (`.aos-ready`), so a no-JS visit, a blocked bundle or `prefers-reduced-motion`
  * always keeps the content visible. The delay comes from `data-aos-delay`.
  */
-export function initScrollReveal(): void {
+export function initScrollReveal(): void | (() => void) {
   const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-aos]'));
   if (elements.length === 0) return;
   if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
@@ -48,12 +48,15 @@ export function initScrollReveal(): void {
     if (!pending.delete(element)) return;
     element.classList.add('aos-animate');
     observer.unobserve(element);
-    if (pending.size === 0) {
-      observer.disconnect();
-      window.removeEventListener('scroll', revealCrossed);
-      window.removeEventListener('load', revealCrossed);
-      window.removeEventListener('pageshow', revealCrossed);
-    }
+    if (pending.size === 0) cleanup();
+  }
+
+  function cleanup(): void {
+    pending.clear();
+    observer.disconnect();
+    window.removeEventListener('scroll', revealCrossed);
+    window.removeEventListener('load', revealCrossed);
+    window.removeEventListener('pageshow', revealCrossed);
   }
 
   // Safety net: a fast scroll (dragging the scrollbar, repeated PageDown, an
@@ -72,4 +75,5 @@ export function initScrollReveal(): void {
   window.addEventListener('scroll', revealCrossed, { passive: true });
   window.addEventListener('load', revealCrossed);
   window.addEventListener('pageshow', revealCrossed);
+  return cleanup;
 }
